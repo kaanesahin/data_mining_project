@@ -1,0 +1,12 @@
+# RQ1 değişken seçimi ayarları: src/rq1/selection.py ve src/rq1/consensus.py okur.
+# Dolduran: K3 | Issue: #11 | Gün: G1 (ADR-003 ve ADR-004 ile birlikte onaylanır)
+#
+# Eklenecek ayarlar:
+#   - Seçim teknikleri: Mutual Information, L1-cezalı Logistic Regression,
+#     Random Forest önemi
+#   - k listesi: seçilecek değişken sayıları
+#   - L1-LR C yolu: başlangıç C, artış çarpanı, en fazla adım sayısı
+#   - Random Forest: önem hesabındaki ağaç sayısı
+#   - Konsensüs kuralı: bir değişkenin konsensüs kümesine girmesi için seçilmesi
+#     gereken en az fold sayısı ve küme eksik kalırsa tamamlama yöntemi
+#   - Seed base.yaml'dan alınır

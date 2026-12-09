@@ -1,0 +1,19 @@
+# Araç ayarları: ruff ve pytest. G1'de #9 ile doldurulacak.
+# Dolduran: K2 | Issue: #9 | Gün: G1 (9 Aralık 2026)
+#
+# Eklenecek bölümler:
+#   [tool.ruff]                  hedef Python sürümü (CI: 3.11), satır uzunluğu
+#   [tool.ruff.lint]             açılacak kural grupları, per-file-ignores
+#   [tool.ruff.lint.pydocstyle]  docstring kuralı: NumPy
+#   [tool.ruff.format]           biçimlendirme (Black yerine ruff format)
+#   [tool.pytest.ini_options]    testpaths (tests/unit, tests/validation, tests/integration,
+#                                tests/system, tests/regression) ve pythonpath (repo kökü)
+#
+# Dikkat edilecekler:
+#   - Docstring kuralları (D) açılırsa boş __init__.py dosyaları D104 verir;
+#     per-file-ignores ile __init__.py için D104 kapatılmalı.
+#   - RUF001-003 açılırsa Türkçe karakterler için allowed-confusables gerekebilir.
+#   - Test klasörleri boşken pytest 5 koduyla çıkar (no tests collected);
+#     ilk testler gelene kadar CI bunu hata saymamalı.
+#   - scripts/ bir paket değildir; script'ler repo kökünden "python -m scripts.<ad>"
+#     ile çalıştırılırsa "import src..." sorunsuz çalışır.

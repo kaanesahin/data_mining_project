@@ -1,0 +1,107 @@
+name: Hata
+description: Hata kaydı (bug Issue'ları #50'den başlar).
+title: "[Bug] "
+labels:
+  - "type:bug"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dal adı: `fix/<bug-no>-<ad>`. Önce hatayı yakalayan (kırmızı) test yazılır, sonra düzeltme.
+        "Sonradan doldurulur" bölümündeki alanlar hata ayıklama ilerledikçe Issue düzenlenerek doldurulur.
+  - type: input
+    id: module
+    attributes:
+      label: Module
+      placeholder: "src/evaluation/metrics.py"
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - "S1 - Kritik: yanlış sonuç, sızıntı veya pipeline çalışmıyor"
+        - "S2 - Yüksek: bir deney veya zorunlu çıktı engelleniyor"
+        - "S3 - Orta: geçici çözüm var ama düzeltilmeli"
+        - "S4 - Düşük: kozmetik (grafik etiketi, log mesajı)"
+    validations:
+      required: true
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: Hatayı tekrar üreten en küçük komut veya test.
+      placeholder: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+    validations:
+      required: true
+  - type: input
+    id: failing-test-id
+    attributes:
+      label: Failing Test ID
+      placeholder: "TU-05 (yoksa boş bırakın)"
+  - type: input
+    id: related-issue-pr
+    attributes:
+      label: Related Issue/PR
+      placeholder: "#10, PR #12"
+  - type: markdown
+    attributes:
+      value: "### Sonradan doldurulur"
+  - type: textarea
+    id: root-cause
+    attributes:
+      label: Root Cause
+      description: Kodda, veride veya konfigürasyonda; modülün inceleyicisi yazar.
+  - type: dropdown
+    id: assigned-developer
+    attributes:
+      label: Assigned Developer
+      description: Düzeltmeyi yapan; her zaman modül sahibi.
+      options:
+        - K1
+        - K2
+        - K3
+        - K4
+  - type: dropdown
+    id: debugging-owner
+    attributes:
+      label: Debugging Owner
+      description: Hatayı yeniden üreten ve kök nedeni arayan; modülün inceleyicisi.
+      options:
+        - K1
+        - K2
+        - K3
+        - K4
+  - type: textarea
+    id: fix-description
+    attributes:
+      label: Fix Description
+  - type: textarea
+    id: tests-executed
+    attributes:
+      label: Tests Executed
+      placeholder: "Test ID'leri + CI linki"
+  - type: textarea
+    id: validation-result
+    attributes:
+      label: Validation Result
+  - type: textarea
+    id: closure-evidence
+    attributes:
+      label: Closure Evidence
+      placeholder: "PR, CI, registry satırı"

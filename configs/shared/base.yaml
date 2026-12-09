@@ -1,0 +1,12 @@
+# Ortak temel ayarlar: tüm script'ler ve src/ modülleri yol, seed ve hedef bilgisini
+# yalnızca buradan okur.
+# Dolduran: K2 | Gün: G0-G1 | Özel kod eşlemeleri K1 ile birlikte (ADR-002)
+#
+# Eklenecek ayarlar:
+#   - Seed: tüm rastgele işlemler için tek seed
+#   - Yollar: ham CSV, data/processed, data/metadata (folds, dışlama tablosu, sözlük,
+#     dataset_version), results/raw, results/tables, results/figures,
+#     experiments/registry.csv
+#   - Hedef: hedef sütun adı ve kimlik sütunu adı
+#   - Özel kod eşlemeleri: "uygulanamaz" kodlar ve atanacakları kategori;
+#     "gerçek eksik" kodlar (eksik değere çevrilir)

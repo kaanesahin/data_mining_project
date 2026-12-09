@@ -1,0 +1,22 @@
+# CODEOWNERS bilerek etkin değil: esnek çalışma düzeninde zorunlu inceleyen,
+# otomatik inceleyen ataması veya merge engeli yoktur.
+# Aşağıdaki satırlar yalnızca plandaki inceleme eşlerini belgeler (her yol için
+# önerilen inceleyen). Etkinleştirmek gerekirse satır başındaki "# " kaldırılır ve
+# K1-K4 yerine gerçek GitHub kullanıcı adları (@ad) yazılır.
+#
+# Roller: K1 veri | K2 sınıflandırma ve teknik lider | K3 RQ1 ve E1 | K4 kümeleme
+#
+# /src/common/          K2
+# /src/evaluation/      K3
+# /src/rq1/             K2
+# /src/extension1/      K2
+# /src/clustering/      K1
+# /tests/integration/   K1 K2
+# /tests/system/        K2
+# /configs/shared/      K3
+# /configs/rq1/         K2
+# /configs/extension1/  K2
+# /data/metadata/       K1 K4
+# /reports/             K1 K3
+# /docs/                K2 K3 K4
+# /.github/             K1

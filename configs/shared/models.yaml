@@ -1,0 +1,10 @@
+# Sınıflandırma modelleri: src/evaluation/models.py modelleri yalnızca bu dosyadan kurar.
+# Dolduran: K2 | Issue: #17 | Gün: G0 taslak, G2 kesin | Metodoloji onayı: K3 (#11, G1)
+#
+# Eklenecek ayarlar:
+#   - 12 sınıflandırıcı; her biri için ad, scikit-learn sınıfı ve sabit parametreler:
+#     Logistic Regression, LDA, Gaussian NB, k-NN, Decision Tree, Random Forest,
+#     Extra Trees, AdaBoost, Gradient Boosting, HistGradientBoosting, SVM (RBF), MLP
+#   - Dummy referansı (çoğunluk sınıfı): 12 modele sayılmaz, "rastgeleden iyi mi" çizgisi
+#   - random_state: seed base.yaml'dan alınır
+#   - Hiperparametre ayarı yapılmaz (ADR-003); parametreler sabittir

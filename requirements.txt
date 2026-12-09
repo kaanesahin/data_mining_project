@@ -1,0 +1,6 @@
+# Python bağımlılıkları: sürümleri sabitlenmiş (paket==sürüm) olarak G1'de #9 ile eklenecek.
+# Dolduran: K2 | Issue: #9 | Gün: G1 (9 Aralık 2026) | Python: 3.11 (CI ile aynı)
+#
+# Eklenecek paketler:
+#   numpy, pandas, scikit-learn, scipy, matplotlib, pyyaml, pyarrow, openpyxl,
+#   pytest, ruff, nbstripout, pre-commit

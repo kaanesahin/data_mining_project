@@ -1,0 +1,10 @@
+# pre-commit kancaları: G1'de #9 ile doldurulacak.
+# Dolduran: K2 | Issue: #9 | Gün: G1 (9 Aralık 2026)
+#
+# Eklenecek kancalar:
+#   - ruff (lint, otomatik düzeltme) ve ruff-format
+#   - nbstripout (notebook çıktılarını commit öncesi temizler)
+#   Kanca sürümleri (rev) requirements.txt'teki ruff ve nbstripout sürümleriyle aynı tutulur.
+#
+# UYARI: #9 doldurana kadar bu dosya yalnızca yorum içerir; o zamana kadar
+#        "pre-commit install" çalıştırmayın, aksi halde commit'ler hata verir.

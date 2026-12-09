@@ -1,0 +1,91 @@
+name: Deney
+description: Resmi deney (EXP-ID) planı ve doğrulaması.
+title: "[EXP] "
+labels:
+  - "type:experiment"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Resmi deney yalnızca `src/evaluation/registry.py` üzerinden ve temiz bir commit'te koşar; satırı `experiments/registry.csv`'ye yazılır.
+        Dal adı: `exp/<no>-<EXP-ID>`.
+  - type: input
+    id: exp-id
+    attributes:
+      label: EXP-ID
+      placeholder: "EXP-RQ1-CLS-01"
+    validations:
+      required: true
+  - type: dropdown
+    id: research-scope
+    attributes:
+      label: Research Scope
+      options:
+        - RQ1
+        - Extension 1
+        - Common
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: Deneyin amacı ve RQ ile ilişkisi.
+  - type: input
+    id: requirement-id
+    attributes:
+      label: Related Requirement ID
+      placeholder: "REQ-19, REQ-20"
+  - type: textarea
+    id: config-files
+    attributes:
+      label: Config Files
+      placeholder: |
+        configs/shared/base.yaml
+        configs/shared/models.yaml
+        configs/rq1/rq1.yaml
+  - type: input
+    id: seed
+    attributes:
+      label: Seed
+      placeholder: "configs/shared/base.yaml'daki seed"
+  - type: input
+    id: dataset-version
+    attributes:
+      label: Dataset Version
+      placeholder: "sha256:... (data/metadata/dataset_version.md)"
+  - type: input
+    id: metrics
+    attributes:
+      label: Metrics
+      placeholder: "CA, F1, Precision, Recall, ROC AUC, GPS-UPM"
+  - type: dropdown
+    id: runner
+    attributes:
+      label: Runner
+      options:
+        - K1
+        - K2
+        - K3
+        - K4
+  - type: dropdown
+    id: independent-validator
+    attributes:
+      label: Independent Validator
+      options:
+        - K1
+        - K2
+        - K3
+        - K4
+  - type: textarea
+    id: expected-outputs
+    attributes:
+      label: Expected Outputs
+      placeholder: |
+        results/tables/cls_rq1.csv
+        results/raw/EXP-RQ1-CLS-01/
+  - type: textarea
+    id: validation-checks
+    attributes:
+      label: Validation Checks
+      placeholder: "SV-01, SV-02, SV-05, RP-01"

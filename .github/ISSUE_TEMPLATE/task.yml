@@ -1,0 +1,136 @@
+name: Görev
+description: Kod, test, doküman, rapor veya deney hazırlığı için görev kaydı.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dal adları ve kurallar için CONTRIBUTING.md'ye bakın. Zorunlu alanlar: kapsam, sahip ve amaç.
+  - type: input
+    id: issue-id
+    attributes:
+      label: Issue ID
+      description: Plandaki Issue numarası.
+      placeholder: "#19"
+  - type: input
+    id: task-title
+    attributes:
+      label: Task Title
+      placeholder: "selection.py (MI, L1-LR, RF) + TU-07/08"
+  - type: input
+    id: requirement-id
+    attributes:
+      label: Related Requirement ID
+      placeholder: "REQ-08, REQ-09"
+  - type: dropdown
+    id: research-scope
+    attributes:
+      label: Related Research Scope
+      options:
+        - RQ1
+        - Extension 1
+        - Common
+    validations:
+      required: true
+  - type: dropdown
+    id: assigned-owner
+    attributes:
+      label: Assigned Owner
+      options:
+        - K1
+        - K2
+        - K3
+        - K4
+    validations:
+      required: true
+  - type: dropdown
+    id: reviewer
+    attributes:
+      label: Reviewer
+      description: İsteğe bağlı; birden fazla seçilebilir.
+      multiple: true
+      options:
+        - K1
+        - K2
+        - K3
+        - K4
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - P0 - kritik
+        - P1 - yüksek
+        - P2 - orta
+        - P3 - düşük
+  - type: input
+    id: dependencies
+    attributes:
+      label: Dependencies
+      placeholder: "#11, #15"
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+    validations:
+      required: true
+  - type: textarea
+    id: technical-description
+    attributes:
+      label: Technical Description
+  - type: textarea
+    id: implementation-steps
+    attributes:
+      label: Implementation Steps
+      placeholder: |
+        1.
+        2.
+        3.
+  - type: textarea
+    id: expected-output
+    attributes:
+      label: Expected Output
+      placeholder: "Dosya yolları, tablolar, şekiller"
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+  - type: input
+    id: testing-requirements
+    attributes:
+      label: Testing Requirements
+      placeholder: "TU-07, TU-08"
+  - type: input
+    id: evidence-required
+    attributes:
+      label: Evidence Required
+      placeholder: "PR, CI linki, registry satırı"
+  - type: input
+    id: report-section
+    attributes:
+      label: Related Report Section
+      placeholder: "Method, Analysis"
+  - type: input
+    id: estimated-effort
+    attributes:
+      label: Estimated Effort
+      placeholder: "saat"
+  - type: input
+    id: deadline
+    attributes:
+      label: Deadline
+      placeholder: "G2 / 10 Aralık"
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options:
+        - Backlog
+        - Ready
+        - In Progress
+        - Code Review
+        - Testing
+        - Debugging
+        - Validation
+        - Completed
+        - Blocked
+      default: 0
