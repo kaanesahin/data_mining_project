@@ -1,0 +1,2 @@
+# Ham veri bayt bayt korunur: satır sonu dönüşümü yapılmaz, SHA256 her platformda aynı kalır (TV-01).
+data/raw/** -text
