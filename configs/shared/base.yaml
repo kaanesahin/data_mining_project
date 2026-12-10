@@ -1,12 +1,42 @@
-# Ortak temel ayarlar: tüm script'ler ve src/ modülleri yol, seed ve hedef bilgisini
-# yalnızca buradan okur.
-# Dolduran: K2 | Gün: G0-G1 | Özel kod eşlemeleri K1 ile birlikte (ADR-002)
-#
-# Eklenecek ayarlar:
-#   - Seed: tüm rastgele işlemler için tek seed
-#   - Yollar: ham CSV, data/processed, data/metadata (folds, dışlama tablosu, sözlük,
-#     dataset_version), results/raw, results/tables, results/figures,
-#     experiments/registry.csv
-#   - Hedef: hedef sütun adı ve kimlik sütunu adı
-#   - Özel kod eşlemeleri: "uygulanamaz" kodlar ve atanacakları kategori;
-#     "gerçek eksik" kodlar (eksik değere çevrilir)
+# Shared base configuration: all scripts and src/ modules read paths, seed,
+# target and special-code settings from this file only.
+# Owner: K1 (Kaan) | Date: 2026-12-10 | Special-code mapping: ADR-002
+
+# Single seed for every random operation (fold shuffling, models, clustering
+# initialisation) so results are reproducible.
+seed: 42
+
+# All paths are relative to the repository root; scripts are always run from the root.
+paths:
+  raw_csv: data/raw/nsch_2023_ml_ready_full.csv       # raw NSCH 2023 CSV, never modified
+  dataset_version: data/metadata/dataset_version.md   # source, size and SHA256 record of the raw CSV
+  processed_dir: data/processed                       # generated intermediate data, not tracked by git
+  folds: data/metadata/folds.csv                      # fixed stratified 5-fold assignment (child_id, fold), frozen once created
+  exclusion_table: data/metadata/exclusion_table.csv  # excluded columns with reasons (32 columns -> 779 valid features)
+  data_dictionary: data/metadata/data_dictionary.csv  # variable code, description, domain, type, special codes, source
+  data_profile: data/metadata/data_profile.csv        # per-column type, unique values, special-code counts, missing rate
+  feature_types: data/metadata/feature_types.csv      # continuous / categorical label for every valid feature
+  leakage_scan: results/tables/leakage_scan.csv       # values that alone determine the target (evidence for exclusion)
+  results_raw: results/raw                            # raw experiment outputs (fold metrics, OOF predictions, selection logs)
+  results_tables: results/tables                      # tables used in the report
+  results_figures: results/figures                    # figures used in the report
+  registry: experiments/registry.csv                  # one row per official experiment run
+
+# Expected shape of the raw CSV; loading fails if it differs.
+raw_shape:
+  rows: 1978
+  cols: 811
+
+# Binary target (0/1) and the unique child identifier; neither is ever used as a model input.
+target: flourishing_all4
+id_column: child_id
+
+# NSCH special codes. "Not applicable" codes become their own category (-1); "true missing"
+# codes become NaN and are imputed later inside each training fold only (never on the full data set).
+special_codes:
+  not_applicable: [90, 95, 96]
+  not_applicable_value: -1
+  true_missing: [99, 995, 996, 999, 9990, 9999]
+
+# Number of stratified folds used for classification.
+n_folds: 5
