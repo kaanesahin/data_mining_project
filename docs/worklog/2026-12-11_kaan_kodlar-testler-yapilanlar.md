@@ -297,4 +297,4 @@ Kaan'ın kontrol ettiği çıktılar:
 
 ## 12. Commit bilgisi
 
-Commit: (Kaan commit attıktan sonra hash'i buraya yazacak)
+Commit: `4371f0ecaed53914c5d314a4a4b4846118d0f68a` (kısa: `4371f0e`), "feat: data loading, special-code mapping, SHA256 record and tests", 11 Aralık 2026 14:25, `main`'e push edildi. Bu commit, bu rapordaki 10 dosyanın hepsini içerir.
