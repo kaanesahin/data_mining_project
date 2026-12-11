@@ -37,6 +37,11 @@ special_codes:
   not_applicable: [90, 95, 96]
   not_applicable_value: -1
   true_missing: [99, 995, 996, 999, 9990, 9999]
+  # Continuous columns where 90, 95, 96 and 99 are real measurements, not codes:
+  # FPL_I1-FPL_I6 (income-to-poverty ratio, 50-400) and BIRTHWT_OZ_S (birth weight, 72-155 oz).
+  # In these columns exempt_codes are kept as values; all other codes are mapped as usual.
+  exempt_columns: [FPL_I1, FPL_I2, FPL_I3, FPL_I4, FPL_I5, FPL_I6, BIRTHWT_OZ_S]
+  exempt_codes: [90, 95, 96, 99]
 
 # Number of stratified folds used for classification.
 n_folds: 5
