@@ -198,12 +198,12 @@ Bu adımdaki kod (`folds.py`), testler, `.gitattributes` satırı ve bu rapor Cl
 
 Kaan'ın kontrol ettiği çıktılar:
 
-- [ ] ruff çıktısı ("All checks passed!")
-- [ ] pytest çıktısı (46 passed)
-- [ ] Fold tablosu (hedef oranları 0,4608–0,4633; boyutlar 395/396)
-- [ ] `folds.csv` SHA256 değeri
-- [ ] Dondurma koruması (ikinci üretim denemesi reddedildi)
+- [x] ruff çıktısı ("All checks passed!")
+- [x] pytest çıktısı (46 passed)
+- [x] Fold tablosu (hedef oranları 0,4608–0,4633; boyutlar 395/396)
+- [x] `folds.csv` SHA256 değeri
+- [x] Dondurma koruması (ikinci üretim denemesi reddedildi)
 
 ## 12. Commit bilgisi
 
-Commit: (Kaan commit attıktan sonra hash'i buraya yazacak)
+Commit: `f2f183849f34e880251a2cb121051d056b9c42f7` (kısa: `f2f1838`), "feat: fixed stratified 5-fold assignment (folds.csv) and tests", 11 Aralık 2026 14:54, `main`'e push edildi. Bu commit, bu rapordaki 7 dosyanın hepsini içerir.
