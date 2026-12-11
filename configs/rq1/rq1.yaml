@@ -1,5 +1,5 @@
 # RQ1 değişken seçimi ayarları: src/rq1/selection.py ve src/rq1/consensus.py okur.
-# Dolduran: K3 | Issue: #11 | Gün: G1 (ADR-003 ve ADR-004 ile birlikte onaylanır)
+# Dolduran: K2 (Osman) | Issue: #11 | Gün: G1 (ADR-003 ve ADR-004 ile birlikte onaylanır)
 #
 # Eklenecek ayarlar:
 #   - Seçim teknikleri: Mutual Information, L1-cezalı Logistic Regression,

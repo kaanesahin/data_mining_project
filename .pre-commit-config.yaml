@@ -1,10 +1,15 @@
-# pre-commit kancaları: G1'de #9 ile doldurulacak.
-# Dolduran: K2 | Issue: #9 | Gün: G1 (9 Aralık 2026)
+# pre-commit kancaları (isteğe bağlı): commit öncesi ruff kontrolü ve biçimlendirme.
+# Dolduran: K2 (Osman) | Issue: #9 | Tarih: 11 Aralık 2026
 #
-# Eklenecek kancalar:
-#   - ruff (lint, otomatik düzeltme) ve ruff-format
-#   - nbstripout (notebook çıktılarını commit öncesi temizler)
-#   Kanca sürümleri (rev) requirements.txt'teki ruff ve nbstripout sürümleriyle aynı tutulur.
-#
-# UYARI: #9 doldurana kadar bu dosya yalnızca yorum içerir; o zamana kadar
-#        "pre-commit install" çalıştırmayın, aksi halde commit'ler hata verir.
+# Kullanmak isteyen: pip install pre-commit && pre-commit install
+# Asıl kontrol CI'dadır (.github/workflows/ci.yml); kanca kurmak zorunlu değil.
+# rev, requirements.txt'teki ruff sürümüyle aynı tutulur (ruff==0.17.7).
+# nbstripout eklenmedi: requirements.txt'te yok ve notebooks/ şu an boş.
+
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
