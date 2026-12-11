@@ -1,2 +1,4 @@
 # Ham veri bayt bayt korunur: satır sonu dönüşümü yapılmaz, SHA256 her platformda aynı kalır (TV-01).
 data/raw/** -text
+# Dondurulmuş fold ataması da bayt bayt korunur; SHA256'sı registry'ye yazılır.
+data/metadata/folds.csv -text
