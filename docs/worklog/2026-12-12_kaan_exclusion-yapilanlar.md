@@ -205,12 +205,12 @@ Bu adımdaki dışlama tablosu, `exclusion.py`, testler, ADR-002 dışlama böl�
 
 Kaan'ın kontrol ettiği çıktılar:
 
-- [ ] ruff çıktısı ("All checks passed!")
-- [ ] pytest çıktısı (76 passed)
-- [ ] 33 dışlanan sütun ve kategori sayıları
-- [ ] X (1978, 778) ve y dağılımı (1064 / 914)
-- [ ] ADR-002 dışlama bölümü
+- [x] ruff çıktısı ("All checks passed!")
+- [x] pytest çıktısı (76 passed)
+- [x] 33 dışlanan sütun ve kategori sayıları
+- [x] X (1978, 778) ve y dağılımı (1064 / 914)
+- [x] ADR-002 dışlama bölümü
 
 ## 12. Commit bilgisi
 
-Commit: (commit sonrası eklenecek)
+Commit: `143d989271e7d0f01c3ea109c3ed0a22fcdc92fb` (kısa: `143d989`), "feat: column exclusion table (33 columns, 778 valid features) and tests", 12 Aralık 2026 16:24, `main`'e push edildi. Bu commit, bu rapordaki 8 dosyanın hepsini içerir.

@@ -21,6 +21,7 @@ paths:
   results_tables: results/tables                      # tables used in the report
   results_figures: results/figures                    # figures used in the report
   registry: experiments/registry.csv                  # one row per official experiment run
+  clustering_config: configs/clustering/clustering.yaml  # clustering settings (PCA, algorithms, k range)
 
 # Expected shape of the raw CSV; loading fails if it differs.
 raw_shape:

@@ -1,6 +1,6 @@
 # Extension 1 kararlılık ayarları: src/extension1/stability.py okur.
 # E1 yeni model eğitmez; RQ1'in seçim kaydını (selection_log) kullanır.
-# Dolduran: K3 | Issue: #11 | Gün: G1
+# Dolduran: K4 (Kaan) | Issue: #11 | Gün: G1
 #
 # Eklenecek ayarlar:
 #   - min_folds: çekirdek kümeye girmek için en az fold sayısı
