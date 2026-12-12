@@ -96,7 +96,6 @@ Görev listesi: "13 modelin hepsi fit + predict_proba çalışmalı" → sağlan
 
 1. `cv_runner.py`: her fold'da `preprocess` hattı + model yalnızca eğitim satırlarına fit, test satırlarında `compute_all`. `preprocess.py` (Kaan) gelince.
 2. `src/rq1/selection.py`: rq1.yaml'daki üç teknik.
-3. Push sonrası GitHub Actions'ın yeşil olduğunu kontrol etmek.
 
 ## 10. Nasıl tekrar üretilir
 
@@ -115,10 +114,11 @@ models.yaml, models.py, test_models.py, rq1.yaml ve bu rapor Claude (claude.ai) 
 
 Osman'ın kontrol ettiği çıktılar:
 
-- [ ] ruff çıktısı ("All checks passed!")
-- [ ] pytest: test_models 8 passed; tüm repo hiç failed yok
-- [ ] GitHub Actions yeşil (push sonrası)
+- [x] ruff çıktısı ("All checks passed!")
+- [x] pytest: test_models 8 passed; tüm repo 98 passed
+- [x] GitHub Actions yeşil (CI #7, commit `a12de0b`, 37 s)
 
 ## 12. Commit bilgisi
 
-(push sonrası doldurulacak)
+- Modeller ve RQ1 ayarları: `e7c7746`, "feat: fixed parameters for 12 classifiers", 12 Aralık 2026 18:21, `main`'e push edildi (`models.yaml`, `models.py`, `test_models.py`, `rq1.yaml`).
+- Rapor ve AI kaydı: `a12de0b`, "docs: Osman models worklog, AI log and commit hashes", 12 Aralık 2026 18:21, `main`'e push edildi. CI #7 yeşil.
