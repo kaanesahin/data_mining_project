@@ -1,1 +1,34 @@
-column,reason
+column,category,reason,source
+FIPSST,administrative,State code of the survey geography; the project description excludes it from predictors.,Project-description.pdf p.1
+FWC,administrative,Survey weight; the project description excludes it from predictors.,Project-description.pdf p.1
+STRATUM,administrative,Survey design stratum; the project description excludes it from predictors.,Project-description.pdf p.1
+YEAR,administrative,"Survey year is 2023 for every child, so the column is constant and carries no information.",data/metadata/data_profile.csv
+child_id,identifier,Row identifier with no information about the child.,Project-description.pdf p.1
+ASDDrType_23,leakage,"Values 3, 4, 5 and 99 (886 children) always have target 0, so the column leaks the target.",results/tables/leakage_scan.csv
+flourishing_all4,target,"Target variable; it is what the models predict, so it is never a predictor.",Project-description.pdf p.1
+K6Q70_R,target_derived,Flourishing item for ages 0-5; excluded as a flourishing-derived variable.,Project-description.pdf p.1
+K6Q71_R,target_derived,Flourishing item asked at all ages; the project description excludes it from predictors.,Project-description.pdf p.1
+K6Q72_R,target_derived,Flourishing item for ages 0-5; excluded as a flourishing-derived variable.,Project-description.pdf p.1
+K6Q73_R,target_derived,Flourishing item for ages 0-5; excluded as a flourishing-derived variable.,Project-description.pdf p.1
+K7Q82_R,target_derived,Flourishing item for ages 6-17; the project description excludes it from predictors.,Project-description.pdf p.1
+K7Q83_R,target_derived,Flourishing item for ages 6-17; the project description excludes it from predictors.,Project-description.pdf p.1
+K7Q84_R,target_derived,Flourishing item for ages 6-17; the project description excludes it from predictors.,Project-description.pdf p.1
+K7Q85_R,target_derived,Flourishing item for ages 6-17; the project description excludes it from predictors.,Project-description.pdf p.1
+SchlEngage_23,target_derived,School engagement indicator computed from the excluded items K7Q82_R and K7Q83_R.,Project-description.pdf p.1
+cares_23,target_derived,Recode of the excluded item K7Q82_R.,Project-description.pdf p.1
+curious0to5_23,target_derived,Recoded flourishing item for ages 0-5.,Project-description.pdf p.1
+curious6to17_23,target_derived,Recoded K6Q71_R flourishing item for ages 6-17.,Project-description.pdf p.1
+finishes_23,target_derived,Recode of the excluded item K7Q84_R.,Project-description.pdf p.1
+flourish6mto17_23,target_derived,Combined flourishing indicator for ages 6 months to 17 years.,Project-description.pdf p.1
+flrish0to5_23,target_derived,Flourishing indicator for ages 0-5.,Project-description.pdf p.1
+flrish6to17_23,target_derived,Flourishing indicator for ages 6-17.,Project-description.pdf p.1
+flrsh0to5ct,target_derived,Count of flourishing items met for ages 0-5.,Project-description.pdf p.1
+flrsh6to17ct,target_derived,"Count of flourishing items met for ages 6-17, computed from K6Q71_R, K7Q84_R and K7Q85_R.",Project-description.pdf p.1
+homework_23,target_derived,Recode of the excluded item K7Q83_R.,Project-description.pdf p.1
+nomFlrish6mto5_23,target_derived,National outcome measure of flourishing for ages 6 months to 5 years.,Project-description.pdf p.1
+nomFlrish6to17CSHCN_23,target_derived,National outcome measure of flourishing for ages 6-17 with special health care needs.,Project-description.pdf p.1
+nomFlrish6to17_23,target_derived,National outcome measure of flourishing for ages 6-17.,Project-description.pdf p.1
+resil0to5_23,target_derived,Recoded flourishing item for ages 0-5.,Project-description.pdf p.1
+resil6to17_23,target_derived,Recode of the excluded item K7Q85_R.,Project-description.pdf p.1
+smile_23,target_derived,Recoded flourishing item for ages 0-5.,Project-description.pdf p.1
+tender_23,target_derived,Recoded flourishing item for ages 0-5.,Project-description.pdf p.1

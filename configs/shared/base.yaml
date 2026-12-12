@@ -12,7 +12,7 @@ paths:
   dataset_version: data/metadata/dataset_version.md   # source, size and SHA256 record of the raw CSV
   processed_dir: data/processed                       # generated intermediate data, not tracked by git
   folds: data/metadata/folds.csv                      # fixed stratified 5-fold assignment (child_id, fold), frozen once created
-  exclusion_table: data/metadata/exclusion_table.csv  # excluded columns with reasons (32 columns -> 779 valid features)
+  exclusion_table: data/metadata/exclusion_table.csv  # excluded columns with reasons (33 columns -> 778 valid features)
   data_dictionary: data/metadata/data_dictionary.csv  # variable code, description, domain, type, special codes, source
   data_profile: data/metadata/data_profile.csv        # per-column type, unique values, special-code counts, missing rate
   feature_types: data/metadata/feature_types.csv      # continuous / categorical label for every valid feature
