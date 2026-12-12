@@ -17,74 +17,104 @@ args = parser.parse_args()
 # Read dataset column names dynamically
 columns = pd.read_csv(args.dataset, nrows=0).columns.tolist()
 
-# Read existing metadata
-draft = pd.read_csv(
-    METADATA / "feature_types_reviewed.csv",
-    keep_default_na=False
+# Read final feature metadata
+metadata = pd.read_csv(
+    METADATA / "feature_types.csv",
+    keep_default_na=False,
+    dtype=str
 )
 
+# Read exclusion table
 exclusion = pd.read_csv(
     METADATA / "exclusion_table.csv"
 )
+
+# Check required metadata fields
+required_fields = {"column", "type", "reason"}
+
+if not required_fields.issubset(metadata.columns):
+    raise ValueError("Required metadata fields are missing.")
 
 # Identify excluded features
 excluded = {"child_id", "flourishing_all4"}
 excluded.update(exclusion["column"].dropna())
 
 # Identify model input candidates
-model_columns = [
-    column for column in columns
-    if column not in excluded
+model_columns = set(columns) - excluded
+metadata_columns = set(metadata["column"])
+
+# Check duplicate feature definitions
+duplicates = metadata[
+    metadata["column"].duplicated(keep=False)
 ]
 
-# Check duplicate metadata entries
-if draft["column"].duplicated().any():
-    raise ValueError("Duplicate feature definitions found.")
+# Check missing and unexpected columns
+missing_columns = model_columns - metadata_columns
+unexpected_columns = metadata_columns - model_columns
 
-# Match metadata with current dataset
-features = pd.DataFrame({"column": model_columns})
+# Check excluded columns in metadata
+excluded_in_metadata = metadata_columns & excluded
 
-features = features.merge(
-    draft[["column", "type", "reason"]],
-    on="column",
-    how="left",
-    validate="one_to_one"
-)
-
-features = features.fillna("")
-
-# Check valid feature definitions
+# Check valid feature types and reasons
 valid_types = {"continuous", "categorical"}
 
-pending = features[
-    ~features["type"].isin(valid_types)
-    | features["reason"].str.strip().eq("")
+invalid_types = metadata[
+    ~metadata["type"].isin(valid_types)
 ]
 
-# Detect new dataset columns
-new_columns = [
-    column for column in model_columns
-    if column not in set(draft["column"])
+empty_reasons = metadata[
+    metadata["reason"].str.strip().eq("")
 ]
 
 # Display validation summary
 print("\n--- Feature Metadata Validation ---")
 print("Dataset columns:", len(columns))
-print("Excluded features:", len(set(columns) & excluded))
-print("Model input candidates:", len(features))
-print("Continuous:", (features["type"] == "continuous").sum())
-print("Categorical:", (features["type"] == "categorical").sum())
-print("Pending review:", len(pending))
-print("New columns:", len(new_columns))
+print("Excluded columns:", len(set(columns) & excluded))
+print("Expected model features:", len(model_columns))
+print("Metadata rows:", len(metadata))
 
-if new_columns:
-    print("\nNew columns requiring classification:")
-    for column in new_columns:
-        print(column)
+print("\n--- Feature Types ---")
+print("Continuous:", (metadata["type"] == "continuous").sum())
+print("Categorical:", (metadata["type"] == "categorical").sum())
 
-if not pending.empty:
-    print("\nFinal metadata is not ready.")
-    print("Complete the pending feature definitions.")
-else:
-    print("\nStructural validation passed.")
-    print("Source verification is still required.")
+print("\n--- Validation Checks ---")
+print("Duplicate entries:", len(duplicates))
+print("Missing columns:", len(missing_columns))
+print("Unexpected columns:", len(unexpected_columns))
+print("Excluded columns in metadata:", len(excluded_in_metadata))
+print("Invalid types:", len(invalid_types))
+print("Empty reasons:", len(empty_reasons))
+
+# Display problematic columns
+if not duplicates.empty:
+    print("\nDuplicates:", duplicates["column"].tolist())
+
+if missing_columns:
+    print("\nMissing:", sorted(missing_columns))
+
+if unexpected_columns:
+    print("\nUnexpected:", sorted(unexpected_columns))
+
+if excluded_in_metadata:
+    print("\nExcluded:", sorted(excluded_in_metadata))
+
+if not invalid_types.empty:
+    print("\nInvalid types:", invalid_types["column"].tolist())
+
+if not empty_reasons.empty:
+    print("\nEmpty reasons:", empty_reasons["column"].tolist())
+
+# Final validation result
+if (
+    not duplicates.empty
+    or missing_columns
+    or unexpected_columns
+    or excluded_in_metadata
+    or not invalid_types.empty
+    or not empty_reasons.empty
+):
+    print("\nStructural validation failed.")
+    raise SystemExit(1)
+
+print("\nStructural validation passed.")
+print("Source verification is still required.")
