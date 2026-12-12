@@ -1,7 +1,4 @@
 column,type,reason
-FWC,continuous,Numerical survey sampling weight
-STRATUM,categorical,Sampling stratum code
-FIPSST,categorical,State identification code
 HEIGHT,continuous,Height measurement
 FORMTYPE,categorical,Survey form type
 TOTKIDS_R,categorical,Grouped number of children
@@ -219,14 +216,6 @@ BESTFORCHILD,categorical,Coded response categories: How Often - Work to Decide T
 K3Q20,categorical,Coded response categories: Health Insurance - Benefits Cover Services (T1 T2 T3)
 K3Q22,categorical,Coded response categories: Health Insurance - Allow to See Provider (T1 T2 T3)
 K3Q21B,categorical,Coded response categories: How Often Costs Reasonable (T1 T2 T3)
-K6Q70_R,categorical,Coded response categories: Affectionate (T1)
-K6Q73_R,categorical,Coded response categories: Bounces Back (T1)
-K6Q71_R,categorical,Coded response categories: Show Interest and Curiosity (T1 T2 T3)
-K6Q72_R,categorical,Coded response categories: Smiles Laughs (T1)
-K7Q84_R,categorical,Coded response categories: Works to Finish Tasks Started (T2 T3)
-K7Q85_R,categorical,Coded response categories: Stays Calm and In Control When Challenged (T2 T3)
-K7Q82_R,categorical,Coded response categories: Cares About Doing Well in School (T2 T3)
-K7Q83_R,categorical,Coded response categories: Does All Required Homework (T2 T3)
 K7Q70_R,categorical,Coded response categories: Argues Too Much (T2 T3)
 BULLIED_R,categorical,"Coded response categories: Bullied, Picked On, or Excluded by Others (T2 T3)"
 BULLY,categorical,"Coded response categories: Bullies Others, Picks on Them, or Excludes Them (T2 T3)"
@@ -314,7 +303,6 @@ PLANNEEDS_R,categorical,Coded response categories: Plan Address Transition (T3)
 RHYMEWORD_R,categorical,Coded response categories: Rhyme Words (T1)
 GRADES,categorical,Coded response categories: Grades Received in School  (T2 T3)
 HOMEEVIC,categorical,Coded response categories: Worried about Being Evicted  (T1 T2 T3)
-YEAR,,
 CBSAFP_YN,categorical,Coded response categories: Core Based Statistical Area Status (Operational)
 METRO_YN,categorical,Coded response categories: Metropolitan Statistical Area Status (Operational)
 MPC_YN,categorical,Coded response categories: Metropolitan Principal City Status (Operational)
@@ -512,18 +500,6 @@ CSHCNComplexExp_23,categorical,Expanded complexity category
 DailyAct_23,categorical,Effect of health conditions on daily activities
 bully_23,categorical,Bullying behavior response category
 bullied_23,categorical,Bullying experience response category
-flrsh0to5ct,continuous,Count of early childhood flourishing indicators
-flrish0to5_23,,
-tender_23,,
-resil0to5_23,,
-curious0to5_23,,
-smile_23,categorical,Derived survey performance or outcome indicator
-flrsh6to17ct,continuous,Count of school-age flourishing indicators
-flrish6to17_23,,
-curious6to17_23,,
-finishes_23,,
-resil6to17_23,,
-flourish6mto17_23,,
 argue_23,categorical,Arguing behavior response category
 MakeFriend_23,categorical,Friendship difficulty category
 ADHDind_23,categorical,ADHD prevalence category
@@ -535,7 +511,6 @@ ASDSevInd_23,categorical,Autism severity category
 ASDMed_23,categorical,Autism medication status
 ASDBehTreat_23,categorical,Autism behavioral treatment status
 ASDAge_23,,
-ASDDrType_23,categorical,Health care provider category
 MedEmotion_23,categorical,Medication use indicator
 MEDB10ScrQ5_23,categorical,Mental or behavioral condition indicator
 CurrIns_23,categorical,Health insurance status or coverage category
@@ -624,9 +599,6 @@ frustrated_23,categorical,Frustration obtaining services response category; cour
 FASDeval_23,categorical,Receipt of fetal alcohol spectrum disorder evaluation indicator; course variable directory
 SpEducPln_23,categorical,Special education or early intervention plan indicator; course variable directory
 SpEdAge_23,,
-SchlEngage_23,categorical,School participation or performance category
-cares_23,,
-homework_23,,
 grades6to11_23,categorical,School participation or performance category
 grades12to17_23,categorical,School participation or performance category
 ReptGrade_23,categorical,School participation or performance category
@@ -800,9 +772,6 @@ nomCavities_23,categorical,Derived survey performance or outcome indicator
 nomChHlthSt_23,categorical,Derived survey performance or outcome indicator
 nomObesity6to17_23,categorical,Obesity status category
 nomSystCareCSHCN_23,categorical,Derived survey performance or outcome indicator
-nomFlrish6mto5_23,categorical,Derived survey performance or outcome indicator
-nomFlrish6to17_23,categorical,Derived survey performance or outcome indicator
-nomFlrish6to17CSHCN_23,categorical,Derived survey performance or outcome indicator
 nomACE2more_23,categorical,Derived survey performance or outcome indicator
 smSmoking_23,categorical,Derived survey performance or outcome indicator
 smPhysAct12to17_23,categorical,Derived survey performance or outcome indicator
