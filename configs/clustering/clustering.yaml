@@ -1,0 +1,20 @@
+# Clustering settings: src/clustering/runner.py reads them; the seed comes from base.yaml.
+# Owner: K4 (Kaan) | Date: 2026-12-12
+# The target is never a clustering input; it is used only afterwards for interpretation.
+# k selection rule (in runner.py): highest silhouette wins; on a tie the smaller k is chosen.
+
+# Share of variance kept by PCA before clustering; the number of components follows from it.
+pca_variance: 0.80
+
+# Algorithms: kmeans (K-Means), ward (agglomerative, Ward linkage), gmm (Gaussian Mixture).
+algorithms: [kmeans, ward, gmm]
+
+# Every algorithm is run for k = k_min .. k_max (inclusive).
+k_min: 2
+k_max: 8
+
+# K-Means restarts with different starting centroids; the best run is kept.
+kmeans_n_init: 10
+
+# Covariance type of the Gaussian Mixture.
+gmm_covariance_type: full
