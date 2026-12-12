@@ -193,4 +193,4 @@ Kaan'ın kontrol ettiği çıktılar:
 
 ## 12. Commit bilgisi
 
-Commit: (commit sonrası eklenecek)
+Commit: `07554f2f49f78ad6aab23f5c712942a26927d501` (kısa: `07554f2`), "feat: clustering runner with config and tests; fill AI log, e1 owner, exclusion worklog", 12 Aralık 2026 16:54, `main`'e push edildi. Bu commit, bu rapordaki dosyaların hepsini içerir.
