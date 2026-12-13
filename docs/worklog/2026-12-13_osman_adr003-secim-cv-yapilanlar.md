@@ -137,11 +137,12 @@ ADR-003, rq1.yaml değişikliği, selection.py, cv_runner.py, registry.py, testl
 
 Osman'ın kontrol ettiği çıktılar:
 
-- [ ] ADR-003 okundu, kriter onaylandı
-- [ ] ruff çıktısı ("All checks passed!")
-- [ ] pytest: 29 yeni test geçti; tüm repo hiç failed yok
-- [ ] GitHub Actions yeşil (push sonrası)
+- [x] ADR-003 okundu, kriter onaylandı (eşik 0,02 ekip planındaki gibi bırakıldı)
+- [x] ruff çıktısı ("All checks passed!")
+- [x] pytest: 29 yeni test geçti; tüm repo 167 passed, 3 skipped
+- [x] GitHub Actions yeşil (CI #13, commit `b6c3fd6`, 44 s)
 
 ## 12. Commit bilgisi
 
-(push sonrası doldurulacak)
+- ADR-003, seçim, CV ve kayıt: `7fdbffc`, "feat: ADR-003, RQ1 feature selection, CV runner and experiment registry", 13 Aralık 2026 19:16, `main`'e push edildi (`ADR-003.md`, `rq1.yaml`, `selection.py`, `cv_runner.py`, `registry.py`, 3 test dosyası). ADR-003 böylece gerçek veriyle hiçbir seçim ya da sınıflandırma çalıştırılmadan repoya girdi.
+- Rapor ve AI kaydı: `b6c3fd6`, "docs: Osman worklog and AI log for 13 Dec", 13 Aralık 2026 19:16, `main`'e push edildi. CI #13 yeşil.
