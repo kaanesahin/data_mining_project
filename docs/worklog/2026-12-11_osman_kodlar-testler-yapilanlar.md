@@ -85,13 +85,12 @@ Görev listesindeki referans değer (GPS-UPM ≈ 0,7492) birebir tuttu. Elle hes
 
 - Pozitif sınıf 1'dir (`flourishing_all4 = 1`).
 - Eşik varsayılan 0,5; eşik ayarı yapılmıyor (ADR-003: hiperparametre ayarı yok).
-- CI'ın ilk çalışmasının sonucu push sonrası GitHub'daki Actions sekmesinden kontrol edilecek.
+- CI ilk çalışması (#1) yeşil geçti; ekibin sonraki 5 push'u da yeşil.
 
 ## 9. Açık konular ve sonraki adımlar
 
-1. Push sonrası Actions sekmesinde CI'ın yeşil olduğunu kontrol etmek.
-2. `configs/shared/models.yaml` + `src/evaluation/models.py` (12 algoritma + Dummy).
-3. `src/evaluation/cv_runner.py` (folds.csv ile).
+1. `configs/shared/models.yaml` + `src/evaluation/models.py` (12 algoritma + Dummy).
+2. `src/evaluation/cv_runner.py` (folds.csv ile).
 
 ## 10. Nasıl tekrar üretilir
 
@@ -116,9 +115,11 @@ Osman'ın kontrol ettiği çıktılar:
 - [x] ruff çıktısı ("All checks passed!")
 - [x] pytest çıktısı (test_metrics: 7 passed; tüm repo: hiç failed yok)
 - [x] GPS-UPM referans değeri (0,7492)
-- [ ] CI ilk çalışması yeşil (Actions sekmesi, push sonrası)
+- [x] CI ilk çalışması yeşil (Actions sekmesi, CI #1, commit `22e4ec7`, 39 s)
 
 ## 12. Commit bilgisi
 
 - Ortam: `af1c661`, "chore: pin Python 3.11 environment", 10 Aralık 2026 21:42, `main`'e push edildi.
-- Metrikler + test altyapısı/CI: (push sonrası doldurulacak)
+- Metrikler: `7ef8606`, "feat: evaluation metrics incl. GPS-UPM", 11 Aralık 2026 21:42, `main`'e push edildi (`metrics.py`, `test_metrics.py`).
+- Test altyapısı/CI: `d852155`, "ci: run ruff and pytest on every push", 11 Aralık 2026 21:43, `main`'e push edildi (`pyproject.toml`, `ci.yml`, `.pre-commit-config.yaml`, `rq1.yaml`, `selection.py`).
+- Rapor ve AI kaydı: `22e4ec7`, "docs: Osman worklog and AI usage log", 11 Aralık 2026 21:43, `main`'e push edildi. Bu commit CI'ın ilk çalışmasını (#1) başlattı ve yeşil geçti; sonraki 5 çalışma da (#2–#6) yeşil.

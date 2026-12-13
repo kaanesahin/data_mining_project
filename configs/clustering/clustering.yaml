@@ -18,3 +18,10 @@ kmeans_n_init: 10
 
 # Covariance type of the Gaussian Mixture.
 gmm_covariance_type: full
+
+# Cluster profiles: number of most distinctive features reported for every cluster.
+profile_top_n: 20
+
+# A reduced feature set is comparable to the full set if the adjusted Rand index reaches this
+# value and the order of the clusters by flourishing rate is preserved (ADR-004).
+comparable_min_ari: 0.5

@@ -22,6 +22,7 @@ paths:
   results_figures: results/figures                    # figures used in the report
   registry: experiments/registry.csv                  # one row per official experiment run
   clustering_config: configs/clustering/clustering.yaml  # clustering settings (PCA, algorithms, k range)
+  models_config: configs/shared/models.yaml              # 12 classifiers and the Dummy reference (K2)
 
 # Expected shape of the raw CSV; loading fails if it differs.
 raw_shape:

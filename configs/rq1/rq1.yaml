@@ -1,12 +1,30 @@
-# RQ1 değişken seçimi ayarları: src/rq1/selection.py ve src/rq1/consensus.py okur.
-# Dolduran: K2 (Osman) | Issue: #11 | Gün: G1 (ADR-003 ve ADR-004 ile birlikte onaylanır)
-#
-# Eklenecek ayarlar:
-#   - Seçim teknikleri: Mutual Information, L1-cezalı Logistic Regression,
-#     Random Forest önemi
-#   - k listesi: seçilecek değişken sayıları
-#   - L1-LR C yolu: başlangıç C, artış çarpanı, en fazla adım sayısı
-#   - Random Forest: önem hesabındaki ağaç sayısı
-#   - Konsensüs kuralı: bir değişkenin konsensüs kümesine girmesi için seçilmesi
-#     gereken en az fold sayısı ve küme eksik kalırsa tamamlama yöntemi
-#   - Seed base.yaml'dan alınır
+# RQ1 feature-selection settings: src/rq1/selection.py and src/rq1/consensus.py read them.
+# Owner: K2 (Osman) | Issue: #11 | Date: 2026-12-12
+# The seed comes from base.yaml. Selection is fitted on the training rows of each fold only.
+
+# Selection techniques:
+#   mi = Mutual Information (filter), l1 = L1-penalised Logistic Regression (embedded),
+#   rf = Random Forest impurity importance (tree-based).
+techniques: [mi, l1, rf]
+
+# Number of features kept by every technique (the full valid set is the reference).
+k_values: [10, 25, 50, 100]
+
+# L1-LR: C starts small and grows by c_factor until at least k features are non-zero;
+# the k largest |coefficients| are kept. Stops after c_max_steps steps.
+l1:
+  c_start: 0.001
+  c_factor: 2.0
+  c_max_steps: 30
+  max_iter: 2000
+
+# Random Forest used only to rank features by importance.
+rf:
+  n_estimators: 300
+
+# Consensus (Extension 1 input): a feature enters the consensus set of a technique and k if it is
+# selected in at least min_folds of the 5 folds. If fewer than k features qualify, the set is
+# completed with the next features by mean rank across folds.
+consensus:
+  min_folds: 3
+  fill: mean_rank

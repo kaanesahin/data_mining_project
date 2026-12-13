@@ -1,10 +1,61 @@
-# Sınıflandırma modelleri: src/evaluation/models.py modelleri yalnızca bu dosyadan kurar.
-# Dolduran: K2 | Issue: #17 | Gün: G0 taslak, G2 kesin | Metodoloji onayı: K3 (#11, G1)
+# Classification models: src/evaluation/models.py builds the models only from this file.
+# Owner: K2 (Osman) | Issue: #17 | Date: 2026-12-12
 #
-# Eklenecek ayarlar:
-#   - 12 sınıflandırıcı; her biri için ad, scikit-learn sınıfı ve sabit parametreler:
-#     Logistic Regression, LDA, Gaussian NB, k-NN, Decision Tree, Random Forest,
-#     Extra Trees, AdaBoost, Gradient Boosting, HistGradientBoosting, SVM (RBF), MLP
-#   - Dummy referansı (çoğunluk sınıfı): 12 modele sayılmaz, "rastgeleden iyi mi" çizgisi
-#   - random_state: seed base.yaml'dan alınır
-#   - Hiperparametre ayarı yapılmaz (ADR-003); parametreler sabittir
+# 12 classifiers with fixed parameters; no hyperparameter tuning (ADR-003).
+# random_state comes from base.yaml (seed) and is set on every model that accepts it.
+# "class" must be a scikit-learn class path; "params" are passed to it unchanged.
+# The Dummy reference does not count towards the 12: it is the "better than chance?" line.
+
+models:
+  - name: LogisticRegression
+    class: sklearn.linear_model.LogisticRegression
+    params: {C: 0.1, max_iter: 2000}
+
+  - name: LDA
+    class: sklearn.discriminant_analysis.LinearDiscriminantAnalysis
+    params: {solver: lsqr, shrinkage: auto}
+
+  - name: GaussianNB
+    class: sklearn.naive_bayes.GaussianNB
+    params: {}
+
+  - name: kNN
+    class: sklearn.neighbors.KNeighborsClassifier
+    params: {n_neighbors: 15}
+
+  - name: DecisionTree
+    class: sklearn.tree.DecisionTreeClassifier
+    params: {max_depth: 6}
+
+  - name: RandomForest
+    class: sklearn.ensemble.RandomForestClassifier
+    params: {n_estimators: 300}
+
+  - name: ExtraTrees
+    class: sklearn.ensemble.ExtraTreesClassifier
+    params: {n_estimators: 300}
+
+  - name: AdaBoost
+    class: sklearn.ensemble.AdaBoostClassifier
+    params: {}
+
+  - name: GradientBoosting
+    class: sklearn.ensemble.GradientBoostingClassifier
+    params: {}
+
+  - name: HistGradientBoosting
+    class: sklearn.ensemble.HistGradientBoostingClassifier
+    params: {}
+
+  - name: SVM_RBF
+    class: sklearn.svm.SVC
+    params: {kernel: rbf, probability: true}
+
+  - name: MLP
+    class: sklearn.neural_network.MLPClassifier
+    params: {hidden_layer_sizes: [64], early_stopping: true}
+
+reference:
+  name: Dummy
+  class: sklearn.dummy.DummyClassifier
+  params: {strategy: most_frequent}
