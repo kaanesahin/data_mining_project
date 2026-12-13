@@ -163,11 +163,11 @@ Kod, testler, ADR metinleri ve bu rapor Claude Code ile taslak olarak hazırland
 
 Kaan'ın kontrol ettiği çıktılar:
 
-- [ ] ruff çıktısı ("All checks passed!")
-- [ ] pytest çıktısı (138 passed, 3 skipped)
-- [ ] ADR-002'deki 96 kararı
-- [ ] ADR-004'teki kriter
+- [x] ruff çıktısı ("All checks passed!")
+- [x] pytest çıktısı (138 passed, 3 skipped)
+- [x] ADR-002'deki 96 kararı
+- [x] ADR-004'teki kriter
 
 ## 12. Commit bilgisi
 
-Commit: (commit sonrası eklenecek)
+Commit: `d57cc234a8316b75ad3c7294f614dffe358cad60` (kısa: `d57cc23`), "feat: fold-wise preprocessing, cluster profiles, ADR-004 and code 96 decision", 13 Aralık 2026 14:01, `main`'e push edildi. Bu commit, bu rapordaki 13 dosyanın hepsini içerir.
