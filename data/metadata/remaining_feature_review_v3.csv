@@ -1,0 +1,151 @@
+column,dtype_raw,n_unique_mapped,source_context,description,response_definition,proposed_type,reason,review_status,evidence,observed_values
+BIRTH_YR,int64,18,,Birth Year (T1 T2 T3),"What year was this child born?
+[2005-2023]",continuous,Numerical calendar year of birth,source_supported,Official response definition: [2005-2023],2018 | 2019 | 2006 | 2017 | 2016 | 2008 | 2009 | 2012 | 2011 | 2014 | 2015 | 2020 | 2007 | 2013 | 2010 | 2005 | 2021 | 9999 | 2023
+hrsareg,int64,10,,,,,,unresolved,,5 | 4 | 6 | 9 | 3 | 7 | 1 | 8 | 10 | 2
+FamCount_23,int64,5,"ld and Family Demographics BornUSA_23 Children who were born in U.S. Child and Family Demographics FamCount_23 Number of family members Child and Family Demographics MilitarySt_23 Military status of adult(s) in household National Performance Measures npmExBrstfed6mto2y_23 NPM: Breastfeeding, age 6 months - 2 years National Performance Measures npmHousing",,,,,unresolved,,3 | 2 | 4 | 1 | 5 | 99
+OralProb_23,int64,3,,,,categorical,Reported health symptom or condition status,provisional,Variable name; response codes not supplied,2 | 1 | 99 | 95
+toothache_23,int64,3,,,,categorical,Reported health symptom or condition status,provisional,Variable name; response codes not supplied,2 | 1 | 99 | 95
+gumbleed_23,int64,3,,,,categorical,Reported health symptom or condition status,provisional,Variable name; response codes not supplied,2 | 1 | 99 | 95
+cavities_23,int64,3,,,,categorical,Reported health symptom or condition status,provisional,Variable name; response codes not supplied,2 | 1 | 99 | 95
+ExBrstfed6mto2y_23,int64,5,,,,,,unresolved,,90 | 95 | 3 | 1 | 2 | 4 | 99
+fruit_23,int64,7,,,,,,unresolved,,90 | 5 | 2 | 3 | 6 | 1 | 4 | 95 | 99
+SugarDrink_23,int64,7,,,,,,unresolved,,90 | 1 | 2 | 3 | 4 | 5 | 6 | 95 | 99
+vegetables_23,int64,7,,,,,,unresolved,,90 | 2 | 1 | 3 | 4 | 5 | 6 | 99 | 95
+MealSkip_23,int64,3,,,,categorical,Reported eating behavior response category,provisional,Variable name; response codes not supplied,2 | 90 | 1 | 99
+LowInterest_23,int64,3,,,,categorical,Reported eating behavior response category,provisional,Variable name; response codes not supplied,2 | 90 | 1 | 99
+PickyEat_23,int64,3,,,,categorical,Reported eating behavior response category,provisional,Variable name; response codes not supplied,1 | 2 | 90 | 99
+binge_23,int64,3,,,,categorical,Reported eating behavior response category,provisional,Variable name; response codes not supplied,2 | 90 | 1 | 99
+purge_23,int64,3,,,,categorical,Reported eating behavior response category,provisional,Variable name; response codes not supplied,2 | 90 | 1 | 99
+DietPills_23,int64,3,,,,categorical,Reported eating behavior response category,provisional,Variable name; response codes not supplied,2 | 90 | 99 | 1
+OverExercise_23,int64,3,,,,categorical,Reported eating behavior response category,provisional,Variable name; response codes not supplied,2 | 90 | 99 | 1
+FearToEat_23,int64,3,,,,categorical,Reported eating behavior response category,provisional,Variable name; response codes not supplied,2 | 90 | 1 | 99
+PrntCncrn_23,int64,4,,,,,,unresolved,,90 | 95 | 3 | 2 | 1 | 99
+BodyImage_23,int64,4,,,,,,unresolved,,3 | 90 | 2 | 1 | 99
+PhysAct_23,int64,5,"Indicator 1.4b: Ever told that child is overweight Physical, Oral Health and Functional Status PhysAct_23 Indicator 1.5: Physical activity, age 6- 17 years Physical, Oral Health and Functional Status OutdrsWkDay_23 Time spent outdoors on most weekdays, age 3-5 years Physical, Oral Health and Functional Status OutdrsWkend_23 Time spent outdoors on",,,categorical,"Coded survey response: Indicator 1.5: Physical activity, age 6-",provisional,Course variable directory and observed response codes; full code labels not verified.,2 | 90 | 1 | 3 | 4 | 99
+OutdrsWkend_23,int64,5,"Time spent outdoors on most weekdays, age 3-5 years Physical, Oral Health and Functional Status OutdrsWkend_23 Time spent outdoors on an average weekend, age 3-5 years Physical, Oral Health and Functional Status WgtConcn_23 Indicator 1.6: Concerns about current weight Physical, Oral Health and Functional Status LowBWght_23 Indicator 1.7: Low birth we",,,categorical,Coded survey response: Time spent outdoors on an average,provisional,Course variable directory and observed response codes; full code labels not verified.,90 | 1 | 2 | 3 | 95 | 4 | 99
+OutdrsWkDay_23,int64,5,"23 Indicator 1.5: Physical activity, age 6- 17 years Physical, Oral Health and Functional Status OutdrsWkDay_23 Time spent outdoors on most weekdays, age 3-5 years Physical, Oral Health and Functional Status OutdrsWkend_23 Time spent outdoors on an average weekend, age 3-5 years Physical, Oral Health and Functional Status WgtConcn_23 Indicator 1.6: Co",,,categorical,Coded survey response: Time spent outdoors on most,provisional,Course variable directory and observed response codes; full code labels not verified.,90 | 1 | 2 | 95 | 3 | 4 | 99
+BloodScr_23,int64,3,,,,categorical,Reported screening status,provisional,Variable name; response codes not supplied,1 | 2 | 3 | 99
+CystFibScr_23,int64,3,,,,categorical,Reported screening status,provisional,Variable name; response codes not supplied,1 | 99 | 2 | 3
+BrainInjTold_23,int64,3,,,,categorical,Reported health symptom or condition status,provisional,Variable name; response codes not supplied,1 | 3 | 2 | 99
+HeartBorn_23,int64,3,,,,categorical,Reported health symptom or condition status,provisional,Variable name; response codes not supplied,1 | 3 | 2 | 99
+qualnum4_23,int64,5,,,,,,unresolved,,4 | 3 | 2 | 0 | 1
+rxmeds_23,int64,2,,,,categorical,Special health care needs qualifying indicator,provisional,Variable name; response codes not supplied,2 | 1
+serve_23,int64,2,,,,categorical,Special health care needs qualifying indicator,provisional,Variable name; response codes not supplied,1 | 2
+func_23,int64,2,,,,categorical,Special health care needs qualifying indicator,provisional,Variable name; response codes not supplied,1 | 2
+therapy_23,int64,2,,,,categorical,Special health care needs qualifying indicator,provisional,Variable name; response codes not supplied,1 | 2
+mhealth_23,int64,2,,,,categorical,Special health care needs qualifying indicator,provisional,Variable name; response codes not supplied,1 | 2
+mhneeds_23,int64,3,,,,,,unresolved,,1 | 2 | 3
+ASDAge_23,int64,4,"r 2.8c: Received behavioral treatment for autism/ASD, age 3-17 years Emotional and Mental Health ASDAge_23 Indicator 2.8d: Age of diagnosis for autism/ASD, age 3-17 years Emotional and Mental Health ASDDrType_23 Indicator 2.8e: Type of doctor or provider first to tell child had autism/ASD, age 3-17 years Emotional and Mental Health MedEmotion_23 Ind",,,categorical,Coded survey response: Indicator 2.8d: Age of diagnosis for,provisional,Course variable directory and observed response codes; full code labels not verified.,2 | 3 | 1 | 99 | 95
+expense_23,int64,5,,,,,,unresolved,,0 | 3 | 2 | 1 | 95 | 99
+OutOfPckt_23,int64,5,Coverage insurance_23 Indicator 3.4a: Adequate and continuous insurance Health Insurance Coverage OutOfPckt_23 Indicator 3.6: Out-of-pocket cost for medical and health care Health Care Access and Activities MedCare_23 Indicator 4.1: Medical care visit Health Care Access and Activities VideoPhone_23 Received health care visits by video or phone Health Ca,,,categorical,Coded survey response: Indicator 3.6: Out-of-pocket cost for,provisional,Course variable directory and observed response codes; full code labels not verified.,1 | 4 | 2 | 3 | 5 | 99
+VisitTime_23,int64,4,"ities PrevMed_23 Indicator 4.1a: Preventive care visit/check-up Health Care Access and Activities VisitTime_23 Indicator 4.1b: Time with doctor during preventive care visit/check-up Health Care Access and Activities PrivateTalk_23 Indicator 4.1c: Doctor spoke with child privately, age 12-17 years Health Care Access and Activities DentCare_23 Indicator 4.",,,categorical,Coded survey response: Indicator 4.1b: Time with doctor during,provisional,Course variable directory and observed response codes; full code labels not verified.,2 | 3 | 1 | 95 | 99
+DentCheck_23,int64,4,,,,categorical,Reported dental service response category,provisional,Variable name; response codes not supplied,1 | 3 | 2 | 99 | 95
+DentCleaning_23,int64,4,,,,categorical,Reported dental service response category,provisional,Variable name; response codes not supplied,1 | 3 | 2 | 99 | 95
+DentInstruct_23,int64,4,,,,categorical,Reported dental service response category,provisional,Variable name; response codes not supplied,1 | 2 | 3 | 99 | 95
+DentXray_23,int64,4,,,,categorical,Reported dental service response category,provisional,Variable name; response codes not supplied,1 | 2 | 3 | 99 | 95
+fluoride_23,int64,4,,,,categorical,Reported dental service response category,provisional,Variable name; response codes not supplied,1 | 2 | 3 | 99 | 95
+sealant_23,int64,4,,,,categorical,Reported dental service response category,provisional,Variable name; response codes not supplied,2 | 3 | 1 | 99 | 95
+EyeGlassContact_23,int64,3,,,,categorical,Reported health symptom or condition status,provisional,Variable name; response codes not supplied,3 | 1 | 2 | 99
+VisionDisorder_23,int64,3,,,,categorical,Reported health symptom or condition status,provisional,Variable name; response codes not supplied,3 | 2 | 1 | 99
+ERVisit_23,int64,4,"commended for an eye examination or additional vision services Health Care Access and Activities ERVisit_23 Indicator 4.7: Hospital emergency room visit Health Care Access and Activities HospitalStay_23 Indicator 4.7a: Hospital admission Health Care Access and Activities DrAskConc_23 Indicator 4.9: Doctor asked about parental concerns, age 0-5 years",,,categorical,Coded survey response: Indicator 4.7: Hospital emergency,provisional,Course variable directory and observed response codes; full code labels not verified.,1 | 2 | 3 | 4 | 99
+SpSerAge_23,int64,4,erv_23 Indicator 4.11: Special services for developmental needs Health Care Access and Activities SpSerAge_23 Indicator 4.11a: Age started receiving special services for developmental needs Health Care Access and Activities MedHome_23 Indicator 4.12: Medical home Health Care Access and Activities PerDrNs_23 Indicator 4.12a: Personal doctor or nurse He,,,categorical,Coded survey response: Indicator 4.11a: Age started receiving,provisional,Course variable directory and observed response codes; full code labels not verified.,2 | 1 | 3 | 0 | 99
+FamCent_23,int64,3,"vities UsualSck_23 Indicator 4.12b: Usual sources for sick care Health Care Access and Activities FamCent_23 Indicator 4.12c: Family-centered care Health Care Access and Activities NoRefPrb_23 Indicator 4.12d: Problems getting referrals, all children Health Care Access and Activities NoRefPrb2_23 Difficulties getting referrals, among children who neede",,,categorical,Family-centered care indicator,provisional,Course description,1 | 2 | 0 | 99
+time_23,int64,4,,,,,,unresolved,,1 | 2 | 3 | 0 | 99
+listen_23,int64,4,,,,,,unresolved,,1 | 2 | 0 | 3 | 99
+sensitiv_23,int64,4,,,,,,unresolved,,1 | 2 | 0 | 3 | 99
+info_23,int64,4,,,,,,unresolved,,1 | 2 | 0 | 3 | 99
+partner_23,int64,4,,,,,,unresolved,,1 | 2 | 3 | 0 | 99
+HelpCoord_23,int64,3,,,,,,unresolved,,2 | 1 | 95 | 99
+ExtraHelp_23,int64,3,,,,,,unresolved,,2 | 1 | 95 | 99
+OtherComm_23,int64,3,,,,,,unresolved,,2 | 1 | 95 | 99
+SatOthComm_23,int64,3,,,,,,unresolved,,96 | 1 | 2 | 95 | 99
+DrCommR_23,int64,4,,,,,,unresolved,,1 | 2 | 0 | 3 | 99
+ShareDec_23,int64,3,"rR_23 Effective care coordination, among children who needed it Health Care Access and Activities ShareDec_23 Indicator 4.14: Shared decision- making Health Care Access and Activities Transition_23 Indicator 4.15: Transition to adult health care, age 12-17 years Health Care Access and Activities SystCare2_23 Indicator 4.17: Systems of care Health Care A",,,categorical,Shared decision-making indicator,provisional,Course description,1 | 0 | 2 | 99
+DiscussOpt_23,int64,5,,,,,,unresolved,,1 | 0 | 2 | 95 | 3 | 99
+RaiseConc_23,int64,5,,,,,,unresolved,,1 | 0 | 2 | 95 | 3 | 99
+BestChoice_23,int64,5,,,,,,unresolved,,1 | 0 | 2 | 95 | 3 | 99
+Transition_23,int64,3,"d Activities ShareDec_23 Indicator 4.14: Shared decision- making Health Care Access and Activities Transition_23 Indicator 4.15: Transition to adult health care, age 12-17 years Health Care Access and Activities SystCare2_23 Indicator 4.17: Systems of care Health Care Access and Activities ForgoneCare_23 Indicator 4.18: Forgone health care Health Care Acce",,,categorical,Transition to adult health care indicator,provisional,Course description,90 | 2 | 1 | 99
+TimeAlone_23,int64,3,,,,,,unresolved,,90 | 2 | 1 | 99
+ActiveWork_23,int64,3,,,,,,unresolved,,90 | 1 | 2 | 99
+TrtAdult_23,int64,3,,,,,,unresolved,,90 | 2 | 95 | 1 | 99
+ChngeAge_23,int64,4,,,,,,unresolved,,90 | 2 | 1 | 3 | 99
+PosChoice_23,int64,4,,,,,,unresolved,,90 | 1 | 2 | 3 | 99
+GainSkill_23,int64,4,,,,,,unresolved,,90 | 1 | 2 | 3 | 99
+PlanCare_23,int64,3,,,,,,unresolved,,90 | 2 | 1 | 99
+PlanAccess_23,int64,3,,,,,,unresolved,,90 | 95 | 1 | 2 | 99
+PlanNeeds_23,int64,4,,,,,,unresolved,,90 | 95 | 2 | 1 | 3 | 99
+MedHistory_23,int64,3,,,,,,unresolved,,90 | 1 | 2 | 99
+InsNeeds_23,int64,3,,,,,,unresolved,,90 | 2 | 1 | 99
+SystCare2_23,int64,2,"ndicator 4.15: Transition to adult health care, age 12-17 years Health Care Access and Activities SystCare2_23 Indicator 4.17: Systems of care Health Care Access and Activities ForgoneCare_23 Indicator 4.18: Forgone health care Health Care Access and Activities MedBills_23 Indicator 4.19: Problem paying medical bills Health Care Access and Activities fru",,,categorical,Systems of care indicator,provisional,Course description,2 | 1
+sys0to11care2_23,int64,3,,,,,,unresolved,,2 | 95 | 1
+SpEdAge_23,int64,5,".1: Special education plan or early intervention plan, 1-17 years Community and School Activities SpEdAge_23 Indicator 5.1a: Age started special education or early intervention plan, 1- 17 years Community and School Activities SchlEngage_23 Indicator 5.2: School engagement, age 6-17 years Community and School Activities grades6to11_23 Indicator 5.2a: C",,,categorical,Coded survey response: Indicator 5.1a: Age started special,provisional,Course variable directory and observed response codes; full code labels not verified.,2 | 3 | 1 | 0 | 99 | 95
+SchlMiss_23,int64,7,"icator 5.3: Repeated one or more grades in school, age 6-17 years Community and School Activities SchlMiss_23 Indicator 5.4: Missed school days, age 6-17 years Community and School Activities AftSchAct_23 Indicator 5.5: Participation in organized activities, age 6-17 years Community and School Activities EventPart_23 Indicator 5.6: Parents participated",,,categorical,"Coded survey response: Indicator 5.4: Missed school days, age",provisional,Course variable directory and observed response codes; full code labels not verified.,90 | 2 | 3 | 1 | 5 | 4 | 6 | 99
+SchoolReadiness_23,int64,4,"5.9: Children who have one or more adult mentors, age 6-17 years Community and School Activities SchoolReadiness_23 Indicator 5.11: School readiness, age 3-5 years Family Health and Activities MothPhyH_23 Indicator 6.1: Physical health status of mother Family Health and Activities FathPhyH_23 Indicator 6.1a: Physical health status of father Family Health an",,,categorical,School readiness assessment category,provisional,Course description,90 | 1 | 2 | 3
+EL_domain_23,int64,4,,,,,,unresolved,,90 | 1 | 3 | 2 | 99
+RecogBegin_23,int64,6,,,,,,unresolved,,90 | 5 | 1 | 4 | 2 | 95 | 3 | 99
+SameSound_23,int64,6,,,,,,unresolved,,90 | 5 | 4 | 95 | 1 | 2 | 3 | 99
+WriteName_23,int64,6,,,,,,unresolved,,90 | 5 | 95 | 1 | 4 | 2 | 3 | 99
+ReadOneDigit_23,int64,6,,,,,,unresolved,,90 | 1 | 5 | 95 | 2 | 4 | 3 | 99
+SimpleAddition_23,int64,6,,,,,,unresolved,,90 | 5 | 95 | 4 | 1 | 2 | 3 | 99
+GroupOfObjects_23,int64,6,,,,,,unresolved,,90 | 5 | 95 | 1 | 2 | 4 | 3 | 99
+CountToR_23,int64,5,,,,,,unresolved,,90 | 4 | 1 | 3 | 2 | 95 | 99
+RecogLetter_23,int64,6,,,,,,unresolved,,90 | 1 | 95 | 5 | 4 | 2 | 3 | 99
+RhymeWordR_23,int64,5,,,,,,unresolved,,90 | 1 | 95 | 2 | 3 | 4 | 99
+SE_domain_23,int64,4,,,,,,unresolved,,90 | 1 | 2 | 3 | 99
+ClearExp_23,int64,6,,,,,,unresolved,,90 | 5 | 4 | 95 | 2 | 1 | 3 | 99
+FocusOn_23,int64,6,,,,,,unresolved,,90 | 4 | 3 | 2 | 95 | 5 | 1 | 99
+NameEmotions_23,int64,6,,,,,,unresolved,,90 | 5 | 4 | 95 | 2 | 3 | 1 | 99
+PlayWell_23,int64,6,,,,,,unresolved,,90 | 4 | 2 | 3 | 95 | 5 | 1 | 99
+HurtSad_23,int64,6,,,,,,unresolved,,90 | 4 | 2 | 95 | 5 | 1 | 3 | 99
+ShareToys_23,int64,6,,,,,,unresolved,,90 | 4 | 3 | 95 | 2 | 5 | 1 | 99
+SR_domain_23,int64,4,,,,,,unresolved,,90 | 1 | 2 | 3 | 99
+StartNewAct_23,int64,6,,,,,,unresolved,,90 | 2 | 4 | 3 | 95 | 1 | 5 | 99
+temperR_23,int64,6,,,,,,unresolved,,90 | 4 | 3 | 2 | 95 | 5 | 1 | 99
+distracted_23,int64,6,,,,,,unresolved,,90 | 2 | 4 | 3 | 1 | 95 | 99 | 5
+CalmDownR_23,int64,6,,,,,,unresolved,,90 | 4 | 3 | 2 | 95 | 1 | 5 | 99
+WaitForTurn_23,int64,6,,,,,,unresolved,,90 | 4 | 2 | 3 | 95 | 1 | 5 | 99
+M_domain_23,int64,4,,,,,,unresolved,,90 | 1 | 2 | 3 | 99
+BounceBall_23,int64,5,,,,,,unresolved,,90 | 3 | 2 | 1 | 95 | 4 | 99
+DrawCircle_23,int64,5,,,,,,unresolved,,90 | 3 | 2 | 1 | 95 | 4 | 99
+DrawFace_23,int64,5,,,,,,unresolved,,90 | 1 | 3 | 2 | 95 | 4 | 99
+DrawPerson_23,int64,5,,,,,,unresolved,,90 | 1 | 95 | 2 | 3 | 4 | 99
+H_domain_23,int64,4,,,,,,unresolved,,90 | 3 | 2 | 1
+HardWork_23,int64,6,,,,,,unresolved,,90 | 4 | 3 | 95 | 5 | 2 | 1 | 99
+OneWord_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied,90 | 1 | 2 | 99 | 95
+TwoWords_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied,90 | 1 | 2 | 99 | 95
+ThreeWords_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied,90 | 1 | 2 | 99 | 95
+AskQuest1_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied,90 | 2 | 1 | 99 | 95
+AskQuest2_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied,90 | 2 | 1 | 99 | 95
+TellStory_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied,90 | 2 | 1 | 99 | 95
+understand_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied,90 | 1 | 2 | 99 | 95
+directions_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied,90 | 1 | 2 | 99 | 95
+point_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied,90 | 1 | 2 | 99 | 95
+TwoStepDirec_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied,90 | 1 | 2 | 99 | 95
+Understand2_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied,90 | 1 | 2 | 99 | 95
+ShareIdeas_23,int64,4,,,,,,unresolved,,2 | 90 | 3 | 1 | 99
+readto_23,int64,5,"ivities Shareldeas_23 Indicator 6.6: Family shares ideas, 6- 17 years Family Health and Activities readto_23 Indicator 6.7: Family reads to children, 0-5 years Family Health and Activities SingStory_23 Indicator 6.8: Family sings and tells stories to children, 0-5 years Family Health and Activities MealTogether_23 Indicator 6.9: Family eats meals toge",,,categorical,"Coded survey response: Indicator 6.7: Family reads to children,",provisional,Course variable directory and observed response codes; full code labels not verified.,90 | 4 | 2 | 3 | 1 | 99
+SingStory_23,int64,5,"ivities readto_23 Indicator 6.7: Family reads to children, 0-5 years Family Health and Activities SingStory_23 Indicator 6.8: Family sings and tells stories to children, 0-5 years Family Health and Activities MealTogether_23 Indicator 6.9: Family eats meals together Family Health and Activities ScreenTime_23 Indicator 6.10: Time spent in front of TV, co",,,categorical,Coded survey response: Indicator 6.8: Family sings and tells,provisional,Course variable directory and observed response codes; full code labels not verified.,90 | 4 | 2 | 3 | 1 | 99
+MealTogether_23,int64,4,"Indicator 6.8: Family sings and tells stories to children, 0-5 years Family Health and Activities MealTogether_23 Indicator 6.9: Family eats meals together Family Health and Activities ScreenTime_23 Indicator 6.10: Time spent in front of TV, computer, phone or electronic device Family Health and Activities FamResilience_23 Indicator 6.12: Family resilience",,,categorical,Coded survey response: Indicator 6.9: Family eats meals,provisional,Course variable directory and observed response codes; full code labels not verified.,4 | 3 | 2 | 1 | 99
+ScreenTime_23,int64,5,"Activities MealTogether_23 Indicator 6.9: Family eats meals together Family Health and Activities ScreenTime_23 Indicator 6.10: Time spent in front of TV, computer, phone or electronic device Family Health and Activities FamResilience_23 Indicator 6.12: Family resilience Family Health and Activities ACE2more_23 Indicator 6.13: Adverse childhood experienc",,,categorical,Coded survey response: Indicator 6.10: Time spent in front of,provisional,Course variable directory and observed response codes; full code labels not verified.,5 | 3 | 4 | 2 | 1 | 99
+CtFamRes_23,int64,5,,,,,,unresolved,,4 | 3 | 2 | 0 | 1 | 99
+TalkAbout_23,int64,3,,,,,,unresolved,,1 | 2 | 3 | 99
+WrkToSolve_23,int64,3,,,,,,unresolved,,1 | 2 | 3 | 99
+strengths_23,int64,3,,,,,,unresolved,,1 | 2 | 3 | 99
+hopeful_23,int64,3,,,,,,unresolved,,1 | 2 | 3 | 99
+ACEincome_23,int64,4,,,,,,unresolved,,1 | 2 | 3 | 4 | 99
+ACEincome2_23,int64,2,,,,,,unresolved,,2 | 1 | 99
+DiffCare_23,int64,4,,,,,,unresolved,,4 | 3 | 2 | 1 | 99
+bother_23,int64,4,,,,,,unresolved,,3 | 2 | 1 | 4 | 99
+angry_23,int64,4,,,,,,unresolved,,2 | 1 | 3 | 4 | 99
+TimeCoord_23,int64,5,Time spent providing at home health care for children who needed it Family Health and Activities TimeCoord_23 Indicator 6.20b: Time spent coordinating health care for children who needed it Family Health and Activities BedTime_23 Indicator 6.24: Child goes to bed at same time on weeknights Family Health and Activities HrsSleep_23 Indicator 6.25: Adequa,,,categorical,Coded survey response: Indicator 6.20b: Time spent,provisional,Course variable directory and observed response codes; full code labels not verified.,95 | 1 | 2 | 3 | 4 | 99
+FoodCash2_23,int64,2,,,,,,unresolved,,2 | 1 | 99
+MissRentMortgage_23,int64,3,,,,,,unresolved,,2 | 1 | 3 | 99
+PlacesLived_23,int64,2,,,,,,unresolved,,1 | 2 | 99
+NbhdAmenities_23,int64,5,"nd Support SchlSafe_23 Indicator 7.3: Safe school, age 6-17 years Neighborhood Safety and Support NbhdAmenities_23 Indicator 7.4: Neighborhood amenities Neighborhood Safety and Support NbhdDetract_23 Indicator 7.5: Presence of detracting neighborhood elements Whole Child Risk Index WCRIdomains_23 Whole Child Risk Index - domain count Whole Child Risk Index",,,,,unresolved,,4 | 3 | 2 | 1 | 0 | 99
+NbhdDetract_23,int64,4,and Support NbhdAmenities_23 Indicator 7.4: Neighborhood amenities Neighborhood Safety and Support NbhdDetract_23 Indicator 7.5: Presence of detracting neighborhood elements Whole Child Risk Index WCRIdomains_23 Whole Child Risk Index - domain count Whole Child Risk Index RiskCombo_23 Whole Child Risk Index - domain combinations Child and Family Demograph,,,,,unresolved,,0 | 1 | 2 | 3 | 99
+MedRisk2more_23,int64,3,,,,categorical,Threshold indicator for risk factors,provisional,Variable name; response codes not supplied,3 | 2 | 1
+MedRisk1more_23,int64,2,,,,categorical,Threshold indicator for risk factors,provisional,Variable name; response codes not supplied,1 | 2
+SocRisk2more_23,int64,3,,,,categorical,Threshold indicator for risk factors,provisional,Variable name; response codes not supplied,1 | 2 | 3 | 99
+SocRisk1more_23,int64,2,,,,categorical,Threshold indicator for risk factors,provisional,Variable name; response codes not supplied,2 | 1 | 99
+RelHlthRisk2more_23,int64,3,,,,categorical,Threshold indicator for risk factors,provisional,Variable name; response codes not supplied,1 | 2 | 3 | 99
+RelHlthRisk1more_23,int64,2,,,,categorical,Threshold indicator for risk factors,provisional,Variable name; response codes not supplied,1 | 2 | 99

@@ -1,0 +1,779 @@
+column,type,reason
+HEIGHT,continuous,Height measurement
+FORMTYPE,categorical,Survey form type
+TOTKIDS_R,categorical,Grouped number of children
+TENURE,categorical,Housing tenure category
+HHLANGUAGE,categorical,Household language category
+SC_AGE_YEARS,continuous,Child age in years
+SC_SEX,categorical,Sex category
+BIRTH_MO,categorical,Birth month category
+BIRTH_YR,,
+K6Q41R_STILL,categorical,Coded response categories: Stopped Breastfeeding - Still Breastfeeding (T1)
+K6Q42R_NEVER,categorical,Coded response categories: First Fed Formula - Never (T1)
+K6Q43R_NEVER,categorical,Coded response categories: First Fed Other - Never (T1)
+K6Q13A,categorical,Coded response categories: Questionnaire Covers Talks or Speech Sounds Concerns (T1)
+K6Q13B,categorical,Coded response categories: Questionnaire Covers Interaction Concerns (T1)
+K6Q14A,categorical,Coded response categories: Questionnaire Covers Words and Phrases Concerns (T1)
+K6Q14B,categorical,Coded response categories: Questionnaire Covers Behaves and Gets Along Concerns (T1)
+EYECARE1,categorical,Coded response categories: Eye Doctor Care - Examination (T1 T2 T3)
+EYECARE2,categorical,Coded response categories: Eye Doctor Care - Corrective Lenses (T1 T2 T3)
+EYECARE3,categorical,Coded response categories: Eye Doctor Care - Vision Disorder (T1 T2 T3)
+EYECARE4,categorical,Coded response categories: Eye Doctor Care - Some other care (T1 T2 T3)
+K4Q30_R_1,categorical,Coded response categories: Dental Provider Visit - Dentist (T1 T2 T3)
+K4Q30_R_2,categorical,Coded response categories: Dental Provider Visit - Other (T1 T2 T3)
+K4Q30_R_3,categorical,Coded response categories: Dental Provider Visit - No (T1 T2 T3)
+DENTALSERV1,categorical,Coded response categories: Dental Service - Check-up (T1 T2 T3)
+DENTALSERV2,categorical,Coded response categories: Dental Service - Cleaning (T1 T2 T3)
+DENTALSERV3,categorical,Coded response categories: Dental Service - Instructions on Toothbrushing (T1 T2 T3)
+DENTALSERV4,categorical,Coded response categories: Dental Service - X-Rays (T1 T2 T3)
+DENTALSERV5,categorical,Coded response categories: Dental Service - Fluoride Treatment (T1 T2 T3)
+DENTALSERV6,categorical,Coded response categories: Dental Service - Sealant (T1 T2 T3)
+DENTALSERV7,categorical,Coded response categories: Dental Service - Don't Know (T1 T2 T3)
+SESPLANYR,continuous,Age at first special education plan in years
+SESPLANMO,continuous,Age at first special education plan in months
+K4Q37,continuous,Age at first special services in years
+SPCSERVMO,continuous,Age at first special services in months
+K11Q43R,continuous,Number of residential moves
+PLACESLIVED,categorical,Coded response categories: Number of placed the child has lived  (T1 T2 T3)
+A1_AGE,continuous,Age of the first adult
+A2_AGE,continuous,Age of the second adult
+HHCOUNT,continuous,Number of people living in the household
+FAMCOUNT,continuous,Number of family members
+BREATHING,categorical,Coded response categories: Difficulty Breathing Past 12 Months (T1 T2 T3)
+SWALLOWING,categorical,Coded response categories: Difficulty Swallowing Past 12 Months (T1 T2 T3)
+STOMACH,categorical,Coded response categories: Difficulty Stomach Past 12 Months (T1 T2 T3)
+PHYSICALPAIN,categorical,Coded response categories: Difficulty Physical Pain Past 12 Months (T1 T2 T3)
+HANDS,categorical,Coded response categories: Difficulty Hands Past 12 Months (T1)
+COORDINATION,categorical,Coded response categories: Difficulty Coordination Past 12 Months (T1)
+TOOTHACHES,categorical,Coded response categories: Difficulty Toothaches Past 12 Months (T1 T2 T3)
+GUMBLEED,categorical,Coded response categories: Difficulty Bleeding Gums Past 12 Months (T1 T2 T3)
+CAVITIES,categorical,Coded response categories: Difficulty Cavities Past 12 Months (T1 T2 T3)
+MEMORYCOND,categorical,"Coded response categories: Serious Difficulty Concentrating, Remembering, or Making Decisions (T2 T3)"
+WALKSTAIRS,categorical,Coded response categories: Serious Difficulty Walking or Climbing Stairs (T2 T3)
+DRESSING,categorical,Coded response categories: Difficulty Dressing or Bathing (T2 T3)
+ERRANDALONE,categorical,Coded response categories: Difficulty Doing Errands Alone (T3)
+K2Q43B,categorical,Coded response categories: Deafness (T1 T2 T3)
+BLINDNESS,categorical,Coded response categories: Blindness (T1 T2 T3)
+ALLERGIES,categorical,Allergy status
+K2Q40A,categorical,Coded response categories: Asthma (T1 T2 T3)
+AUTOIMMUNE,categorical,Coded response categories: Autoimmune Disease (T1 T2 T3)
+K2Q61A,categorical,Coded response categories: Cerebral Palsy (T1 T2 T3)
+DIABETES,categorical,Diabetes status
+K2Q42A,categorical,Coded response categories: Epilepsy (T1 T2 T3)
+HEART,categorical,Coded response categories: Heart Condition (T1 T2 T3)
+HEADACHE,categorical,Coded response categories: Headaches (T1 T2 T3)
+K2Q38A,categorical,Coded response categories: Tourette Syndrome (T1 T2 T3)
+K2Q33A,categorical,Coded response categories: Anxiety (T1 T2 T3)
+K2Q32A,categorical,Coded response categories: Depression (T1 T2 T3)
+DOWNSYN,categorical,Coded response categories: Down Syndrome (T1 T2 T3)
+BLOOD,categorical,Coded response categories: Blood Disorder (T1 T2 T3)
+CYSTFIB,categorical,Coded response categories: Cystic Fibrosis (T1 T2 T3)
+FASD,categorical,Coded response categories: Fetal Alcohol Spectrum Disorder (FASD) (T1 T2 T3)
+K2Q34A,categorical,Coded response categories: Behavior Problems (T1 T2 T3)
+K2Q34B,categorical,Coded response categories: Behavior Problems Currently (T1 T2 T3)
+K2Q36A,categorical,Coded response categories: Developmental Delay (T1 T2 T3)
+K2Q36B,categorical,Coded response categories: Developmental Delay Currently (T1 T2 T3)
+K2Q60A,categorical,Coded response categories: Intellectual Disability (T1 T2 T3)
+K2Q37A,categorical,Coded response categories: Speech Disorder (T1 T2 T3)
+K2Q37B,categorical,Coded response categories: Speech Disorder Currently (T1 T2 T3)
+K2Q30A,categorical,Coded response categories: Learning Disability (T1 T2 T3)
+K2Q30B,categorical,Coded response categories: Learning Disability Currently (T1 T2 T3)
+AUTISMMED,categorical,Coded response categories: Autism ASD - Medication Currently (T1 T2 T3)
+AUTISMTREAT,categorical,Coded response categories: Autism ASD - Behavioral Treatment (T1 T2 T3)
+K2Q31A,categorical,Coded response categories: ADD/ADHD (T1 T2 T3)
+CONCUSSION,categorical,Coded response categories: Concussion/Brain Injury (T1 T2 T3)
+K2Q05,categorical,Coded response categories: Born 3 or More Weeks Before Due Date (T1 T2 T3)
+K6Q40,categorical,Coded response categories: Ever Breastfed (T1)
+S4Q01,categorical,Coded response categories: Doctor Visit (T1 T2 T3)
+DOCPRIVATE,categorical,Coded response categories: Child Spoke with Doctor Privately (T3)
+OVERWEIGHT,categorical,Coded response categories: Doctor Identified as Overweight (T1 T2 T3)
+K6Q10,categorical,"Coded response categories: Asked about Learning, Development, Behavior Concerns (T1)"
+K6Q12,categorical,Coded response categories: Questionnaire - Development Concerns (T1)
+ENGAGE_FAST,categorical,Coded response categories: Eating Engagement - Fasting (T2 T3)
+ENGAGE_INTEREST,categorical,Coded response categories: Eating Engagement - No Interest (T2 T3)
+ENGAGE_PICKY,categorical,Coded response categories: Eating Engagement - Picky (T2 T3)
+ENGAGE_BINGE,categorical,Coded response categories: Eating Engagement - Binging (T2 T3)
+ENGAGE_PURG,categorical,Coded response categories: Eating Engagement - Purging (T2 T3)
+ENGAGE_PILLS,categorical,Coded response categories: Eating Engagement - Pills (T2 T3)
+ENGAGE_EXERCISE,categorical,Coded response categories: Eating Engagement - Over-Exercise (T2 T3)
+ENGAGE_NOEAT,categorical,Coded response categories: Eating Engagement - Not Eating (T2 T3)
+K4Q01,categorical,Coded response categories: Place Usually Goes Sick (T1 T2 T3)
+USUALGO,categorical,Coded response categories: Place Usually Goes for Preventive Care (T1 T2 T3)
+USUALSICK,categorical,Coded response categories: Place Usually Goes for Sick Same As Preventive (T1 T2 T3)
+VISIONSCREENOTHER,categorical,Coded response categories: Vision Screening from Other Provider (T1 T2 T3)
+VISIONEXAMREC,categorical,Coded response categories: Vision Test Recommended  (T1 T2 T3)
+EYEDOCTOR,categorical,Coded response categories: Visition Tested by Eye Doctor (T1 T2 T3)
+K4Q23,categorical,Coded response categories: Emotions Concentration Behavior Medication (T1 T2 T3)
+K4Q27,categorical,Coded response categories: Needed Health Care Not Received (T1 T2 T3)
+HOSPITALSTAY,categorical,Coded response categories: Admitted to Hospital (T1 T2 T3)
+K6Q15,categorical,Coded response categories: Special Education Plan (T1 T2 T3)
+SESCURRSVC,categorical,Coded response categories: Special Education Plan - Currently (T1 T2 T3)
+K4Q36,categorical,Coded response categories: Received Special Services (T1 T2 T3)
+K4Q38,categorical,Coded response categories: Received Special Services - Currently (T1 T2 T3)
+K5Q10,categorical,Coded response categories: Need a Referral (T1 T2 T3)
+DECISIONS_R,categorical,Coded response categories: Health Care Decisions Needed (T1 T2 T3)
+K5Q21,categorical,Coded response categories: Arrange Or Coordinate Care Extra Help (T1 T2 T3)
+TREATCHILD,categorical,Coded response categories: Doctors Treat Only Children (T3)
+TREATADULT,categorical,Coded response categories: Talked About Child Seeing Doctors Who Treat Adults (T3)
+MEDHISTORY,categorical,Coded response categories: Receive Summary of Medical History (T3)
+WRITEPLAN,categorical,Coded response categories: Doctor Worked with You and Child To Create Written Plan (T3)
+RECEIVECOPY,categorical,Coded response categories: Have Access to Plan of Care (T3)
+HEALTHKNOW,categorical,Coded response categories: How Child Will Be Insured as an Adult (T3)
+KEEPINSADULT,categorical,Coded response categories: How to Obtain/Keep Health Insurance as Child Becomes Adult (T3)
+CURRCOV,categorical,Coded response categories: Health Insurance Coverage - Currently Covered (Use CURRINS) (T1 T2 T3)
+K12Q03,categorical,Coded response categories: Health Insurance - Current/Former Employer or Union (T1 T2 T3)
+K12Q04,categorical,Coded response categories: Health Insurance - Insurance Company (T1 T2 T3)
+K12Q12,categorical,Coded response categories: Health Insurance - Government Assistance Plan (T1 T2 T3)
+TRICARE,categorical,Coded response categories: Health Insurance - TRICARE (T1 T2 T3)
+K11Q03R,categorical,Coded response categories: Health Insurance - Indian Health Service (T1 T2 T3)
+HCCOVOTH,categorical,Coded response categories: Health Insurance - Other (T1 T2 T3)
+K3Q25,categorical,Coded response categories: Problems Paying for Medical or Health Care (T1 T2 T3)
+STOPWORK,categorical,Coded response categories: Past 12 Months - Stopped Working because of Health Status (T1 T2 T3)
+CUTHOURS,categorical,Coded response categories: Past 12 Months -Cut Hours because of Health Conditions (T1 T2 T3)
+AVOIDCHG,categorical,Coded response categories: Past 12 Months - Avoided Changing Jobs to Maintain Health Insurance (T1 T2 T3)
+ONEWORD,categorical,Coded response categories: Say One Word (T1)
+TWOWORDS,categorical,Coded response categories: Use Two Words Together (T1)
+THREEWORDS,categorical,Coded response categories: Use Three Words Together (T1)
+ASKQUESTION,categorical,"Coded response categories: Ask Questions: Who, What, When, Where (T1)"
+ASKQUESTION2,categorical,"Coded response categories: Ask Questions:  Why, How (T1)"
+TELLSTORY,categorical,Coded response categories: Tell a Story (T1)
+UNDERSTAND,categorical,"Coded response categories: Understand ""No"" (T1)"
+DIRECTIONS,categorical,Coded response categories: Follow Verbal Directions (T1)
+POINT,categorical,Coded response categories: Point to Things (T1)
+DIRECTIONS2,categorical,Coded response categories: Follow Two Step Directions (T1)
+UNDERSTAND2,categorical,"Coded response categories: Understand ""In"", ""On"", ""Under"" (T1)"
+REPEATED,categorical,Coded response categories: Child Repeated Any Grades (T2 T3)
+K7Q30,categorical,Coded response categories: Sports Team or Sports Lessons - Past 12 Months (T2 T3)
+K7Q31,categorical,Coded response categories: Clubs or Organizations - Past 12 Months (T2 T3)
+K7Q32,categorical,Coded response categories: Organized Activities or Lessons - Past 12 Months (T2 T3)
+K7Q37,categorical,Coded response categories: Community Service or Volunteer Work - Past 12 Months (T2 T3)
+K7Q38,categorical,Coded response categories: Paid Work or Regular Job - Past 12 Months (T2 T3)
+BORNUSA,categorical,Coded response categories: Born in the United States (T1 T2 T3)
+K8Q35,categorical,Coded response categories: Someone to Turn To for Emotional Support (T1 T2 T3)
+K6Q27,categorical,Coded response categories: Job Change Because Problems with Child Care (T1)
+K9Q40,categorical,Coded response categories: Anyone in Household Use Cigarettes (T1 T2 T3)
+VAPE,categorical,Coded response categories: Vape/E-Cigarettes inside of Home (T1 T2 T3)
+K11Q60,categorical,Coded response categories: Cash Assistance from Government - Past 12 Months (T1 T2 T3)
+K11Q61,categorical,Coded response categories: Food Stamps - Past 12 Months (T1 T2 T3)
+K11Q62,categorical,Coded response categories: Free or Reduced Cost Meals - Past 12 Months (T1 T2 T3)
+EBTCARDS,categorical,Coded response categories: School Meal Debit  (T1 T2 T3)
+S9Q34,categorical,Coded response categories: WIC Benefits - Past 12 Months (T1 T2 T3)
+SSI,categorical,Coded response categories: Receive SSI  (T1 T2 T3)
+K10Q11,categorical,Coded response categories: Neighborhood - Sidewalks or Walking Paths (T1 T2 T3)
+K10Q12,categorical,Coded response categories: Neighborhood - Park or Playground (T1 T2 T3)
+K10Q13,categorical,Coded response categories: Neighborhood - Recreation Center (T1 T2 T3)
+K10Q14,categorical,Coded response categories: Neighborhood - Library or Bookmobile (T1 T2 T3)
+K10Q20,categorical,Coded response categories: Neighborhood - Litter or Garbage (T1 T2 T3)
+K10Q22,categorical,Coded response categories: Neighborhood - Poorly Kept or Rundown Housing (T1 T2 T3)
+K10Q23,categorical,Coded response categories: Neighborhood - Vandalism (T1 T2 T3)
+K9Q96,categorical,Coded response categories: Other Adult Child Can Rely On For Advice (T2 T3)
+ACE3,categorical,Coded response categories: Child Experienced - Parent or Guardian Divorced (T1 T2 T3)
+ACE4,categorical,Coded response categories: Child Experienced - Parent or Guardian Died (T1 T2 T3)
+ACE5,categorical,Coded response categories: Child Experienced - Parent or Guardian Time in Jail (T1 T2 T3)
+ACE6,categorical,"Coded response categories: Child Experienced - Adults Slap, Hit, Kick, Punch Others (T1 T2 T3)"
+ACE7,categorical,Coded response categories: Child Experienced - Victim of Violence (T1 T2 T3)
+ACE8,categorical,Coded response categories: Child Experienced - Lived with Mentally Ill (T1 T2 T3)
+ACE9,categorical,Coded response categories: Child Experienced - Lived with Person with Alcohol/Drug Problem (T1 T2 T3)
+ACE10,categorical,Coded response categories: Child Experienced - Treated Unfairly Because of Race (T1 T2 T3)
+ACE11,categorical,Coded response categories: Child Experienced - Treated Unfairly Because of Health Condition (T1 T2 T3)
+VIDEOPHONE,categorical,Coded response categories: COVID - Virtual Health Care Visits (T1 T2 T3)
+K2Q36C,categorical,Coded response categories: Developmental Delay Severity Description (T1 T2 T3)
+K2Q30C,categorical,Coded response categories: Learning Disability Severity Description (T1 T2 T3)
+ENGAGECONCERN,categorical,Coded response categories: Concerned over Child's Engagement in Eating Behaviors (T2 T3)
+BODYIMAGE,categorical,Coded response categories: Child's concern over body image  (T2 T3)
+BOUNCEABALL,categorical,Coded response categories: Bounce Ball (T1)
+DRAWACIRCLE,categorical,Coded response categories: Draw a Circle (T1)
+DRAWAFACE,categorical,Coded response categories: Draw a Face (T1)
+DRAWAPERSON,categorical,Coded response categories: Draw a Person (T1)
+A1_SEX,categorical,Sex category of the first adult
+A1_BORN,categorical,Coded response categories: Adult 1 - Where Born (T1 T2 T3)
+A1_EMPLOYED_R,categorical,Coded response categories: Adult 1 - Current Employment Status (T1 T2 T3)
+A1_GRADE,categorical,Education level of the first adult
+A1_MARITAL,categorical,Marital status of the first adult
+A1_RELATION,categorical,Coded response categories: Adult 1 - How Related to Child (T1 T2 T3)
+A2_SEX,categorical,Sex category of the second adult
+A2_BORN,categorical,Coded response categories: Adult 2 - Where Born (T1 T2 T3)
+A2_EMPLOYED_R,categorical,Coded response categories: Adult 2 - Current Employment Status (T1 T2 T3)
+A2_GRADE,categorical,Education level of the second adult
+A2_MARITAL,categorical,Marital status of the second adult
+A2_RELATION,categorical,Coded response categories: Adult 2 - How Related to Child (T1 T2 T3)
+A1_ACTIVE,categorical,Coded response categories: Adult 1 - Active Duty (T1 T2 T3)
+A2_ACTIVE,categorical,Coded response categories: Adult 2 - Active Duty (T1 T2 T3)
+A1_PHYSHEALTH,categorical,Physical health rating
+A1_MENTHEALTH,categorical,Mental health rating
+A2_PHYSHEALTH,categorical,Physical health rating
+A2_MENTHEALTH,categorical,Mental health rating
+K2Q01,categorical,Coded response categories: General Health (T1 T2 T3)
+K2Q01_D,categorical,Coded response categories: Teeth Description (T1 T2 T3)
+K5Q40,categorical,Coded response categories: How Often - Spend Enough Time (T1 T2 T3)
+K5Q41,categorical,Coded response categories: How Often - Listen Carefully (T1 T2 T3)
+K5Q42,categorical,Coded response categories: How Often - Show Sensitivity (T1 T2 T3)
+K5Q43,categorical,Coded response categories: How Often - Provide Specific Information (T1 T2 T3)
+K5Q44,categorical,Coded response categories: How Often - Feel Like a Partner (T1 T2 T3)
+DISCUSSOPT,categorical,Coded response categories: How Often - Provider Discussed Range of Options (T1 T2 T3)
+RAISECONC,categorical,Coded response categories: How Often - Easy to Raise Concerns or Disagree (T1 T2 T3)
+BESTFORCHILD,categorical,Coded response categories: How Often - Work to Decide Together Treatment (T1 T2 T3)
+K3Q20,categorical,Coded response categories: Health Insurance - Benefits Cover Services (T1 T2 T3)
+K3Q22,categorical,Coded response categories: Health Insurance - Allow to See Provider (T1 T2 T3)
+K3Q21B,categorical,Coded response categories: How Often Costs Reasonable (T1 T2 T3)
+K7Q70_R,categorical,Coded response categories: Argues Too Much (T2 T3)
+BULLIED_R,categorical,"Coded response categories: Bullied, Picked On, or Excluded by Others (T2 T3)"
+BULLY,categorical,"Coded response categories: Bullies Others, Picks on Them, or Excludes Them (T2 T3)"
+RECOGBEGIN,categorical,Coded response categories: Recognize Beginning Sound of a Word (T1)
+SAMESOUND,categorical,Coded response categories: Words with Same Start Sound (T1)
+CLEAREXP,categorical,Coded response categories: How Often - Explain Things Good Idea (T1)
+WRITENAME,categorical,Coded response categories: How Often - Write First Name (T1)
+FOCUSON,categorical,Coded response categories: Focus on a Task (T1)
+READONEDIGIT,categorical,Coded response categories: Read One Digit (T1)
+SIMPLEADDITION,categorical,Coded response categories: Simple Addition (T1)
+GROUPOFOBJECTS,categorical,Coded response categories: Group of Objects (T1)
+NAMEEMOTIONS,categorical,Coded response categories: Recognize Emotion (T1)
+STARTNEWACT,categorical,Coded response categories: How Often - Difficulty End/Starting Activities (T1)
+TEMPER_R,categorical,Coded response categories: How Often - Loses Temper (T1)
+PLAYWELL,categorical,Coded response categories: How Often - Play Well with Others (T1)
+DISTRACTED,categorical,Coded response categories: How Often - Easily Distracted (T1)
+HURTSAD,categorical,Coded response categories: How Often - Show Concern (T1)
+CALMDOWN_R,categorical,Coded response categories: How Often - Calms Down When Excited (T1)
+WAITFORTURN,categorical,Coded response categories: How Often - Waits for Their Turn (T1)
+HARDWORK,categorical,Coded response categories: How Often - Work even when hard  (T1)
+SHARETOYS,categorical,Coded response categories: Share Toys (T1)
+RECOGABC,categorical,Coded response categories: Recognize Letters of Alphabet (T1)
+TALKABOUT,categorical,Coded response categories: Facing Problems - How Often Talk Together (T1 T2 T3)
+WKTOSOLVE,categorical,Coded response categories: Facing Problems - How Often Work Together (T1 T2 T3)
+STRENGTHS,categorical,Coded response categories: Facing Problems - How Often Draw on Strengths (T1 T2 T3)
+HOPEFUL,categorical,Coded response categories: Facing Problems - How Often Stay Hopeful (T1 T2 T3)
+K10Q30,categorical,Coded response categories: People In Neighborhood Help Each Other Out (T1 T2 T3)
+K10Q31,categorical,Coded response categories: Watch Out for Other's Children (T1 T2 T3)
+K10Q40_R,categorical,Coded response categories: Child is Safe In Neighborhood (T1 T2 T3)
+GOFORHELP,categorical,Coded response categories: Know Where to Go For Help (T1 T2 T3)
+K10Q41_R,categorical,Coded response categories: Child Is Safe at School (T2 T3)
+K8Q31,categorical,Coded response categories: How Often Have You Felt - Child Hard to Care For (T1 T2 T3)
+K8Q32,categorical,Coded response categories: How Often Have You Felt - Child Really Bothers You (T1 T2 T3)
+K8Q34,categorical,Coded response categories: How Often Have You Felt - Angry with Child (T1 T2 T3)
+HOWMUCH,categorical,Coded response categories: How Much Medical Health Care - Past 12 Months (T1 T2 T3)
+ATHOMEHC,categorical,Coded response categories: Hours Spent Providing Home Health Care (T1 T2 T3)
+ARRANGEHC,categorical,Coded response categories: Hours Spent Arranging Health Medical Care (T1 T2 T3)
+K7Q02R_R,categorical,Coded response categories: Days Child Missed School - Illness or Injury (T2 T3)
+K7Q04R_R,categorical,Coded response categories: Times School Contacted Household About Problems (T2 T3)
+PHYSACTIV,categorical,"Coded response categories: Exercise, Play Sport, or Physical Activity for 60 Minutes (T2 T3)"
+HOURSLEEP05,categorical,Coded response categories: Past Week - How Many Hours of Sleep Average (T1)
+HOURSLEEP,categorical,Coded response categories: Past Week - How Many Hours of Sleep Average (T2 T3)
+OUTDOORSWKDAY,categorical,Coded response categories: Time Spent Playing Outdoors - Weekday (T1)
+OUTDOORSWKEND,categorical,Coded response categories: Time Spent Playing Outdoors - Weekend (T1)
+SCREENTIME,categorical,"Coded response categories: How Much Time Spent with TV, Cellphone, Computer (T1 T2 T3)"
+K6Q60_R,categorical,Coded response categories: How Many Days Read to Child (T1)
+K6Q61_R,categorical,Coded response categories: How Many Days Tell Stories or Sing to Child (T1)
+K8Q11,categorical,Coded response categories: How Many Days - Family Eat Meal Together (T1 T2 T3)
+FOODSIT,categorical,Coded response categories: Food Situation In Household - Past 12 Months (T1 T2 T3)
+EVALFASD,categorical,Coded response categories: Evaluation for a Fetal Alcohol Spectrum Disorder Recommended (T1 T2 T3)
+RECEVALFASD,categorical,Coded response categories: Received an Evaluation for FASD (T1 T2 T3)
+POSCHOICE,categorical,Coded response categories: Doctor Worked with Child to Make Positive Choices (T3)
+GAINSKILLS,categorical,Coded response categories: Doctor Worked with Child to Gain Skills to Manage Health (T3)
+CHANGEAGE,categorical,Coded response categories: Doctor Worked with Child to Understand Health Care Changes (T3)
+MISSMORTGAGE,categorical,Coded response categories: Not Able to Pay Mortgage or Rent (T1 T2 T3)
+EVERHOMELESS,categorical,Coded response categories: Homeless or Lived in Shelter  (T1 T2 T3)
+HCABILITY,categorical,Coded response categories: Health Affected Ability - How Often (T1 T2 T3)
+HCEXTENT,categorical,Coded response categories: Health Affected Ability - Extent (T1 T2 T3)
+K4Q20R,categorical,Coded response categories: Preventive Visit - How Many Times (T1 T2 T3)
+DOCROOM,categorical,Coded response categories: Preventive Visit - How Long with Doctor (T1 T2 T3)
+WGTCONC,categorical,Coded response categories: Concerned About Weight (T1 T2 T3)
+GOWHENSICK,categorical,Coded response categories: Place Usually Goes Sick - Where (T1 T2 T3)
+DENTISTVISIT,categorical,Coded response categories: Preventive Dental Visit - How Many Visits (T1 T2 T3)
+K4Q22_R,categorical,Coded response categories: Mental Health Professional Treatment (T1 T2 T3)
+K4Q24_R,categorical,Coded response categories: Specialist Visit (T1 T2 T3)
+C4Q04,categorical,Coded response categories: Frustrated In Efforts to Get Service (T1 T2 T3)
+HOSPITALER,categorical,Coded response categories: Hospital Emergency Room Visits (T1 T2 T3)
+K4Q04_R,categorical,Coded response categories: Personal Doctor or Nurse - One or More (T1 T2 T3)
+K5Q20_R,categorical,Coded response categories: Arrange Or Coordinate Care Among Doctors (T1 T2 T3)
+K5Q30,categorical,Coded response categories: Communication Satisfaction Among Doctors (T1 T2 T3)
+K5Q31_R,categorical,"Coded response categories: Provider Communication with School, Child Care, Special Education Program (T1 T2"
+K8Q21,categorical,Coded response categories: Share Ideas or Talk About Things That Matter (T2 T3)
+K8Q30,categorical,Coded response categories: How Well Handling Demands of Raising Children (T1 T2 T3)
+COUNTTO_R,categorical,Coded response categories: Can Count How High (T1)
+K7Q33,categorical,Coded response categories: How Often Attend Events or Activities (T2 T3)
+BEDTIME,categorical,Coded response categories: How Often - Go to Bed at Same Time (T1 T2 T3)
+K3Q04_R,categorical,Coded response categories: Health Insurance Coverage - Past 12 Months (Use INSGAP) (T1 T2 T3)
+ACE1,categorical,Coded response categories: Hard to Cover Basics Like Food or Housing (T1 T2 T3)
+MAKEFRIEND,categorical,Coded response categories: Difficulty Making or Keeping Friends (T2 T3)
+STARTSCHOOL,categorical,Coded response categories: Has Child Started School (T1)
+SUGARDRINK,categorical,Coded response categories: How Many Surgary Drinks (T1)
+VEGETABLES,categorical,Coded response categories: How Many Vegetables (T1)
+FRUIT,categorical,Coded response categories: How Many Fruits (T1)
+PLANNEEDS_R,categorical,Coded response categories: Plan Address Transition (T3)
+RHYMEWORD_R,categorical,Coded response categories: Rhyme Words (T1)
+GRADES,categorical,Coded response categories: Grades Received in School  (T2 T3)
+HOMEEVIC,categorical,Coded response categories: Worried about Being Evicted  (T1 T2 T3)
+CBSAFP_YN,categorical,Coded response categories: Core Based Statistical Area Status (Operational)
+METRO_YN,categorical,Coded response categories: Metropolitan Statistical Area Status (Operational)
+MPC_YN,categorical,Coded response categories: Metropolitan Principal City Status (Operational)
+TOTAGE_0_5,continuous,Number of children aged 0 to 5
+TOTAGE_6_11,continuous,Number of children aged 6 to 11
+TOTAGE_12_17,continuous,Number of children aged 12 to 17
+TOTCSHCN,continuous,Number of children with special health care needs
+TOTNONSHCN,continuous,Number of children without special health care needs
+SC_CSHCN,categorical,Special health care needs indicator
+SC_RACE_R,categorical,Race category
+SC_HISPANIC_R,categorical,"Coded response categories: Hispanic Origin of Selected Child, Recode (S1)"
+SC_ENGLISH,categorical,Coded response categories: SC  Speaks English (S1)
+SC_K2Q10,categorical,Coded response categories: SC Needs or Uses Medication Currently (S1)
+SC_K2Q13,categorical,Coded response categories: SC Needs or Uses More Medical Care than Others (S1)
+SC_K2Q14,categorical,Coded response categories: SC Medical Care Used or Needed for Health Condition (S1)
+SC_K2Q15,categorical,Coded response categories: SC Medical Care Currently for 12 Months (S1)
+SC_K2Q16,categorical,Coded response categories: SC Limited Ability (S1)
+SC_K2Q17,categorical,Coded response categories: SC Limited Ability from Health Condition (S1)
+SC_K2Q18,categorical,Coded response categories: SC Limited Ability from Health Condition for 12 Months (S1)
+SC_K2Q19,categorical,Coded response categories: SC Special Therapy (S1)
+SC_K2Q20,categorical,Coded response categories: SC Special Therapy for Health Condition (S1)
+SC_K2Q21,categorical,Coded response categories: SC Special Therapy for Health Condition for 12 Months (S1)
+SC_K2Q22,categorical,Coded response categories: SC Needs Treatment for Emotion Develop Behave (S1)
+SC_K2Q23,categorical,Coded response categories: SC Treatment for Chronic Emotion Develop Behave (S1)
+SC_AGE_LT4,categorical,Coded response categories: Age of Selected Child - Less than 4 Months (S1)
+SC_AGE_LT6,categorical,Coded response categories: Age of Selected Child - Less than 6 Months (S1)
+SC_AGE_LT9,categorical,Coded response categories: Age of Selected Child - Less than 9 Months (S1)
+SC_AGE_LT10,categorical,Coded response categories: Age of Selected Child - Less than 10 Months (S1)
+AGEPOS4,categorical,Coded response categories: Birth Order of Selected Children in Household (S1)
+TENURE_IF,categorical,Coded response categories: Imputation Flag for TENURE (Operational)
+TOTMALE,continuous,Number of male children
+TOTFEMALE,continuous,Number of female children
+SC_RACE_R_IF,categorical,Coded response categories: Imputation Flag for SC_RACE_R (S1)
+SC_RACER,categorical,"Coded response categories: Race of Selected Child, Recode (S1)"
+SC_HISPANIC_R_IF,categorical,Coded response categories: Imputation Flag for SC_HISPANIC_R (S1)
+SC_SEX_IF,categorical,Coded response categories: Imputation Flag for SC_SEX (S1)
+BIRTHWT_OZ_S,continuous,Birth weight in ounces
+BREASTFEDEND_DAY_S,continuous,Age at breastfeeding cessation in days
+BREASTFEDEND_WK_S,continuous,Age at breastfeeding cessation in weeks
+BREASTFEDEND_MO_S,continuous,Age at breastfeeding cessation in months
+FRSTFORMULA_DAY_S,continuous,Age at introduction of formula in days
+FRSTFORMULA_WK_S,continuous,Age at introduction of formula in weeks
+FRSTFORMULA_MO_S,continuous,Age at introduction of formula in months
+FRSTSOLIDS_DAY_S,continuous,Age at introduction of solid foods in days
+FRSTSOLIDS_WK_S,continuous,Age at introduction of solid foods in weeks
+FRSTSOLIDS_MO_S,continuous,Age at introduction of solid foods in months
+HOUSE_GEN,categorical,Parental nativity category
+FAMILY_R,categorical,Coded response categories: Family Structure (T1 T2 T3)
+CURRINS,categorical,Current insurance status
+INSGAP,categorical,Coded response categories: Health Insurance Coverage - Past 12 Months (T1 T2 T3)
+INSTYPE,categorical,Health insurance type
+BIRTHWT_VL,categorical,Very low birth weight indicator
+BIRTHWT_L,categorical,Low birth weight indicator
+BIRTHWT,categorical,Coded response categories: Birth Weight Status (T1 T2 T3)
+FPL_IF,categorical,Coded response categories: Imputation Flag for FPL (T1 T2 T3)
+A1_GRADE_IF,categorical,Coded response categories: Imputation Flag for A1_GRADE (T1 T2 T3)
+BIRTH_YR_F,categorical,Coded response categories: BIRTH_YR Data Quality Flag (T1 T2 T3)
+SC_ASIAN,categorical,Coded response categories: Asian Alone or in Combination with Other Race (T1 T2 T3)
+SC_AIAN,categorical,Coded response categories: American Indian or Alaska Native Alone or in Combination with Other Race (T1 T2 T3)
+SC_NHPI,categorical,Coded response categories: Native Hawaiian or Other Pacific Islanders Alone or in Combination with Other Race
+WEIGHT,continuous,Weight measurement
+BMICLASS,categorical,Body mass index category
+HHCOUNT_IF,categorical,Coded response categories: Imputation Flag for HHCOUNT (T1 T2 T3)
+HIGRADE,categorical,Coded response categories: Highest Level of Education among Reported Adults (T1 T2 T3)
+HIGRADE_TVIS,categorical,"Coded response categories: Highest Level of Education among Reported Adults, Detail (T1 T2 T3)"
+FPL_I1,continuous,Family income as a percentage of the federal poverty level
+FPL_I2,continuous,Family income as a percentage of the federal poverty level
+FPL_I3,continuous,Family income as a percentage of the federal poverty level
+FPL_I4,continuous,Family income as a percentage of the federal poverty level
+FPL_I5,continuous,Family income as a percentage of the federal poverty level
+FPL_I6,continuous,Family income as a percentage of the federal poverty level
+hrsareg,,
+age3_23,categorical,Three child age groups
+age5_23,categorical,Five child age groups
+sex_23,categorical,Child sex category
+hispanic_23,categorical,Hispanic origin category
+race4_23,categorical,Race and ethnicity category
+raceASIA_23,categorical,Race and ethnicity category
+race7_23,categorical,Seven race and ethnicity categories
+PrntNativity_23,categorical,Parental nativity category
+HHLanguage_23,categorical,Primary household language
+hisplang_23,categorical,Language category
+famstruct5_23,categorical,Family structure category
+povlev4_23,categorical,Four poverty level categories
+povSCHIP_23,categorical,Grouped family poverty level
+AdultEduc_23,categorical,Adult education category
+BornUSA_23,categorical,Birth country indicator
+FamCount_23,,
+MilitarySt_23,categorical,Military status category
+ChHlthSt_23,categorical,Child health status category
+TeethCond_23,categorical,Dental health status category
+OralProb_23,,
+toothache_23,,
+gumbleed_23,,
+cavities_23,,
+BrstEver_23,categorical,Breastfeeding history category
+ExBrstFd_23,categorical,Exclusive breastfeeding status; course variable directory
+ExBrstfed6mto2y_23,,
+fruit_23,,
+SugarDrink_23,,
+vegetables_23,,
+BMI4_6to17_23,categorical,Four weight status categories
+BMI3_6to17_23,categorical,Three weight status categories
+ToldOverweight_23,categorical,Reported overweight status
+MealSkip_23,,
+LowInterest_23,,
+PickyEat_23,,
+binge_23,,
+purge_23,,
+DietPills_23,,
+OverExercise_23,,
+FearToEat_23,,
+PrntCncrn_23,,
+BodyImage_23,,
+PhysAct_23,,
+OutdrsWkend_23,,
+OutdrsWkDay_23,,
+WgtConcn_23,categorical,Parental concern about child weight
+LowBWght_23,categorical,Low birth weight indicator
+VeryLBWght_23,categorical,Low or very low birth weight category
+BornPre_23,categorical,Premature birth indicator
+CondCnt_23,continuous,Number of health conditions
+Cond2more_23,categorical,Indicator of two or more health conditions
+allergies_23,categorical,Health condition status
+autoimmune_23,categorical,Health condition status
+asthma_23,categorical,Health condition status
+BloodScr_23,,
+blood_23,categorical,Health condition status
+palsy_23,categorical,Health condition status
+CystFibScr_23,,
+CystFib_23,categorical,Health condition status
+Type2diabetes_23,categorical,Health condition status
+DownSynd_23,categorical,Health condition status
+FASD_23,categorical,Health condition status
+seizure_23,categorical,Health condition status
+heart_23,categorical,Health condition status
+headache_23,categorical,Health condition status
+tourette_23,categorical,Health condition status
+anxiety_23,categorical,Health condition status
+depress_23,categorical,Health condition status
+behavior_23,categorical,Health condition status
+DevDelay_23,categorical,Health condition status
+IntDisab_23,categorical,Health condition status
+speech_23,categorical,Health condition status
+learning_23,categorical,Health condition status
+autism_23,categorical,Health condition status
+ADHD_23,categorical,Health condition status
+hearing_23,categorical,Health condition status
+vision_23,categorical,Health condition status
+BrainInjTold_23,,
+HeartBorn_23,,
+AllerSev_23,categorical,Health condition severity category
+AsthmSev_23,categorical,Health condition severity category
+AutoimmuneSev_23,categorical,Health condition severity category
+BloodSev_23,categorical,Health condition severity category
+PalsySev_23,categorical,Health condition severity category
+Type2DiabetSev_23,categorical,Health condition severity category
+SeizSev_23,categorical,Health condition severity category
+HeartSev_23,categorical,Health condition severity category
+HeadSev_23,categorical,Health condition severity category
+TouretSev_23,categorical,Health condition severity category
+AnxietSev_23,categorical,Health condition severity category
+DepresSev_23,categorical,Health condition severity category
+BehavSev_23,categorical,Health condition severity category
+DevDelSev_23,categorical,Health condition severity category
+IntDisSev_23,categorical,Health condition severity category
+SpeechSev_23,categorical,Health condition severity category
+LearnSev_23,categorical,Health condition severity category
+AutismSev_23,categorical,Health condition severity category
+ADHDSev_23,categorical,Health condition severity category
+cntdiff,continuous,Number of functional difficulties
+Diff2more_23,categorical,Indicator of two or more difficulties
+DiffBreath_23,categorical,Functional difficulty response category
+DiffSwall_23,categorical,Functional difficulty response category
+DiffDigest_23,categorical,Functional difficulty response category
+DiffPain_23,categorical,Functional difficulty response category
+DiffHands_23,categorical,Functional difficulty response category
+DiffCoor_23,categorical,Functional difficulty response category
+DiffMem_23,categorical,Functional difficulty response category
+DiffWalk_23,categorical,Functional difficulty response category
+DiffDress_23,categorical,Functional difficulty response category
+DiffErrand_23,categorical,Functional difficulty response category
+qualnum4_23,,
+CSHCN_23,categorical,Special health care needs status
+rxmeds_23,,
+serve_23,,
+func_23,,
+therapy_23,,
+mhealth_23,,
+mhneeds_23,,
+CSHCNtype_23,categorical,Special health care needs category
+CSHCNComplex_23,categorical,Complexity of special health care needs
+CSHCNExpanded_23,categorical,Expanded special health care needs status
+CSHCNComplexExp_23,categorical,Expanded complexity category
+DailyAct_23,categorical,Effect of health conditions on daily activities
+bully_23,categorical,Bullying behavior response category
+bullied_23,categorical,Bullying experience response category
+argue_23,categorical,Arguing behavior response category
+MakeFriend_23,categorical,Friendship difficulty category
+ADHDind_23,categorical,ADHD prevalence category
+ADHDSevInd_23,categorical,ADHD severity category
+ADHDMed_23,categorical,ADHD medication status
+ADHDBehTreat_23,categorical,ADHD behavioral treatment status
+AutismInd_23,categorical,Autism prevalence indicator
+ASDSevInd_23,categorical,Autism severity category
+ASDMed_23,categorical,Autism medication status
+ASDBehTreat_23,categorical,Autism behavioral treatment status
+ASDAge_23,,
+MedEmotion_23,categorical,Medication use indicator
+MEDB10ScrQ5_23,categorical,Mental or behavioral condition indicator
+CurrIns_23,categorical,Health insurance status or coverage category
+InsGap_23,categorical,Health insurance status or coverage category
+instype_23,categorical,Health insurance type
+InsAdeq_23,categorical,Health insurance status or coverage category
+benefits_23,categorical,Health insurance status or coverage category
+allows_23,categorical,Health insurance status or coverage category
+expense_23,,
+insurance_23,categorical,Health insurance status or coverage category
+OutOfPckt_23,,
+MedCare_23,categorical,Health care access or service indicator
+VideoPhone_23,categorical,Health care access or service indicator
+PrevMed_23,categorical,Health care access or service indicator
+VisitTime_23,,
+PrivateTalk_23,categorical,Health care access or service indicator
+DentCare_23,categorical,Health care access or service indicator
+DentCare2_23,categorical,Health care access or service indicator
+PrevDent_23,categorical,Health care access or service indicator
+DentCheck_23,,
+DentCleaning_23,,
+DentInstruct_23,,
+DentXray_23,,
+fluoride_23,,
+sealant_23,,
+MedDentCare_23,categorical,Health care access or service indicator
+MentHCare_23,categorical,Health care access or service indicator
+MentHDiff_23,categorical,Difficulty obtaining mental health care category; course variable directory
+SpecCare_23,categorical,Health care access or service indicator
+EyeDoctor_23,categorical,Health care access or service indicator
+EyeExam_23,categorical,Health care access or service indicator
+EyeGlassContact_23,,
+VisionDisorder_23,,
+VisnScrnOther_23,categorical,Vision screening receipt indicator; course variable directory
+RecEyeExam_23,categorical,Health care access or service indicator
+ERVisit_23,,
+HospitalStay_23,categorical,Health care access or service indicator
+DrAskConc_23,categorical,Doctor asked about parental concerns indicator; course variable directory
+DevScrnng_23,categorical,Health care access or service indicator
+SpecServ_23,categorical,Health care access or service indicator
+SpSerAge_23,,
+MedHome_23,categorical,Health care access or service indicator
+PerDrNs_23,categorical,Health care access or service indicator
+UsualSck_23,categorical,Health care access or service indicator
+FamCent_23,,
+time_23,,
+listen_23,,
+sensitiv_23,,
+info_23,,
+partner_23,,
+NoRefPrb_23,categorical,Referral problem category; course variable directory
+NoRefPrb2_23,categorical,Referral difficulty category; course variable directory
+CareCoor_23,categorical,Effective care coordination indicator; course variable directory
+CareCoorR_23,categorical,Effective care coordination indicator among children needing coordination; course variable directory
+HelpCoord_23,,
+ExtraHelp_23,,
+OtherComm_23,,
+SatOthComm_23,,
+DrCommR_23,,
+ShareDec_23,,
+DiscussOpt_23,,
+RaiseConc_23,,
+BestChoice_23,,
+Transition_23,,
+TimeAlone_23,,
+ActiveWork_23,,
+TrtAdult_23,,
+ChngeAge_23,,
+PosChoice_23,,
+GainSkill_23,,
+PlanCare_23,,
+PlanAccess_23,,
+PlanNeeds_23,,
+MedHistory_23,,
+InsNeeds_23,,
+SystCare2_23,,
+sys0to11care2_23,,
+ForgoneCare_23,categorical,Health care access or service indicator
+ForgoneMed_23,categorical,Health care access or service indicator
+ForgoneDent_23,categorical,Health care access or service indicator
+ForgoneVis_23,categorical,Health care access or service indicator
+ForgoneHear_23,categorical,Health care access or service indicator
+ForgoneMH_23,categorical,Health care access or service indicator
+MedBills_23,categorical,Problem paying medical bills category; course variable directory
+frustrated_23,categorical,Frustration obtaining services response category; course variable directory
+FASDeval_23,categorical,Receipt of fetal alcohol spectrum disorder evaluation indicator; course variable directory
+SpEducPln_23,categorical,Special education or early intervention plan indicator; course variable directory
+SpEdAge_23,,
+grades6to11_23,categorical,School participation or performance category
+grades12to17_23,categorical,School participation or performance category
+ReptGrade_23,categorical,School participation or performance category
+SchlMiss_23,,
+AftSchAct_23,categorical,School participation or performance category
+sports_23,categorical,School participation or performance category
+clubs_23,categorical,School participation or performance category
+lessons_23,categorical,School participation or performance category
+EventPart_23,categorical,Parental participation response category; course variable directory
+volunteer_23,categorical,School participation or performance category
+workpay_23,categorical,School participation or performance category
+mentor_23,categorical,School participation or performance category
+SchoolReadiness_23,,
+EL_domain_23,,
+RecogBegin_23,,
+SameSound_23,,
+WriteName_23,,
+ReadOneDigit_23,,
+SimpleAddition_23,,
+GroupOfObjects_23,,
+CountToR_23,,
+RecogLetter_23,,
+RhymeWordR_23,,
+SE_domain_23,,
+ClearExp_23,,
+FocusOn_23,,
+NameEmotions_23,,
+PlayWell_23,,
+HurtSad_23,,
+ShareToys_23,,
+SR_domain_23,,
+StartNewAct_23,,
+temperR_23,,
+distracted_23,,
+CalmDownR_23,,
+WaitForTurn_23,,
+M_domain_23,,
+BounceBall_23,,
+DrawCircle_23,,
+DrawFace_23,,
+DrawPerson_23,,
+H_domain_23,,
+HardWork_23,,
+OneWord_23,,
+TwoWords_23,,
+ThreeWords_23,,
+AskQuest1_23,,
+AskQuest2_23,,
+TellStory_23,,
+understand_23,,
+directions_23,,
+point_23,,
+TwoStepDirec_23,,
+Understand2_23,,
+MothPhyH_23,categorical,Parent health status category
+FathPhyH_23,categorical,Parent health status category
+MotherMH_23,categorical,Parent health status category
+FatherMH_23,categorical,Parent health status category
+MotherHSt_23,categorical,Parent health status category
+FatherHSt_23,categorical,Parent health status category
+smoking_23,categorical,Derived survey performance or outcome indicator
+SmkInside_23,categorical,Indoor smoking status
+vape_23,categorical,Household vaping indicator
+EmploymentSt_23,categorical,Caregiver employment status
+WrkngPoorR_23,categorical,Working poor household indicator
+ShareIdeas_23,,
+readto_23,,
+SingStory_23,,
+MealTogether_23,,
+ScreenTime_23,,
+CtFamRes_23,,
+FamResilience_23,categorical,Family resilience category
+TalkAbout_23,,
+WrkToSolve_23,,
+strengths_23,,
+hopeful_23,,
+ACEct_23,continuous,Number of adverse childhood experiences
+ACE2more_23,categorical,Indicator of two or more adverse experiences
+ACEincome_23,,
+ACEincome2_23,,
+ACEdivorce_23,categorical,Adverse childhood experience indicator
+ACEdeath_23,categorical,Adverse childhood experience indicator
+ACEjail_23,categorical,Adverse childhood experience indicator
+ACEdomviol_23,categorical,Adverse childhood experience indicator
+ACEneighviol_23,categorical,Adverse childhood experience indicator
+ACEmhealth_23,categorical,Adverse childhood experience indicator
+ACEdrug_23,categorical,Adverse childhood experience indicator
+ACEdiscrim_23,categorical,Adverse childhood experience indicator
+ACEHealthDiscrim_23,categorical,Adverse childhood experience indicator
+ACE6ctHH_23,continuous,Count of household adverse childhood experiences
+ACE2more6HH_23,categorical,Grouped household adverse experiences
+ACEctComm_23,continuous,Count of community adverse childhood experiences
+ACE1moreComm_23,categorical,Community adverse experience indicator
+ParAggrav_23,categorical,Parental aggravation indicator
+DiffCare_23,,
+bother_23,,
+angry_23,,
+EmSupport_23,categorical,Emotional support indicator
+ParCoping_23,categorical,Parental coping response category; course variable directory
+JobChange_23,categorical,Job change due to child care problems indicator; course variable directory
+StopCutWork_23,categorical,Work interruption due to child health indicator; course variable directory
+AvoidChng_23,categorical,Avoided job change to maintain insurance indicator; course variable directory
+TimeCoord_23,,
+BedTime_23,categorical,Bedtime regularity category
+HrsSleep_23,categorical,Adequate sleep indicator
+FoodSit_23,categorical,Food insufficiency category
+FoodCash2_23,,
+FoodCash_23,categorical,Receipt of food or cash assistance indicator; course variable directory
+WIC_23,categorical,Family or household assistance indicator
+CashAss_23,categorical,Family or household assistance indicator
+FoodStamp_23,categorical,Family or household assistance indicator
+MealFree_23,categorical,Family or household assistance indicator
+EBTCards_23,categorical,Family or household assistance indicator
+SSI_23,categorical,Family or household assistance indicator
+SSIDisability_23,categorical,Family or household assistance indicator
+HousingInstab_23,categorical,Family or household assistance indicator
+MissRentMortgage_23,,
+PlacesLived_23,,
+EverHomeless_23,categorical,Family or household assistance indicator
+HomeEvic_23,categorical,Caregiver eviction-related stress category
+NbhdSupp_23,categorical,Neighborhood condition indicator
+NbhdSafe_23,categorical,Neighborhood condition indicator
+SchlSafe_23,categorical,Neighborhood condition indicator
+NbhdAmenities_23,,
+SideWlks_23,categorical,Neighborhood condition indicator
+park_23,categorical,Neighborhood condition indicator
+RecCentr_23,categorical,Neighborhood condition indicator
+library_23,categorical,Neighborhood condition indicator
+NbhdDetract_23,,
+litter_23,categorical,Neighborhood condition indicator
+housing_23,categorical,Neighborhood condition indicator
+vandal_23,categorical,Neighborhood condition indicator
+MedRiskct_23,continuous,Number of medical risk factors
+MedRisk2more_23,,
+MedRisk1more_23,,
+SocRiskct_23,continuous,Number of social risk factors
+SocRisk2more_23,,
+SocRisk1more_23,,
+RelHlthRiskct_23,continuous,Number of relational health risk factors
+RelHlthRisk2more_23,,
+RelHlthRisk1more_23,,
+WCRIdomains_23,continuous,Number of whole child risk domains
+RiskCombo_23,categorical,Combination of risk domains
+npmExBrstfed6mto2y_23,categorical,Derived survey performance or outcome indicator
+npmHousingInstab_23,categorical,Derived survey performance or outcome indicator
+npmDevScrnng_23,categorical,Derived survey performance or outcome indicator
+npmPrevDent1to17_23,categorical,Derived survey performance or outcome indicator
+npmPhysAct6to11_23,categorical,Derived survey performance or outcome indicator
+npmFoodSit0to11_23,categorical,Derived survey performance or outcome indicator
+npmMentor12to17_23,categorical,Derived survey performance or outcome indicator
+npmMedHome_23,categorical,Derived survey performance or outcome indicator
+npmMedHomeCSHCN_23,categorical,Derived survey performance or outcome indicator
+npmPerDrNs_23,categorical,Derived survey performance or outcome indicator
+npmPerDrNsCSHCN_23,categorical,Derived survey performance or outcome indicator
+npmUsualSck_23,categorical,Derived survey performance or outcome indicator
+npmUsualSckCSHCN_23,categorical,Derived survey performance or outcome indicator
+npmFamCent_23,categorical,Derived survey performance or outcome indicator
+npmFamCentCSHCN_23,categorical,Derived survey performance or outcome indicator
+npmNoRefPrb2_23,categorical,Derived survey performance or outcome indicator
+npmNoRefPrb2CSHCN_23,categorical,Derived survey performance or outcome indicator
+npmCareCoorR_23,categorical,Derived survey performance or outcome indicator
+npmCareCoorRCSHCN_23,categorical,Derived survey performance or outcome indicator
+npmTransition_23,categorical,Derived survey performance or outcome indicator
+npmTransitionCSHCN_23,categorical,Derived survey performance or outcome indicator
+npmBully12to17_23,categorical,Derived survey performance or outcome indicator
+npmBully12to17CSHCN_23,categorical,Derived survey performance or outcome indicator
+npmBullied12to17_23,categorical,Derived survey performance or outcome indicator
+npmBullied12to17CSHCN_23,categorical,Derived survey performance or outcome indicator
+nomSchoolReadiness_23,categorical,Derived survey performance or outcome indicator
+nomCavities_23,categorical,Derived survey performance or outcome indicator
+nomChHlthSt_23,categorical,Derived survey performance or outcome indicator
+nomObesity6to17_23,categorical,Obesity status category
+nomSystCareCSHCN_23,categorical,Derived survey performance or outcome indicator
+nomACE2more_23,categorical,Derived survey performance or outcome indicator
+smSmoking_23,categorical,Derived survey performance or outcome indicator
+smPhysAct12to17_23,categorical,Derived survey performance or outcome indicator
+smAdeqIns_23,categorical,Derived survey performance or outcome indicator
+smForgoneHC_23,categorical,Derived survey performance or outcome indicator

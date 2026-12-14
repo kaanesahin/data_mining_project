@@ -1,0 +1,151 @@
+column,dtype_raw,n_unique_mapped,source_context,description,response_definition,proposed_type,reason,review_status,evidence
+BIRTH_YR,int64,18,,Birth Year (T1 T2 T3),"What year was this child born?
+[2005-2023]",continuous,Numerical calendar year of birth,source_supported,Official response definition: [2005-2023]
+hrsareg,int64,10,,,,,,unresolved,
+FamCount_23,int64,5,"ld and Family Demographics BornUSA_23 Children who were born in U.S. Child and Family Demographics FamCount_23 Number of family members Child and Family Demographics MilitarySt_23 Military status of adult(s) in household National Performance Measures npmExBrstfed6mto2y_23 NPM: Breastfeeding, age 6 months - 2 years National Performance Measures npmHousing",,,,,unresolved,
+OralProb_23,int64,3,,,,categorical,Reported health symptom or condition status,provisional,Variable name; response codes not supplied
+toothache_23,int64,3,,,,categorical,Reported health symptom or condition status,provisional,Variable name; response codes not supplied
+gumbleed_23,int64,3,,,,categorical,Reported health symptom or condition status,provisional,Variable name; response codes not supplied
+cavities_23,int64,3,,,,categorical,Reported health symptom or condition status,provisional,Variable name; response codes not supplied
+ExBrstfed6mto2y_23,int64,5,,,,,,unresolved,
+fruit_23,int64,7,,,,,,unresolved,
+SugarDrink_23,int64,7,,,,,,unresolved,
+vegetables_23,int64,7,,,,,,unresolved,
+MealSkip_23,int64,3,,,,categorical,Reported eating behavior response category,provisional,Variable name; response codes not supplied
+LowInterest_23,int64,3,,,,categorical,Reported eating behavior response category,provisional,Variable name; response codes not supplied
+PickyEat_23,int64,3,,,,categorical,Reported eating behavior response category,provisional,Variable name; response codes not supplied
+binge_23,int64,3,,,,categorical,Reported eating behavior response category,provisional,Variable name; response codes not supplied
+purge_23,int64,3,,,,categorical,Reported eating behavior response category,provisional,Variable name; response codes not supplied
+DietPills_23,int64,3,,,,categorical,Reported eating behavior response category,provisional,Variable name; response codes not supplied
+OverExercise_23,int64,3,,,,categorical,Reported eating behavior response category,provisional,Variable name; response codes not supplied
+FearToEat_23,int64,3,,,,categorical,Reported eating behavior response category,provisional,Variable name; response codes not supplied
+PrntCncrn_23,int64,4,,,,,,unresolved,
+BodyImage_23,int64,4,,,,,,unresolved,
+PhysAct_23,int64,5,"Indicator 1.4b: Ever told that child is overweight Physical, Oral Health and Functional Status PhysAct_23 Indicator 1.5: Physical activity, age 6- 17 years Physical, Oral Health and Functional Status OutdrsWkDay_23 Time spent outdoors on most weekdays, age 3-5 years Physical, Oral Health and Functional Status OutdrsWkend_23 Time spent outdoors on",,,,,unresolved,
+OutdrsWkend_23,int64,5,"Time spent outdoors on most weekdays, age 3-5 years Physical, Oral Health and Functional Status OutdrsWkend_23 Time spent outdoors on an average weekend, age 3-5 years Physical, Oral Health and Functional Status WgtConcn_23 Indicator 1.6: Concerns about current weight Physical, Oral Health and Functional Status LowBWght_23 Indicator 1.7: Low birth we",,,,,unresolved,
+OutdrsWkDay_23,int64,5,"23 Indicator 1.5: Physical activity, age 6- 17 years Physical, Oral Health and Functional Status OutdrsWkDay_23 Time spent outdoors on most weekdays, age 3-5 years Physical, Oral Health and Functional Status OutdrsWkend_23 Time spent outdoors on an average weekend, age 3-5 years Physical, Oral Health and Functional Status WgtConcn_23 Indicator 1.6: Co",,,,,unresolved,
+BloodScr_23,int64,3,,,,categorical,Reported screening status,provisional,Variable name; response codes not supplied
+CystFibScr_23,int64,3,,,,categorical,Reported screening status,provisional,Variable name; response codes not supplied
+BrainInjTold_23,int64,3,,,,categorical,Reported health symptom or condition status,provisional,Variable name; response codes not supplied
+HeartBorn_23,int64,3,,,,categorical,Reported health symptom or condition status,provisional,Variable name; response codes not supplied
+qualnum4_23,int64,5,,,,,,unresolved,
+rxmeds_23,int64,2,,,,categorical,Special health care needs qualifying indicator,provisional,Variable name; response codes not supplied
+serve_23,int64,2,,,,categorical,Special health care needs qualifying indicator,provisional,Variable name; response codes not supplied
+func_23,int64,2,,,,categorical,Special health care needs qualifying indicator,provisional,Variable name; response codes not supplied
+therapy_23,int64,2,,,,categorical,Special health care needs qualifying indicator,provisional,Variable name; response codes not supplied
+mhealth_23,int64,2,,,,categorical,Special health care needs qualifying indicator,provisional,Variable name; response codes not supplied
+mhneeds_23,int64,3,,,,,,unresolved,
+ASDAge_23,int64,4,"r 2.8c: Received behavioral treatment for autism/ASD, age 3-17 years Emotional and Mental Health ASDAge_23 Indicator 2.8d: Age of diagnosis for autism/ASD, age 3-17 years Emotional and Mental Health ASDDrType_23 Indicator 2.8e: Type of doctor or provider first to tell child had autism/ASD, age 3-17 years Emotional and Mental Health MedEmotion_23 Ind",,,,,unresolved,
+expense_23,int64,5,,,,,,unresolved,
+OutOfPckt_23,int64,5,Coverage insurance_23 Indicator 3.4a: Adequate and continuous insurance Health Insurance Coverage OutOfPckt_23 Indicator 3.6: Out-of-pocket cost for medical and health care Health Care Access and Activities MedCare_23 Indicator 4.1: Medical care visit Health Care Access and Activities VideoPhone_23 Received health care visits by video or phone Health Ca,,,,,unresolved,
+VisitTime_23,int64,4,"ities PrevMed_23 Indicator 4.1a: Preventive care visit/check-up Health Care Access and Activities VisitTime_23 Indicator 4.1b: Time with doctor during preventive care visit/check-up Health Care Access and Activities PrivateTalk_23 Indicator 4.1c: Doctor spoke with child privately, age 12-17 years Health Care Access and Activities DentCare_23 Indicator 4.",,,,,unresolved,
+DentCheck_23,int64,4,,,,categorical,Reported dental service response category,provisional,Variable name; response codes not supplied
+DentCleaning_23,int64,4,,,,categorical,Reported dental service response category,provisional,Variable name; response codes not supplied
+DentInstruct_23,int64,4,,,,categorical,Reported dental service response category,provisional,Variable name; response codes not supplied
+DentXray_23,int64,4,,,,categorical,Reported dental service response category,provisional,Variable name; response codes not supplied
+fluoride_23,int64,4,,,,categorical,Reported dental service response category,provisional,Variable name; response codes not supplied
+sealant_23,int64,4,,,,categorical,Reported dental service response category,provisional,Variable name; response codes not supplied
+EyeGlassContact_23,int64,3,,,,categorical,Reported health symptom or condition status,provisional,Variable name; response codes not supplied
+VisionDisorder_23,int64,3,,,,categorical,Reported health symptom or condition status,provisional,Variable name; response codes not supplied
+ERVisit_23,int64,4,"commended for an eye examination or additional vision services Health Care Access and Activities ERVisit_23 Indicator 4.7: Hospital emergency room visit Health Care Access and Activities HospitalStay_23 Indicator 4.7a: Hospital admission Health Care Access and Activities DrAskConc_23 Indicator 4.9: Doctor asked about parental concerns, age 0-5 years",,,,,unresolved,
+SpSerAge_23,int64,4,erv_23 Indicator 4.11: Special services for developmental needs Health Care Access and Activities SpSerAge_23 Indicator 4.11a: Age started receiving special services for developmental needs Health Care Access and Activities MedHome_23 Indicator 4.12: Medical home Health Care Access and Activities PerDrNs_23 Indicator 4.12a: Personal doctor or nurse He,,,,,unresolved,
+FamCent_23,int64,3,"vities UsualSck_23 Indicator 4.12b: Usual sources for sick care Health Care Access and Activities FamCent_23 Indicator 4.12c: Family-centered care Health Care Access and Activities NoRefPrb_23 Indicator 4.12d: Problems getting referrals, all children Health Care Access and Activities NoRefPrb2_23 Difficulties getting referrals, among children who neede",,,categorical,Family-centered care indicator,provisional,Course description
+time_23,int64,4,,,,,,unresolved,
+listen_23,int64,4,,,,,,unresolved,
+sensitiv_23,int64,4,,,,,,unresolved,
+info_23,int64,4,,,,,,unresolved,
+partner_23,int64,4,,,,,,unresolved,
+HelpCoord_23,int64,3,,,,,,unresolved,
+ExtraHelp_23,int64,3,,,,,,unresolved,
+OtherComm_23,int64,3,,,,,,unresolved,
+SatOthComm_23,int64,3,,,,,,unresolved,
+DrCommR_23,int64,4,,,,,,unresolved,
+ShareDec_23,int64,3,"rR_23 Effective care coordination, among children who needed it Health Care Access and Activities ShareDec_23 Indicator 4.14: Shared decision- making Health Care Access and Activities Transition_23 Indicator 4.15: Transition to adult health care, age 12-17 years Health Care Access and Activities SystCare2_23 Indicator 4.17: Systems of care Health Care A",,,categorical,Shared decision-making indicator,provisional,Course description
+DiscussOpt_23,int64,5,,,,,,unresolved,
+RaiseConc_23,int64,5,,,,,,unresolved,
+BestChoice_23,int64,5,,,,,,unresolved,
+Transition_23,int64,3,"d Activities ShareDec_23 Indicator 4.14: Shared decision- making Health Care Access and Activities Transition_23 Indicator 4.15: Transition to adult health care, age 12-17 years Health Care Access and Activities SystCare2_23 Indicator 4.17: Systems of care Health Care Access and Activities ForgoneCare_23 Indicator 4.18: Forgone health care Health Care Acce",,,categorical,Transition to adult health care indicator,provisional,Course description
+TimeAlone_23,int64,3,,,,,,unresolved,
+ActiveWork_23,int64,3,,,,,,unresolved,
+TrtAdult_23,int64,3,,,,,,unresolved,
+ChngeAge_23,int64,4,,,,,,unresolved,
+PosChoice_23,int64,4,,,,,,unresolved,
+GainSkill_23,int64,4,,,,,,unresolved,
+PlanCare_23,int64,3,,,,,,unresolved,
+PlanAccess_23,int64,3,,,,,,unresolved,
+PlanNeeds_23,int64,4,,,,,,unresolved,
+MedHistory_23,int64,3,,,,,,unresolved,
+InsNeeds_23,int64,3,,,,,,unresolved,
+SystCare2_23,int64,2,"ndicator 4.15: Transition to adult health care, age 12-17 years Health Care Access and Activities SystCare2_23 Indicator 4.17: Systems of care Health Care Access and Activities ForgoneCare_23 Indicator 4.18: Forgone health care Health Care Access and Activities MedBills_23 Indicator 4.19: Problem paying medical bills Health Care Access and Activities fru",,,categorical,Systems of care indicator,provisional,Course description
+sys0to11care2_23,int64,3,,,,,,unresolved,
+SpEdAge_23,int64,5,".1: Special education plan or early intervention plan, 1-17 years Community and School Activities SpEdAge_23 Indicator 5.1a: Age started special education or early intervention plan, 1- 17 years Community and School Activities SchlEngage_23 Indicator 5.2: School engagement, age 6-17 years Community and School Activities grades6to11_23 Indicator 5.2a: C",,,,,unresolved,
+SchlMiss_23,int64,7,"icator 5.3: Repeated one or more grades in school, age 6-17 years Community and School Activities SchlMiss_23 Indicator 5.4: Missed school days, age 6-17 years Community and School Activities AftSchAct_23 Indicator 5.5: Participation in organized activities, age 6-17 years Community and School Activities EventPart_23 Indicator 5.6: Parents participated",,,,,unresolved,
+SchoolReadiness_23,int64,4,"5.9: Children who have one or more adult mentors, age 6-17 years Community and School Activities SchoolReadiness_23 Indicator 5.11: School readiness, age 3-5 years Family Health and Activities MothPhyH_23 Indicator 6.1: Physical health status of mother Family Health and Activities FathPhyH_23 Indicator 6.1a: Physical health status of father Family Health an",,,categorical,School readiness assessment category,provisional,Course description
+EL_domain_23,int64,4,,,,,,unresolved,
+RecogBegin_23,int64,6,,,,,,unresolved,
+SameSound_23,int64,6,,,,,,unresolved,
+WriteName_23,int64,6,,,,,,unresolved,
+ReadOneDigit_23,int64,6,,,,,,unresolved,
+SimpleAddition_23,int64,6,,,,,,unresolved,
+GroupOfObjects_23,int64,6,,,,,,unresolved,
+CountToR_23,int64,5,,,,,,unresolved,
+RecogLetter_23,int64,6,,,,,,unresolved,
+RhymeWordR_23,int64,5,,,,,,unresolved,
+SE_domain_23,int64,4,,,,,,unresolved,
+ClearExp_23,int64,6,,,,,,unresolved,
+FocusOn_23,int64,6,,,,,,unresolved,
+NameEmotions_23,int64,6,,,,,,unresolved,
+PlayWell_23,int64,6,,,,,,unresolved,
+HurtSad_23,int64,6,,,,,,unresolved,
+ShareToys_23,int64,6,,,,,,unresolved,
+SR_domain_23,int64,4,,,,,,unresolved,
+StartNewAct_23,int64,6,,,,,,unresolved,
+temperR_23,int64,6,,,,,,unresolved,
+distracted_23,int64,6,,,,,,unresolved,
+CalmDownR_23,int64,6,,,,,,unresolved,
+WaitForTurn_23,int64,6,,,,,,unresolved,
+M_domain_23,int64,4,,,,,,unresolved,
+BounceBall_23,int64,5,,,,,,unresolved,
+DrawCircle_23,int64,5,,,,,,unresolved,
+DrawFace_23,int64,5,,,,,,unresolved,
+DrawPerson_23,int64,5,,,,,,unresolved,
+H_domain_23,int64,4,,,,,,unresolved,
+HardWork_23,int64,6,,,,,,unresolved,
+OneWord_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied
+TwoWords_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied
+ThreeWords_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied
+AskQuest1_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied
+AskQuest2_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied
+TellStory_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied
+understand_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied
+directions_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied
+point_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied
+TwoStepDirec_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied
+Understand2_23,int64,3,,,,categorical,Developmental milestone response category,provisional,Variable name; response codes not supplied
+ShareIdeas_23,int64,4,,,,,,unresolved,
+readto_23,int64,5,"ivities Shareldeas_23 Indicator 6.6: Family shares ideas, 6- 17 years Family Health and Activities readto_23 Indicator 6.7: Family reads to children, 0-5 years Family Health and Activities SingStory_23 Indicator 6.8: Family sings and tells stories to children, 0-5 years Family Health and Activities MealTogether_23 Indicator 6.9: Family eats meals toge",,,,,unresolved,
+SingStory_23,int64,5,"ivities readto_23 Indicator 6.7: Family reads to children, 0-5 years Family Health and Activities SingStory_23 Indicator 6.8: Family sings and tells stories to children, 0-5 years Family Health and Activities MealTogether_23 Indicator 6.9: Family eats meals together Family Health and Activities ScreenTime_23 Indicator 6.10: Time spent in front of TV, co",,,,,unresolved,
+MealTogether_23,int64,4,"Indicator 6.8: Family sings and tells stories to children, 0-5 years Family Health and Activities MealTogether_23 Indicator 6.9: Family eats meals together Family Health and Activities ScreenTime_23 Indicator 6.10: Time spent in front of TV, computer, phone or electronic device Family Health and Activities FamResilience_23 Indicator 6.12: Family resilience",,,,,unresolved,
+ScreenTime_23,int64,5,"Activities MealTogether_23 Indicator 6.9: Family eats meals together Family Health and Activities ScreenTime_23 Indicator 6.10: Time spent in front of TV, computer, phone or electronic device Family Health and Activities FamResilience_23 Indicator 6.12: Family resilience Family Health and Activities ACE2more_23 Indicator 6.13: Adverse childhood experienc",,,,,unresolved,
+CtFamRes_23,int64,5,,,,,,unresolved,
+TalkAbout_23,int64,3,,,,,,unresolved,
+WrkToSolve_23,int64,3,,,,,,unresolved,
+strengths_23,int64,3,,,,,,unresolved,
+hopeful_23,int64,3,,,,,,unresolved,
+ACEincome_23,int64,4,,,,,,unresolved,
+ACEincome2_23,int64,2,,,,,,unresolved,
+DiffCare_23,int64,4,,,,,,unresolved,
+bother_23,int64,4,,,,,,unresolved,
+angry_23,int64,4,,,,,,unresolved,
+TimeCoord_23,int64,5,Time spent providing at home health care for children who needed it Family Health and Activities TimeCoord_23 Indicator 6.20b: Time spent coordinating health care for children who needed it Family Health and Activities BedTime_23 Indicator 6.24: Child goes to bed at same time on weeknights Family Health and Activities HrsSleep_23 Indicator 6.25: Adequa,,,,,unresolved,
+FoodCash2_23,int64,2,,,,,,unresolved,
+MissRentMortgage_23,int64,3,,,,,,unresolved,
+PlacesLived_23,int64,2,,,,,,unresolved,
+NbhdAmenities_23,int64,5,"nd Support SchlSafe_23 Indicator 7.3: Safe school, age 6-17 years Neighborhood Safety and Support NbhdAmenities_23 Indicator 7.4: Neighborhood amenities Neighborhood Safety and Support NbhdDetract_23 Indicator 7.5: Presence of detracting neighborhood elements Whole Child Risk Index WCRIdomains_23 Whole Child Risk Index - domain count Whole Child Risk Index",,,,,unresolved,
+NbhdDetract_23,int64,4,and Support NbhdAmenities_23 Indicator 7.4: Neighborhood amenities Neighborhood Safety and Support NbhdDetract_23 Indicator 7.5: Presence of detracting neighborhood elements Whole Child Risk Index WCRIdomains_23 Whole Child Risk Index - domain count Whole Child Risk Index RiskCombo_23 Whole Child Risk Index - domain combinations Child and Family Demograph,,,,,unresolved,
+MedRisk2more_23,int64,3,,,,categorical,Threshold indicator for risk factors,provisional,Variable name; response codes not supplied
+MedRisk1more_23,int64,2,,,,categorical,Threshold indicator for risk factors,provisional,Variable name; response codes not supplied
+SocRisk2more_23,int64,3,,,,categorical,Threshold indicator for risk factors,provisional,Variable name; response codes not supplied
+SocRisk1more_23,int64,2,,,,categorical,Threshold indicator for risk factors,provisional,Variable name; response codes not supplied
+RelHlthRisk2more_23,int64,3,,,,categorical,Threshold indicator for risk factors,provisional,Variable name; response codes not supplied
+RelHlthRisk1more_23,int64,2,,,,categorical,Threshold indicator for risk factors,provisional,Variable name; response codes not supplied
