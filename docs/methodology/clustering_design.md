@@ -22,7 +22,7 @@ Proje tanımı en az üç algoritma istiyor. Üçü farklı varsayımlara dayand
 
 ## k seçimi
 
-Her algoritma k = 2, 3, …, 8 için çalıştırılır. En yüksek Silhouette'i veren k seçilir; eşitlikte küçük k alınır. Küçük kümelerde k hem tam kümede seçilen değere sabitlenir hem de yeniden seçilir (ADR-004).
+Her algoritma k = 2, 3, …, 8 için çalıştırılır. En küçük kümesi çocukların en az %5'ini (99 çocuk) içeren çözümler arasında en yüksek Silhouette'i veren k seçilir; eşitlikte küçük k alınır. %5 şartı, birkaç aykırı çocuğu ayırıp gerisini tek kümeye koyan çözümlerin seçilmesini önler (`min_cluster_share`). Küçük kümelerde k hem tam kümede seçilen değere sabitlenir hem de yeniden seçilir (ADR-004).
 
 ## Metrikler
 
@@ -42,7 +42,7 @@ Her algoritma k = 2, 3, …, 8 için çalıştırılır. En yüksek Silhouette'i
 2. Her kümede mutlak değeri en büyük 20 değişken o kümenin ayırt edici değişkenleridir (`profile_top_n`).
 3. Bu değişkenler veri sözlüğündeki açıklamalarıyla yorumlanır ve ısı haritasıyla gösterilir.
 
-**Beklenen risk:** Birçok soru yalnızca belirli yaş gruplarına sorulduğu için veride çok sayıda `-1` (uygulanamaz) var. Kümeler çocukların durumundan çok yaş formunu yansıtabilir. Bu yüzden her kümenin `FORMTYPE` (0–5, 6–11, 12–17 yaş) dağılımı da raporlanacak. Kümeler yaş formuyla örtüşüyorsa bu açıkça yazılacak.
+**Beklenen risk:** Birçok soru yalnızca belirli yaş gruplarına sorulduğu için veride çok sayıda `-1` (uygulanamaz) var. Kümeler çocukların durumundan çok yaş formunu yansıtabilir. Bu yüzden her kümenin `FORMTYPE` (0–5, 6–11, 12–17 yaş) dağılımı da raporlanacak; örtüşme, kümelerle yaş formu arasındaki ARI ile de ölçülecek (`age_form_ari`). Kümeler yaş formuyla örtüşüyorsa bu açıkça yazılacak.
 
 ## Flourishing oranı
 

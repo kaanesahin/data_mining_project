@@ -13,6 +13,7 @@ from src.clustering.runner import (
     load_clustering_settings,
     run_clustering,
     select_k,
+    smallest_allowed_cluster,
 )
 from src.common.io import load_config
 
@@ -48,6 +49,7 @@ def test_real_settings_file(settings):
     assert (settings["k_min"], settings["k_max"]) == (2, 8)
     assert settings["pca_variance"] == 0.80
     assert settings["kmeans_n_init"] == 10
+    assert settings["min_cluster_share"] == 0.05
 
 
 def test_every_algorithm_and_k_measured(settings, result):
@@ -63,8 +65,8 @@ def test_metric_ranges(result):
     assert (metrics["calinski_harabasz"] > 0).all()
 
 
-def test_three_blobs_give_k3_and_high_ari(result, blobs):
-    chosen = select_k(result.metrics)
+def test_three_blobs_give_k3_and_high_ari(settings, result, blobs):
+    chosen = select_k(result.metrics, smallest_allowed_cluster(len(blobs[0]), settings))
     assert set(chosen["k"]) == {3}
     for algorithm in chosen["algorithm"]:
         ari = adjusted_rand_score(blobs[1], result.labels[(algorithm, 3)])
@@ -134,8 +136,34 @@ def test_select_k_prefers_smaller_k_on_tie():
         {
             "algorithm": ["kmeans", "kmeans", "kmeans", "ward", "ward"],
             "k": [2, 3, 5, 2, 4],
+            "min_cluster_size": [50, 50, 50, 50, 50],
             "silhouette": [0.30, 0.55, 0.55, 0.40, 0.10],
         }
     )
-    chosen = select_k(metrics)
+    chosen = select_k(metrics, 10)
     assert chosen[["algorithm", "k"]].values.tolist() == [["kmeans", 3], ["ward", 2]]
+
+
+def test_select_k_skips_solutions_with_tiny_clusters():
+    """kmeans: the best score has a 2-child cluster, so the next one wins. ward: none qualifies."""
+    metrics = pd.DataFrame(
+        {
+            "algorithm": ["kmeans", "kmeans", "kmeans", "ward", "ward"],
+            "k": [2, 3, 4, 2, 3],
+            "min_cluster_size": [2, 99, 120, 8, 98],
+            "silhouette": [0.60, 0.20, 0.10, 0.15, 0.12],
+        }
+    )
+    chosen = select_k(metrics, 99)
+    assert chosen[["algorithm", "k"]].values.tolist() == [["kmeans", 3], ["ward", 2]]
+    assert chosen["meets_min_size"].tolist() == [True, False]
+
+
+@pytest.mark.parametrize(("n_rows", "expected"), [(1978, 99), (140, 7), (100, 5)])
+def test_smallest_allowed_cluster(settings, n_rows, expected):
+    assert smallest_allowed_cluster(n_rows, settings) == expected
+
+
+def test_bad_min_cluster_share_rejected(cfg, settings, blobs):
+    with pytest.raises(ValueError, match="min_cluster_share"):
+        run_clustering(blobs[0], cfg, {**settings, "min_cluster_share": 0.5})

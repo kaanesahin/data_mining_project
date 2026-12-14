@@ -1,15 +1,17 @@
 """Kümeleme algoritmalarını çalıştırır.
 
 PCA sonrası K-Means, Agglomerative Ward ve Gaussian Mixture'ı k aralığında
-koşar; Silhouette, Davies-Bouldin ve Calinski-Harabasz ile k seçer. Hedef
-sütun girdi olarak verilirse hata verir (TU-11).
+koşar; Silhouette, Davies-Bouldin ve Calinski-Harabasz hesaplar. k, çok küçük küme içermeyen
+çözümler arasında en yüksek Silhouette ile seçilir (ADR-004). Hedef sütun girdi olarak
+verilirse hata verir (TU-11).
 
 Girdi, ön işlemeden geçmiş (eksikleri doldurulmuş, ölçeklenmiş) sayısal değişkenlerdir.
 Ayarlar configs/clustering/clustering.yaml'dan, seed configs/shared/base.yaml'dan okunur.
 
-Sahip: K4 (Kaan) | Tarih: 12 Aralık 2026
+Sahip: K4 (Kaan) | Tarih: 12 Aralık 2026 (küme boyutu şartı: 14 Aralık 2026)
 """
 
+import math
 from dataclasses import dataclass
 
 import numpy as np
@@ -28,6 +30,7 @@ SETTING_KEYS = (
     "algorithms",
     "k_min",
     "k_max",
+    "min_cluster_share",
     "kmeans_n_init",
     "gmm_covariance_type",
 )
@@ -106,6 +109,8 @@ def check_settings(settings: dict) -> None:
         raise ValueError(f"Unknown or empty algorithms {unknown}; allowed: {list(ALGORITHMS)}.")
     if not 2 <= settings["k_min"] <= settings["k_max"]:
         raise ValueError("k range must satisfy 2 <= k_min <= k_max.")
+    if not 0 <= settings["min_cluster_share"] < 0.5:
+        raise ValueError("min_cluster_share must be in [0, 0.5).")
     if settings["kmeans_n_init"] < 1:
         raise ValueError("kmeans_n_init must be at least 1.")
 
@@ -225,21 +230,37 @@ def run_clustering(X: pd.DataFrame, cfg: dict, settings: dict | None = None) -> 
     )
 
 
-def select_k(metrics: pd.DataFrame) -> pd.DataFrame:
-    """Choose k for every algorithm: highest Silhouette, and the smaller k on a tie.
+def smallest_allowed_cluster(n_rows: int, settings: dict) -> int:
+    """Number of children every cluster of a chosen solution must have (``min_cluster_share``)."""
+    # Rounding first keeps exact products exact (0.05 * 140 is 7.000000000000001 in floats).
+    return math.ceil(round(settings["min_cluster_share"] * n_rows, 9))
+
+
+def select_k(metrics: pd.DataFrame, min_cluster_size: int) -> pd.DataFrame:
+    """Choose k for every algorithm (ADR-004).
+
+    Among the solutions whose smallest cluster has at least ``min_cluster_size`` children, the
+    highest Silhouette wins and the smaller k on a tie. If an algorithm has no such solution, its
+    highest Silhouette is returned with ``meets_min_size`` False.
 
     Parameters
     ----------
     metrics : pandas.DataFrame
         ``ClusteringResult.metrics``.
+    min_cluster_size : int
+        Smallest accepted cluster (``smallest_allowed_cluster``).
 
     Returns
     -------
     pandas.DataFrame
-        One row per algorithm (the chosen k), in the order the algorithms first appear.
+        One row per algorithm (the chosen k) with the extra column ``meets_min_size``, in the
+        order the algorithms first appear.
     """
     valid = metrics.dropna(subset=["silhouette"])
-    ranked = valid.sort_values(["silhouette", "k"], ascending=[False, True], kind="stable")
+    valid = valid.assign(meets_min_size=valid["min_cluster_size"] >= min_cluster_size)
+    ranked = valid.sort_values(
+        ["meets_min_size", "silhouette", "k"], ascending=[False, False, True], kind="stable"
+    )
     chosen = ranked.groupby("algorithm", sort=False).head(1)
     order = {name: i for i, name in enumerate(metrics["algorithm"].unique())}
     chosen = chosen.sort_values("algorithm", key=lambda names: names.map(order), kind="stable")
