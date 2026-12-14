@@ -2,7 +2,7 @@
 
 ## 1. Özet
 
-Tam kümede kümeleme deneyini (EXP-BASE-CLU-01) tek komutla çalıştıran kod ve fold'ların seçimlerini tek listeye indiren konsensüs kodu yazıldı. Deneme sırasında yalnızca en yüksek Silhouette'e bakan kuralın birkaç çocukluk kümeler seçebildiği görüldü; ADR-004'e "en küçük küme en az %5" şartı eklendi. 26 yeni test yazıldı, tüm repoda 196 test geçti, ruff temiz. Deney gerçek veride henüz çalıştırılmadı; kod commit edildikten sonra çalıştırılacak.
+Tam kümede kümeleme deneyini (EXP-BASE-CLU-01) tek komutla çalıştıran kod ve fold'ların seçimlerini tek listeye indiren konsensüs kodu yazıldı. Deneme sırasında yalnızca en yüksek Silhouette'e bakan kuralın birkaç çocukluk kümeler seçebildiği görüldü; ADR-004'e "en küçük küme en az %5" şartı eklendi. 26 yeni test yazıldı, tüm repoda 196 test geçti, ruff temiz. Kod commit edildikten sonra deney gerçek veride çalıştırıldı (bölüm 6.2): üç algoritma da 2 küme seçti ve kümeler çocukların durumunu değil, doldurulan yaş formunu (0–5 ve 6–17 yaş) gösteriyor.
 
 ## 2. Bağlam
 
@@ -26,6 +26,9 @@ Tam kümede kümeleme deneyini (EXP-BASE-CLU-01) tek komutla çalıştıran kod 
 | `tests/unit/test_clustering.py` | Değişti | 5 yeni test |
 | `docs/worklog/2026-12-14_kaan_kumeleme-deneyi-konsensus-yapilanlar.md` | Yeni | Bu rapor |
 | `docs/ai_usage_log.md` | Değişti | Bu adımın AI kaydı |
+| `results/tables/clu_full*.csv` (4 dosya) | Yeni | EXP-BASE-CLU-01 sonuç tabloları |
+| `results/raw/EXP-BASE-CLU-01_*.csv` (2 dosya) | Yeni | Bütün çözümlerin metrikleri ve küme etiketleri |
+| `experiments/registry.csv` | Değişti | EXP-BASE-CLU-01 kayıt satırı |
 
 ## 4. Kodlar
 
@@ -100,6 +103,8 @@ Kural: önce en az 3 fold'da seçilenler, sonra diğerleri; iki grup da ortalama
 
 ## 6. Doğrulama çıktıları
 
+### 6.1 Testler ve deneme
+
 ```text
 $ .venv\Scripts\python -m ruff check .
 All checks passed!
@@ -116,6 +121,33 @@ Resmi deney akışı, reponun geçici bir kopyasında ve sütunları karıştır
 
 Konsensüs kodu, hedefi karıştırılmış bir seçimle gerçek boyutlarda denendi: 12 kümenin hepsinde tam k farklı değişken var (10, 25, 50, 100).
 
+### 6.2 Gerçek veri sonucu (EXP-BASE-CLU-01)
+
+Kaan tarafından 14 Aralık 2026 13:27'de, `9825bdd` commit'iyle çalıştırıldı. Kayıtta `dirty = False`, durum `done`. PCA 81 bileşenle varyansın %80,06'sını koruyor.
+
+| Algoritma | Seçilen k | Küme boyutları | Silhouette | Davies–Bouldin | Calinski–Harabasz | Yaş formu ARI | Öne çıkan |
+|---|---|---|---|---|---|---|---|
+| K-Means | 2 | 542 / 1436 | 0,3005 | 1,4315 | 726,6 | 0,505 | Evet |
+| Ward | 2 | 541 / 1437 | 0,2993 | 1,4282 | 725,4 | 0,504 | Hayır |
+| Gaussian Mixture | 2 | 542 / 1436 | 0,3005 | 1,4315 | 726,6 | 0,505 | Hayır |
+
+K-Means ve Gaussian Mixture etiketleri birebir aynı. Puanlar eşit olduğu için ayar dosyasında önce gelen K-Means öne çıktı.
+
+| Küme (K-Means) | Çocuk | Yaş formu | Flourishing oranı |
+|---|---|---|---|
+| 0 | 542 | Hepsi 0–5 yaş | 268 / 542 = %49,4 |
+| 1 | 1436 | 710 çocuk 6–11, 726 çocuk 12–17 yaş | 646 / 1436 = %45,0 |
+
+**Kümeler yaş formunu gösteriyor.** `clustering_design.md`'de önceden yazılan risk gerçekleşti:
+
+- Küme 0, 0–5 yaş formunu dolduran 542 çocukla birebir aynı. ARI'nin 1 yerine 0,505 olmasının nedeni, yaş formunun 3, kümelerin 2 grup olması.
+- En ayırt edici 20 değişkenin 20'si de en az bir yaş formuna hiç sorulmayan sorular. 778 değişkenin 234'ü böyle.
+- K-Means k = 3'te üç kümeyi üç yaş formuyla birebir eşleştiriyor (Silhouette 0,149).
+
+**%5 şartının etkisi.** Ward'da en yüksek Silhouette k = 3'teydi (0,3067), ama en küçük kümesi 83 çocuk olduğu için seçilmedi. Şart olmasaydı öne çıkan çözüm bu olurdu. Bu 83 çocuğun hepsi 0–2 yaşında (veride bu yaşta 84 çocuk var), yani bu çözüm de yaşa göre ayrışıyor ve yukarıdaki sonuç değişmiyor. Şart, deney çalıştırılmadan önce commit edilmişti.
+
+**Bağımsız kontrol.** Üç çözüm `src/clustering` kullanılmadan, doğrudan scikit-learn ile yeniden hesaplandı. Etiketler aynı (ARI 1,0), üç metrikte fark 0. Yaş formu ve flourishing sayıları ham veriden ayrıca sayıldı.
+
 ## 7. Beklenenle karşılaştırma
 
 | Kontrol | Beklenen | Bulunan | Uyuşuyor mu |
@@ -124,18 +156,20 @@ Konsensüs kodu, hedefi karıştırılmış bir seçimle gerçek boyutlarda dene
 | Etiket satırı | 5934 (3 × 1978) | 5934 | Evet |
 | Profil satırı | Küme başına 20 | Küme başına 20 | Evet |
 | Konsensüs kümesi | 12, her biri tam k | 12, her biri tam k | Evet |
-| Seçilen çözümler yorumlanabilir | Evet | Eski kural 2 çocukluk küme seçti | Hayır (kural düzeltildi) |
+| Denemede seçilen çözümler yorumlanabilir | Evet | Eski kural 2 çocukluk küme seçti | Hayır (kural düzeltildi) |
+| Gerçek kümeler çocukların durumunu gösteriyor | Evet | Yaş formunu gösteriyor | Hayır (önceden yazılmış risk) |
 
 ## 8. Varsayımlar ve sınırlamalar
 
 - **%5 bir uzlaşma değeri.** Gerçekten küçük ama anlamlı bir grup ayrı küme olarak seçilemez. Elenen çözümler metrik tablosunda görünür.
-- **Kural sonuçlardan önce eklendi.** Gerçek veride kümeleme ve değişken seçimi çalıştırılmadı; gerekçe karıştırılmış veriden geldi.
+- **Kural sonuçlardan önce eklendi.** %5 şartı `9825bdd` ile commit edildi, deney ondan sonra çalıştırıldı; gerekçe karıştırılmış veriden geldi.
+- **Kümeler yaşa göre ayrışıyor.** "Uygulanamaz" cevabı `-1` olarak kaldığı için bir yaş grubuna sorulmayan sorular kümeleri belirliyor. Flourishing oranları arasındaki 4,5 puanlık fark da bu yüzden çocukların durumuna göre değil, yaş grubuna göre yorumlanmalı.
 - **Ön işleme tüm çocuklara uyduruluyor.** Kümelemede eğitim/test ayrımı yok, bu sızıntı değildir.
 - **Küme numaraları anlam taşımaz.** Kümelere adlar, profiller yorumlanırken verilecek.
 
 ## 9. Açık konular ve sonraki adımlar
 
-- **Kaan:** bu commit'ten sonra EXP-BASE-CLU-01'in gerçek veride çalıştırılması, sonuçların commit edilmesi.
+- **Kaan:** yaş etkisi dışındaki çocuk profillerini görmek için ek bir analiz yapılıp yapılmayacağına karar verilecek. Ana sonuç ve ADR-004 kriteri değişmeyecek.
 - **Kaan:** `stability.py` ve `e1.yaml` (Extension 1).
 - **Osman:** `scripts/run_baseline.py` artık main'de; EXP-BASE-CLS-01 fonksiyonu `EXPERIMENTS` sözlüğüne eklenecek.
 - **Osman:** seçim kaydı (`selection_log.csv`) gelince `consensus_sets` gerçek veride çalışır.
@@ -147,7 +181,7 @@ Konsensüs kodu, hedefi karıştırılmış bir seçimle gerçek boyutlarda dene
 .venv\Scripts\python -m pytest -q
 ```
 
-Beklenen: ruff "All checks passed!", "196 passed".
+Beklenen: ruff "All checks passed!", "196 passed". Deney kaydı aynı numarayı ikinci kez kabul etmez; sonuç, `9825bdd` commit'inde aynı komutla yeniden üretilebilir.
 
 ## 11. AI kullanımı
 
@@ -161,4 +195,5 @@ Kaan'ın kontrol ettiği çıktılar:
 
 ## 12. Commit bilgisi
 
-Commit: (commit sonrası eklenecek)
+- Kod, testler ve ADR-004 ekleri: `9825bdde22f0208075144b61a5112eeac46d2ec3` (kısa: `9825bdd`), "feat: full-set clustering experiment, consensus sets and 5 percent cluster size rule", 14 Aralık 2026 13:24, `main`'e push edildi. CI yeşil (196 test).
+- Deney sonuçları ve bu raporun güncellemesi: sonraki commit.
