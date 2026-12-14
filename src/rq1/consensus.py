@@ -7,6 +7,7 @@ iki grup da fold'lar arası ortalama sıraya göre dizilir ve ilk k değişken a
 Seçim kaydının sütunları src/rq1/selection.py'de (LOG_COLUMNS), ayarlar configs/rq1/rq1.yaml'da.
 
 Kullanım:
+    log = read_selection_log(cfg)
     sets = consensus_sets(log, load_rq1_settings(cfg), cfg["n_folds"])
     features = consensus_features(sets, "mi", 10)
 
@@ -18,10 +19,44 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from src.rq1.selection import DEFAULT_LOG_NAME, LOG_COLUMNS
+
 CONSENSUS_COLUMNS = ["technique", "k", "position", "feature", "n_folds", "mean_rank", "source"]
 DEFAULT_FILE_NAME = "consensus_sets.csv"
 # Values of the ``source`` column.
 BY_FOLDS, BY_MEAN_RANK = "min_folds", "mean_rank"
+
+
+def read_selection_log(cfg: dict) -> pd.DataFrame:
+    """Read the official selection log written by src/rq1/selection.py.
+
+    Parameters
+    ----------
+    cfg : dict
+        Shared configuration (``paths.results_raw``).
+
+    Returns
+    -------
+    pandas.DataFrame
+        The log with ``LOG_COLUMNS``.
+
+    Raises
+    ------
+    FileNotFoundError
+        If the selection experiment has not been run yet.
+    ValueError
+        If a column is missing or the rows do not come from exactly one experiment.
+    """
+    path = Path(cfg["paths"]["results_raw"]) / DEFAULT_LOG_NAME
+    if not path.exists():
+        raise FileNotFoundError(f"{path} not found; run the feature selection experiment first.")
+    log = pd.read_csv(path)
+    missing = [column for column in LOG_COLUMNS if column not in log.columns]
+    if missing:
+        raise ValueError(f"{path}: missing column(s) {missing}.")
+    if log["exp_id"].nunique() != 1:
+        raise ValueError(f"{path}: expected one exp_id, found {sorted(log['exp_id'].unique())}.")
+    return log
 
 
 def build_consensus(
