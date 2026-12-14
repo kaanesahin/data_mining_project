@@ -44,6 +44,8 @@ Her algoritma k = 2, 3, …, 8 için çalıştırılır. En küçük kümesi ço
 
 **Beklenen risk:** Birçok soru yalnızca belirli yaş gruplarına sorulduğu için veride çok sayıda `-1` (uygulanamaz) var. Kümeler çocukların durumundan çok yaş formunu yansıtabilir. Bu yüzden her kümenin `FORMTYPE` (0–5, 6–11, 12–17 yaş) dağılımı da raporlanacak; örtüşme, kümelerle yaş formu arasındaki ARI ile de ölçülecek (`age_form_ari`). Kümeler yaş formuyla örtüşüyorsa bu açıkça yazılacak.
 
+**Sonuç (14 Aralık 2026):** Risk gerçekleşti; EXP-BASE-CLU-01'in kümeleri yaş formunu gösteriyor. Her yaşta sorulan 544 değişkenle bir ek analiz yapılacak (EXP-BASE-CLU-02, ADR-004 "Ek analiz").
+
 ## Flourishing oranı
 
 Her kümede `flourishing_all4` = 1 olan çocukların oranı, kümeler oluştuktan sonra hesaplanır. Genel oran 914 / 1978 = %46,2'dir. Oran yalnızca yorum içindir; küme sayısı ya da algoritma seçiminde kullanılmaz.

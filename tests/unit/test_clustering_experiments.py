@@ -10,7 +10,12 @@ from sklearn.preprocessing import StandardScaler
 
 from scripts.run_baseline import EXPERIMENTS
 from src.clustering import experiments
-from src.clustering.experiments import age_form_by_cluster, full_set_paths, full_set_tables
+from src.clustering.experiments import (
+    age_form_by_cluster,
+    clustering_tables,
+    form_specific_features,
+    result_paths,
+)
 from src.clustering.runner import load_clustering_settings
 from src.common.io import load_config
 
@@ -44,7 +49,7 @@ def data() -> tuple[pd.DataFrame, pd.Series, pd.Series]:
 
 @pytest.fixture(scope="module")
 def tables(cfg, data) -> dict[str, pd.DataFrame]:
-    return full_set_tables(*data, cfg, load_clustering_settings(cfg), make_preprocessor=scaler)
+    return clustering_tables(*data, cfg, load_clustering_settings(cfg), make_preprocessor=scaler)
 
 
 def test_summary_has_one_row_per_algorithm(tables):
@@ -60,7 +65,7 @@ def test_summary_has_one_row_per_algorithm(tables):
 def test_no_headline_without_an_allowed_solution(cfg, data):
     """With a limit of 49% (74 of 150) no three-group solution is allowed."""
     settings = {**load_clustering_settings(cfg), "k_min": 3, "k_max": 4, "min_cluster_share": 0.49}
-    summary = full_set_tables(*data, cfg, settings, make_preprocessor=scaler)["summary"]
+    summary = clustering_tables(*data, cfg, settings, make_preprocessor=scaler)["summary"]
     assert not summary["meets_min_size"].any()
     assert not summary["headline"].any()
 
@@ -88,7 +93,7 @@ def test_flourishing_and_age_form_per_cluster(tables):
 
 def test_target_does_not_change_the_clusters(cfg, data, tables):
     X, y, ids = data
-    other = full_set_tables(X, 1 - y, ids, cfg, load_clustering_settings(cfg), scaler)
+    other = clustering_tables(X, 1 - y, ids, cfg, load_clustering_settings(cfg), scaler)
     pd.testing.assert_frame_equal(other["labels"], tables["labels"])
     pd.testing.assert_frame_equal(other["summary"], tables["summary"])
 
@@ -106,6 +111,7 @@ def official(cfg, data, tmp_path, monkeypatch) -> tuple[dict, list[str]]:
     Returns the configuration and the list that collects the registry calls.
     """
     X, y, ids = data
+    X = X.assign(only_form_2=np.where(X["FORMTYPE"] == 1, -1, X["x0"]))
     local = {**cfg, "paths": {**cfg["paths"], "results_raw": str(tmp_path / "raw")}}
     local["paths"]["results_tables"] = str(tmp_path / "tables")
     settings = {**load_clustering_settings(cfg), "k_max": 3}
@@ -124,15 +130,43 @@ def test_official_run_writes_every_file(official):
     local, calls = official
     EXPERIMENTS["EXP-BASE-CLU-01"]("EXP-BASE-CLU-01")
     assert calls == ["started", "done"]
-    for path in full_set_paths(local, "EXP-BASE-CLU-01").values():
+    paths = result_paths(local, "EXP-BASE-CLU-01", "clu_full")
+    assert not paths.pop("excluded").exists()
+    for path in paths.values():
         assert set(pd.read_csv(path)["exp_id"]) == {"EXP-BASE-CLU-01"}
+    assert "only_form_2" in set(pd.read_csv(paths["profiles"])["feature"])
+
+
+def test_shared_questions_run_leaves_out_form_specific_features(official):
+    local, calls = official
+    EXPERIMENTS["EXP-BASE-CLU-02"]("EXP-BASE-CLU-02")
+    assert calls == ["started", "done"]
+    paths = result_paths(local, "EXP-BASE-CLU-02", "clu_shared")
+    assert pd.read_csv(paths["excluded"])["feature"].tolist() == ["only_form_2"]
+    features = set(pd.read_csv(paths["profiles"])["feature"])
+    assert "only_form_2" not in features
+    assert "x0" in features
+
+
+def test_form_specific_features_by_hand(cfg):
+    """Never asked in a form: yes. Partly asked (-1 for some), or only missing: no."""
+    X = pd.DataFrame(
+        {
+            "FORMTYPE": [1, 1, 2, 2],
+            "never_in_1": [-1.0, -1.0, 1.0, 2.0],
+            "partly_in_1": [-1.0, 3.0, 1.0, 2.0],
+            "missing_in_1": [np.nan, np.nan, 1.0, 2.0],
+        }
+    )
+    table = form_specific_features(X, cfg, load_clustering_settings(cfg))
+    assert table.to_dict("records") == [{"feature": "never_in_1", "form_1": 1.0, "form_2": 0.0}]
 
 
 def test_failed_run_is_recorded(official, monkeypatch):
     def broken(*args, **kwargs):
         raise RuntimeError("stop")
 
-    monkeypatch.setattr(experiments, "full_set_tables", broken)
+    monkeypatch.setattr(experiments, "clustering_tables", broken)
     with pytest.raises(RuntimeError, match="stop"):
         experiments.run_full_set_clustering("EXP-BASE-CLU-01")
     assert official[1] == ["started", "failed"]

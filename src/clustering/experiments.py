@@ -4,6 +4,10 @@ EXP-BASE-CLU-01: 778 geçerli değişken, 1978 çocuk, her algoritma ve her k. H
 seçilen k'nın profilleri, flourishing oranları ve yaş formu dağılımı çıkarılır. Kümelemede
 eğitim/test ayrımı yoktur; hedef yalnızca kümeler oluştuktan sonra kullanılır (ADR-004).
 
+EXP-BASE-CLU-02: ek (keşif amaçlı) analiz. EXP-BASE-CLU-01'in kümeleri yaş formunu gösterdiği
+için, en az bir yaş formuna hiç sorulmayan değişkenler çıkarılır ve aynı işlem tekrarlanır.
+RQ1 karşılaştırmasında kullanılmaz.
+
 Çalıştırma: python -m scripts.run_baseline --exp EXP-BASE-CLU-01
 
 Sahip: K4 (Kaan) | Tarih: 14 Aralık 2026
@@ -29,9 +33,10 @@ from src.evaluation.registry import DONE, FAILED, finish_run, start_run
 
 BASE_CONFIG = "configs/shared/base.yaml"
 FULL_SET_SCOPE = "full valid set clustering: kmeans, ward, gmm"
+SHARED_SCOPE = "exploratory clustering: only questions asked in every age form"
 
 
-def full_set_tables(
+def clustering_tables(
     X: pd.DataFrame,
     y: pd.Series,
     ids: pd.Series,
@@ -39,7 +44,7 @@ def full_set_tables(
     settings: dict,
     make_preprocessor: Callable | None = None,
 ) -> dict[str, pd.DataFrame]:
-    """Cluster the full feature set and describe the chosen clusters of every algorithm.
+    """Cluster the children and describe the chosen clusters of every algorithm.
 
     Parameters
     ----------
@@ -124,40 +129,84 @@ def age_form_by_cluster(labels: np.ndarray, age_form: pd.Series) -> pd.DataFrame
     return table
 
 
-def full_set_paths(cfg: dict, exp_id: str) -> dict[str, Path]:
-    """Output file of every table returned by ``full_set_tables``."""
+def form_specific_features(X: pd.DataFrame, cfg: dict, settings: dict) -> pd.DataFrame:
+    """Find the features that were not asked at all in at least one survey age form.
+
+    Parameters
+    ----------
+    X : pandas.DataFrame
+        Valid features before imputation (``prepare_features``), with the age form column.
+    cfg : dict
+        Shared configuration (``special_codes.not_applicable_value``).
+    settings : dict
+        Clustering settings (``age_form_column``).
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per feature that is "not applicable" for every child of some age form: column
+        ``feature`` and the not-applicable share in every form (``form_<value>``).
+    """
+    not_applicable = X == cfg["special_codes"]["not_applicable_value"]
+    shares = not_applicable.groupby(X[settings["age_form_column"]]).mean().T
+    shares.columns = [f"form_{form}" for form in shares.columns]
+    never_asked = shares[(shares == 1).any(axis=1)]
+    return never_asked.rename_axis(index="feature").reset_index()
+
+
+def result_paths(cfg: dict, exp_id: str, prefix: str) -> dict[str, Path]:
+    """Output file of every result table; ``prefix`` starts the names of the report tables."""
     raw, tables = Path(cfg["paths"]["results_raw"]), Path(cfg["paths"]["results_tables"])
     return {
         "metrics": raw / f"{exp_id}_metrics.csv",
         "labels": raw / f"{exp_id}_labels.csv",
-        "summary": tables / "clu_full.csv",
-        "profiles": tables / "clu_full_profiles.csv",
-        "flourishing": tables / "clu_full_flourishing.csv",
-        "age_forms": tables / "clu_full_age_forms.csv",
+        "summary": tables / f"{prefix}.csv",
+        "profiles": tables / f"{prefix}_profiles.csv",
+        "flourishing": tables / f"{prefix}_flourishing.csv",
+        "age_forms": tables / f"{prefix}_age_forms.csv",
+        "excluded": tables / f"{prefix}_excluded_features.csv",
     }
 
 
 def run_full_set_clustering(exp_id: str) -> dict[str, pd.DataFrame]:
-    """Run the official full-set clustering: registry row, tables and result files.
+    """Cluster with all valid features (EXP-BASE-CLU-01); see ``_run_official``."""
+    return _run_official(exp_id, FULL_SET_SCOPE, "clu_full", drop_form_specific=False)
+
+
+def run_shared_questions_clustering(exp_id: str) -> dict[str, pd.DataFrame]:
+    """Cluster with the questions asked in every age form (EXP-BASE-CLU-02, exploratory)."""
+    return _run_official(exp_id, SHARED_SCOPE, "clu_shared", drop_form_specific=True)
+
+
+def _run_official(
+    exp_id: str, scope: str, prefix: str, drop_form_specific: bool
+) -> dict[str, pd.DataFrame]:
+    """Run one official clustering: registry row, tables and result files.
 
     Parameters
     ----------
     exp_id : str
-        Experiment id, e.g. ``"EXP-BASE-CLU-01"``.
+        Experiment id written to the registry and to every result row.
+    scope : str
+        Short description for the registry.
+    prefix : str
+        Start of the report table names.
+    drop_form_specific : bool
+        Leave out ``form_specific_features`` and write them as the table ``excluded``.
 
     Returns
     -------
     dict of pandas.DataFrame
-        The tables of ``full_set_tables``.
+        The tables of ``clustering_tables`` (and ``excluded``).
     """
     cfg = load_config(BASE_CONFIG)
     settings = load_clustering_settings(cfg)
     raw = load_raw(cfg)
     X, y = prepare_features(raw, cfg)
-    paths = full_set_paths(cfg, exp_id)
+    paths = result_paths(cfg, exp_id, prefix)
     start_run(
         exp_id,
-        FULL_SET_SCOPE,
+        scope,
         cfg,
         config_paths=[BASE_CONFIG, cfg["paths"]["clustering_config"]],
         n_samples=len(X),
@@ -165,7 +214,12 @@ def run_full_set_clustering(exp_id: str) -> dict[str, pd.DataFrame]:
         output_path=paths["labels"].as_posix(),
     )
     try:
-        tables = full_set_tables(X, y, raw[cfg["id_column"]], cfg, settings)
+        excluded = form_specific_features(X, cfg, settings) if drop_form_specific else None
+        if excluded is not None:
+            X = X.drop(columns=excluded["feature"])
+        tables = clustering_tables(X, y, raw[cfg["id_column"]], cfg, settings)
+        if excluded is not None:
+            tables["excluded"] = excluded
         for name, table in tables.items():
             paths[name].parent.mkdir(parents=True, exist_ok=True)
             _with_key(table, {"exp_id": exp_id}).to_csv(
