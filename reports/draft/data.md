@@ -228,7 +228,7 @@ verified as part of this data review.
 
 ## 8. Limitations
 
-Although structural validation and automated project tests were completed successfully, some variable definitions, domains and variable-specific response codes still require source verification.
+Structural validation and automated project tests were completed successfully. The dictionary's response-code summaries and domain assignments have been completed using observed data and thematic classification. This completion does not imply that every definition has been verified against an official source.
 
 These uncertainties are explicitly indicated in the metadata files.
 

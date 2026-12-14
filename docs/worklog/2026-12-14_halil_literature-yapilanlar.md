@@ -44,3 +44,11 @@ Distinctions Preserved
   been completed. Consistency between the review's citations and the
   bibliography, along with file differences, was checked in the working copy.
   This work log alone does not confirm delivery to the main branch.
+
+## Follow-up Documentation Corrections
+
+- The duplicate Literature title was removed and subsection headings were formatted.
+- De Diego et al. (2022) was added as the GPS reference, bringing the bibliography to ten entries.
+- The outdated dictionary-status sentence in the Data report was updated.
+- The documented source uncertainty for hrsareg was retained.
+- git diff --check passed.
