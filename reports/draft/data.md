@@ -63,9 +63,14 @@ Missing values and not-applicable responses were analyzed separately using `data
 | Combined rate above 50% | 182 | 172 |
 | Combined rate above 90% | 10 | 10 |
 | Maximum missing rate | 30.33% | 30.33% |
-| Columns without missing values | 101 | 95 |
+| Columns without missing values | 100 | 94 |
 | Completely missing columns | 0 | 0 |
 
+The variable nomObesity6to17_23 contains 74 blank
+text cells. After accounting for these cells,
+the number of columns without missing values
+is 100 in the full dataset and 94 after
+feature exclusion.
 Before feature exclusion, 182 columns have a combined missing and not-applicable response rate above 50%. After excluding 33 columns, this number decreases to 172.
 
 Not-applicable responses are distinguished from ordinary missing values because some survey questions are applicable only to specific groups of respondents.
