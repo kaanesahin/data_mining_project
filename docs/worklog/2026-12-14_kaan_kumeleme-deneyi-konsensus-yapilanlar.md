@@ -189,11 +189,11 @@ Kod, testler, ADR-004 ekleri ve bu rapor Claude Code ile taslak olarak hazırlan
 
 Kaan'ın kontrol ettiği çıktılar:
 
-- [ ] ruff çıktısı ("All checks passed!")
-- [ ] pytest çıktısı (196 passed)
-- [ ] ADR-004'teki iki ek (madde 1 ve madde 3)
+- [x] ruff çıktısı ("All checks passed!")
+- [x] pytest çıktısı (196 passed)
+- [x] ADR-004'teki iki ek (madde 1 ve madde 3)
 
 ## 12. Commit bilgisi
 
 - Kod, testler ve ADR-004 ekleri: `9825bdde22f0208075144b61a5112eeac46d2ec3` (kısa: `9825bdd`), "feat: full-set clustering experiment, consensus sets and 5 percent cluster size rule", 14 Aralık 2026 13:24, `main`'e push edildi. CI yeşil (196 test).
-- Deney sonuçları ve bu raporun güncellemesi: sonraki commit.
+- Deney sonuçları ve bu raporun güncellemesi: `852ea8e2ba80cc1884665bb38d1bdecdb19463fc` (kısa: `852ea8e`), "exp: EXP-BASE-CLU-01 full-set clustering results", 14 Aralık 2026 13:36.
