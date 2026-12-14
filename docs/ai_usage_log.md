@@ -25,3 +25,5 @@
 | 14.12.2026 | Halil (K3) | ChatGPT | Metriklerin bağımsız doğrulanması için kod desteği alındı | OOF tahminlerinden metriklerin yeniden hesaplanması istendi | verify_metrics.py, 25 test ve çalışma kaydı taslakları kullanıldı | Dosyalar yerel projeye eklendi ve kontroller çalıştırıldı | Yerel Ruff kontrolü ve 223 test başarılı oldu. Gerçek deney sonuçlarının doğrulanması henüz yapılmadı. |
 
 14.12.2026 – Halil (K3) – ChatGPT: Data raporunun eksik bölümleri için veri kontrolü desteği alındı. Sınıf dağılımı, fold bilgileri, dışlamalar ve eksik değer işlemleri eklendi. Mevcut rapor ifadeleri korundu; sayımlar ham veriyle, metin değişiklikleri Git farkıyla kontrol edildi.
+
+14.12.2026 – Halil (K3) – ChatGPT: Gerçek sınıflandırma sonuçlarının bağımsız kontrolü tamamlandı. Regresyon testi eklendi. İki deneyde toplam 11.830 değer karşılaştırıldı, uyuşmazlık bulunmadı. Yerel Ruff kontrolü ve 259 test başarılı oldu.

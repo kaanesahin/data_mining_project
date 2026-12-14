@@ -232,3 +232,30 @@ def test_missing_result_files_do_not_produce_pass_note(audit_data, tmp_path):
     with pytest.raises(FileNotFoundError, match="not available yet"):
         verify_experiment("EXP-T", cfg, output_dir=destination)
     assert not destination.exists()
+
+
+def test_csv_preserves_distinct_adjacent_probabilities(audit_data, tmp_path):
+    """CSV okuması yakın olasılıkları eşitleyerek AUC'yi değiştirmemelidir."""
+    oof, reported, _, _, cfg = audit_data
+    group = (oof["model"] == "A") & (oof["fold"] == 0)
+    oof.loc[group, "y_prob"] = [0.3, np.nextafter(0.3, 1.0)]
+    row = (reported["model"] == "A") & (reported["fold"] == 0)
+    expected = {
+        "CA": 0.5,
+        "Precision": 0.0,
+        "Recall": 0.0,
+        "F1": 0.0,
+        "GPS": 0.0,
+        "AUC": 1.0,
+        "Specificity": 1.0,
+        "NPV": 0.5,
+        "TP": 0,
+        "FP": 0,
+        "TN": 1,
+        "FN": 1,
+    }
+    for metric, value in expected.items():
+        reported.loc[row, metric] = value
+    oof.to_csv(tmp_path / "EXP-T_oof.csv", index=False)
+    reported.to_csv(tmp_path / "EXP-T_fold_metrics.csv", index=False)
+    assert verify_experiment("EXP-T", cfg, output_dir=tmp_path / "audit")

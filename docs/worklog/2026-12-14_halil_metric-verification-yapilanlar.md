@@ -68,3 +68,18 @@ The real OOF and fold-metric CSV files were absent from the separate working
 copy. Verification of the actual experiment outputs remains pending.
 This work log was updated for local transfer after the checks. Commit and
 push are not confirmed by this document.
+
+## Actual Experiment Verification — December 14, 2026
+
+The earlier pending-status notes describe the preparation stage.
+Both actual classification experiments were subsequently verified locally:
+
+- EXP-BASE-CLS-01: 910 values checked, zero mismatches.
+- EXP-RQ1-CLS-01: 10,920 values checked, zero mismatches.
+- Maximum absolute difference: 2.22044604925e-16.
+
+The OOF reader was updated to use Python float conversion to preserve
+closely spaced probabilities. A regression test was added for this case.
+
+Local Ruff checks passed, and all 259 tests passed in 82.03 seconds.
+Comparison CSVs and validation notes were generated in docs/validation.

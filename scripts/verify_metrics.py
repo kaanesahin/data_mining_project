@@ -183,7 +183,7 @@ def verify_experiment(exp_id, cfg, oof_path=None, metrics_path=None, output_dir=
 
     # Kontrol edilen dosyalar bir kez okunur; özette aynı baytların SHA256'sı kullanılır.
     oof_bytes, metric_bytes = oof_path.read_bytes(), metrics_path.read_bytes()
-    oof = pd.read_csv(io.BytesIO(oof_bytes))
+    oof = pd.read_csv(io.BytesIO(oof_bytes), converters={"y_prob": float})
     reported = pd.read_csv(io.BytesIO(metric_bytes))
     raw, folds = load_raw(cfg), load_folds(cfg)
     settings = load_config(cfg["paths"]["models_config"])
