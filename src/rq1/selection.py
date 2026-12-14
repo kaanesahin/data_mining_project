@@ -25,7 +25,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.feature_selection import mutual_info_classif
 from sklearn.linear_model import LogisticRegression
 
-from src.common.preprocess import preprocessor_for
+from src.common.preprocess import CATEGORICAL, load_feature_types, preprocessor_for
 
 # Used when base.yaml has no paths.rq1_config entry.
 DEFAULT_RQ1_CONFIG = "configs/rq1/rq1.yaml"
@@ -72,9 +72,22 @@ def _check_k(k: int, n_features: int) -> None:
         raise ValueError(f"k = {k} is larger than the number of features ({n_features}).")
 
 
-def mi_scores(X: pd.DataFrame, y: pd.Series, seed: int) -> pd.Series:
-    """Mutual information of every feature with the target (higher = more important)."""
-    scores = mutual_info_classif(X.to_numpy(), np.asarray(y), random_state=seed)
+def mi_scores(
+    X: pd.DataFrame, y: pd.Series, seed: int, discrete: Iterable[str] | None = None
+) -> pd.Series:
+    """Mutual information of every feature with the target (higher = more important).
+
+    Features named in ``discrete`` are treated as categorical (their distinct values are the
+    categories); the others use scikit-learn's k-nearest-neighbour estimator for continuous data.
+    """
+    discrete = set(discrete or [])
+    mask = np.array([column in discrete for column in X.columns]) if discrete else False
+    with warnings.catch_warnings():
+        # Scaled category codes are floats; scikit-learn warns about that but counts them right.
+        warnings.filterwarnings("ignore", message="Clustering metrics expects discrete values")
+        scores = mutual_info_classif(
+            X.to_numpy(), np.asarray(y), discrete_features=mask, random_state=seed
+        )
     return pd.Series(scores, index=X.columns, name="score")
 
 
@@ -158,6 +171,7 @@ def select_features(
     k_values: Iterable[int],
     settings: dict,
     seed: int,
+    discrete: Iterable[str] | None = None,
 ) -> pd.DataFrame:
     """Select the top k features with one technique for every k (one fold's training rows).
 
@@ -177,6 +191,8 @@ def select_features(
         RQ1 settings (``load_rq1_settings``).
     seed : int
         Shared seed.
+    discrete : iterable of str or None
+        Categorical features, used only by ``"mi"`` (see ``mi_scores``).
 
     Returns
     -------
@@ -194,7 +210,7 @@ def select_features(
     for k in k_values:
         _check_k(k, X.shape[1])
     if technique == "mi":
-        shared = mi_scores(X, y, seed)
+        shared = mi_scores(X, y, seed, discrete)
     elif technique == "rf":
         shared = rf_scores(X, y, seed, int(settings["rf"]["n_estimators"]))
     parts = []
@@ -215,6 +231,7 @@ def run_selection(
     exp_id: str,
     settings: dict | None = None,
     make_preprocessor: Callable | None = None,
+    discrete: Iterable[str] | None = None,
 ) -> pd.DataFrame:
     """Run every technique and k in every fold, fitting only on that fold's training rows.
 
@@ -238,6 +255,10 @@ def run_selection(
         RQ1 settings; read from rq1.yaml when ``None``.
     make_preprocessor : callable or None
         ``f(columns, cfg) -> transformer``; ``preprocessor_for`` when ``None``.
+    discrete : iterable of str or None
+        Categorical features for MI. When ``None`` and ``cfg`` names the feature-types file, they
+        come from ``categorical_features``, so every caller (also the shuffled-label reference of
+        Extension 1) scores MI the same way as EXP-RQ1-SEL-01.
 
     Returns
     -------
@@ -246,6 +267,9 @@ def run_selection(
     """
     settings = settings if settings is not None else load_rq1_settings(cfg)
     make_preprocessor = make_preprocessor or preprocessor_for
+    # Small test configurations without a feature-types file keep every feature continuous.
+    if discrete is None and "feature_types" in cfg.get("paths", {}):
+        discrete = categorical_features(cfg, settings)
     if not folds.index.equals(X.index):
         raise ValueError("folds must have the same index as X (use cv_runner.fold_series).")
     seed = int(cfg["seed"])
@@ -257,13 +281,22 @@ def run_selection(
         y_train = y.loc[train]
         for technique in settings["techniques"]:
             part = select_features(
-                X_train, y_train, technique, settings["k_values"], settings, seed
+                X_train, y_train, technique, settings["k_values"], settings, seed, discrete
             )
             part.insert(0, "fold", int(fold))
             parts.append(part)
     log = pd.concat(parts, ignore_index=True)
     log.insert(0, "exp_id", exp_id)
     return log[LOG_COLUMNS]
+
+
+def categorical_features(cfg: dict, settings: dict) -> list[str] | None:
+    """Features MI treats as discrete: the categorical ones of feature_types.csv, if rq1.yaml
+    sets ``mi.discrete_categorical``; otherwise ``None`` (all continuous)."""
+    if not settings.get("mi", {}).get("discrete_categorical", False):
+        return None
+    types = load_feature_types(cfg)
+    return types[types == CATEGORICAL].index.tolist()
 
 
 def features_by_fold(log: pd.DataFrame, technique: str, k: int) -> dict[int, list[str]]:

@@ -15,10 +15,12 @@ Sahip: K2 (Osman) ve K4 (Kaan) | Tarih: 14 Aralık 2026
 import argparse
 
 from src.clustering.experiments import run_full_set_clustering, run_shared_questions_clustering
+from src.evaluation.experiments import run_full_set_classification
 
 EXPERIMENTS = {
     "EXP-BASE-CLU-01": run_full_set_clustering,
     "EXP-BASE-CLU-02": run_shared_questions_clustering,
+    "EXP-BASE-CLS-01": run_full_set_classification,
 }
 
 

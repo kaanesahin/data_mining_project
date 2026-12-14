@@ -1,0 +1,163 @@
+"""Unit tests for src/evaluation/experiments.py on synthetic data; nothing real is run."""
+
+import copy
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+from sklearn.dummy import DummyClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
+
+from scripts.run_baseline import EXPERIMENTS as BASELINE
+from scripts.run_rq1 import EXPERIMENTS as RQ1
+from src.common.io import load_config
+from src.evaluation import experiments
+from src.evaluation.experiments import mark_best, sanity_checks, selection_summary
+from src.rq1.selection import LOG_COLUMNS, load_rq1_settings
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+N_ROWS = 200
+
+# The Dummy model never predicts 1, so precision, F1 and GPS are 0 by design (metrics.py warns).
+# Synthetic data is easy, so the leakage alert (AUC > 0.80) fires on purpose here.
+pytestmark = [
+    pytest.mark.filterwarnings("ignore::RuntimeWarning"),
+    pytest.mark.filterwarnings("ignore::UserWarning"),
+]
+
+
+def scaler(columns, cfg):
+    """Stand-in for ``preprocessor_for``, which needs the real feature list."""
+    return StandardScaler().set_output(transform="pandas")
+
+
+@pytest.fixture(scope="module")
+def cfg() -> dict:
+    config = load_config(str(REPO_ROOT / "configs" / "shared" / "base.yaml"))
+    config["paths"] = {key: str(REPO_ROOT / value) for key, value in config["paths"].items()}
+    config["paths"]["rq1_config"] = str(REPO_ROOT / "configs" / "rq1" / "rq1.yaml")
+    return config
+
+
+@pytest.fixture(scope="module")
+def data():
+    """Two signals and eight noise columns; ids start at 1000 like a real id column."""
+    rng = np.random.default_rng(0)
+    X = pd.DataFrame(rng.normal(size=(N_ROWS, 10)), columns=[f"x{i}" for i in range(10)])
+    y = pd.Series((X["x0"] + X["x1"] > 0).astype(int), name="flourishing_all4")
+    ids = pd.Series(np.arange(1000, 1000 + N_ROWS), name="child_id")
+    folds = pd.Series(np.arange(N_ROWS) % 5, name="fold")
+    return X, y, ids, folds
+
+
+@pytest.fixture
+def official(cfg, data, tmp_path, monkeypatch):
+    """Point the official runs at synthetic data, a temporary folder and a fake registry."""
+    X, y, ids, folds = data
+    local = copy.deepcopy(cfg)
+    local["paths"]["results_raw"] = str(tmp_path / "raw")
+    local["paths"]["results_tables"] = str(tmp_path / "tables")
+    settings = copy.deepcopy(load_rq1_settings(cfg))
+    settings["k_values"] = [2, 4]
+    settings["rf"]["n_estimators"] = 20
+    models = {
+        "LogisticRegression": LogisticRegression(max_iter=500),
+        "Dummy": DummyClassifier(strategy="most_frequent"),
+    }
+    calls: list[str] = []
+    monkeypatch.setattr(experiments, "load_config", lambda path: local)
+    monkeypatch.setattr(experiments, "_data", lambda cfg: (ids.to_frame(), X, y, folds))
+    monkeypatch.setattr(experiments, "load_rq1_settings", lambda cfg: settings)
+    monkeypatch.setattr(experiments, "build_models", lambda cfg: models)
+    monkeypatch.setattr("src.rq1.selection.preprocessor_for", scaler)
+    monkeypatch.setattr("src.evaluation.cv_runner.preprocessor_for", scaler)
+    monkeypatch.setattr(experiments, "start_run", lambda *args, **kw: calls.append("started"))
+    monkeypatch.setattr(experiments, "finish_run", lambda *args, status: calls.append(status))
+    return local, calls
+
+
+def test_experiments_are_registered():
+    assert "EXP-BASE-CLS-01" in BASELINE
+    assert set(RQ1) >= {"EXP-RQ1-SEL-01", "EXP-RQ1-CLS-01"}
+
+
+def test_selection_run_writes_log_and_consensus(official):
+    local, calls = official
+    tables = RQ1["EXP-RQ1-SEL-01"]("EXP-RQ1-SEL-01")
+    assert calls == ["started", "done"]
+    log = pd.read_csv(Path(local["paths"]["results_raw"]) / "selection_log.csv")
+    assert list(log.columns) == LOG_COLUMNS
+    assert len(log) == 5 * 3 * (2 + 4)
+    sets = pd.read_csv(Path(local["paths"]["results_tables"]) / "consensus_sets.csv")
+    assert len(sets) == 3 * (2 + 4)
+    summary = tables["summary"]
+    assert summary["n_rows"].tolist() == [10, 20] * 3
+    assert {"x0", "x1"} == set(sets[(sets["k"] == 2)]["feature"])
+
+
+def test_full_set_run_marks_one_best_model(official):
+    local, calls = official
+    tables = BASELINE["EXP-BASE-CLS-01"]("EXP-BASE-CLS-01")
+    assert calls == ["started", "done"]
+    summary = pd.read_csv(Path(local["paths"]["results_tables"]) / "cls_full.csv")
+    assert summary["best"].sum() == 1
+    assert summary.loc[summary["best"], "model"].item() == "LogisticRegression"
+    assert set(summary["exp_id"]) == {"EXP-BASE-CLS-01"}
+    raw = Path(local["paths"]["results_raw"])
+    assert (raw / "EXP-BASE-CLS-01_fold_metrics.csv").exists()
+    assert len(pd.read_csv(raw / "EXP-BASE-CLS-01_oof.csv")) == 2 * N_ROWS
+    assert len(tables["metrics"]) == 2 * 5
+
+
+def test_rq1_run_gives_verdict_and_answer(official):
+    local, calls = official
+    RQ1["EXP-RQ1-SEL-01"]("EXP-RQ1-SEL-01")
+    BASELINE["EXP-BASE-CLS-01"]("EXP-BASE-CLS-01")
+    RQ1["EXP-RQ1-CLS-01"]("EXP-RQ1-CLS-01")
+    assert calls == ["started", "done"] * 3
+    folder = Path(local["paths"]["results_tables"])
+    verdict = pd.read_csv(folder / "rq1_verdict.csv")
+    assert len(verdict) == 3 * 2
+    assert set(verdict["model"]) == {"LogisticRegression"}
+    # k = 2 holds both signals, so the subset is as good as the full set (easy synthetic data).
+    assert verdict.loc[verdict["k"] == 2, "comparable"].all()
+    answer = pd.read_csv(folder / "rq1_answer.csv")
+    assert answer["smallest_comparable_k"].astype(str).tolist() == ["2", "2", "2"]
+    assert answer["h1_supported"].all()
+    assert len(pd.read_csv(folder / "cls_rq1.csv")) == 3 * 2 * 2
+
+
+def test_failed_run_is_recorded(official, monkeypatch):
+    def broken(*args, **kwargs):
+        raise RuntimeError("stop")
+
+    monkeypatch.setattr(experiments, "run_cv", broken)
+    with pytest.raises(RuntimeError, match="stop"):
+        BASELINE["EXP-BASE-CLS-01"]("EXP-BASE-CLS-01")
+    assert official[1] == ["started", "failed"]
+
+
+def test_sanity_checks():
+    ok = pd.DataFrame({"model": ["LR", "Dummy"], "CA_mean": [0.6, 0.538], "AUC_mean": [0.65, 0.5]})
+    assert sanity_checks(ok) == []
+    bad = ok.assign(AUC_mean=[0.85, 0.5], CA_mean=[0.6, 0.6])
+    messages = sanity_checks(bad)
+    assert len(messages) == 2 and "STOP" in messages[1]
+
+
+def test_mark_best_never_dummy():
+    summary = pd.DataFrame(
+        {"model": ["A", "B", "Dummy"], "AUC_mean": [0.6, 0.7, 0.9], "F1_mean": [0.5, 0.5, 0.9]}
+    )
+    assert mark_best(summary)["best"].tolist() == [False, True, False]
+
+
+def test_selection_summary_counts():
+    log = pd.DataFrame(
+        {"technique": "mi", "k": 2, "fold": [0, 0, 1, 1], "feature": ["a", "b", "a", "c"]}
+    )
+    sets = pd.DataFrame({"technique": "mi", "k": 2, "source": ["min_folds", "mean_rank"]})
+    row = selection_summary(log, sets).iloc[0]
+    assert (row["n_rows"], row["n_distinct_features"], row["n_consensus_min_folds"]) == (4, 3, 1)

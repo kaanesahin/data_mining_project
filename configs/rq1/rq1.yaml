@@ -7,6 +7,11 @@
 #   rf = Random Forest impurity importance (tree-based).
 techniques: [mi, l1, rf]
 
+# MI: categorical features (feature_types.csv) are scored as discrete variables, continuous ones
+# with the k-nearest-neighbour estimator (scikit-learn mutual_info_classif, discrete_features).
+mi:
+  discrete_categorical: true
+
 # Number of features kept by every technique (the full valid set is the reference).
 k_values: [10, 25, 50, 100]
 

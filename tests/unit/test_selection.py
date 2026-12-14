@@ -12,8 +12,10 @@ from src.common.io import load_config
 from src.rq1.selection import (
     LOG_COLUMNS,
     TECHNIQUES,
+    categorical_features,
     features_by_fold,
     load_rq1_settings,
+    mi_scores,
     run_selection,
     select_features,
     top_k,
@@ -69,6 +71,26 @@ def test_settings_from_rq1_yaml(cfg):
     assert settings["k_values"] == [10, 25, 50, 100]
     assert settings["rf"]["n_estimators"] == 500
     assert settings["consensus"]["min_folds"] == 3
+    assert settings["mi"]["discrete_categorical"] is True
+
+
+def test_categorical_features_follow_the_switch(cfg):
+    settings = load_rq1_settings(cfg)
+    names = categorical_features(cfg, settings)
+    assert len(names) == 730  # feature_types.csv: 730 categorical, 48 continuous
+    off = {**settings, "mi": {"discrete_categorical": False}}
+    assert categorical_features(cfg, off) is None
+
+
+def test_mi_discrete_feature_is_scored(data):
+    """A two-valued copy of the target is a perfect discrete predictor."""
+    X, y = data
+    X = X.assign(copy_of_y=y.to_numpy() * 2.0 - 1.0)
+    scores = mi_scores(X, y, seed=42, discrete=["copy_of_y"])
+    assert scores.idxmax() == "copy_of_y"
+    assert scores["copy_of_y"] == pytest.approx(
+        mi_scores(X[["copy_of_y"]], y, 42, ["copy_of_y"]).iloc[0]
+    )
 
 
 @pytest.mark.parametrize("technique", TECHNIQUES)
@@ -119,6 +141,27 @@ def test_run_selection_log_shape_and_columns(data, settings, cfg):
     by_fold = features_by_fold(log, "rf", 2)
     assert sorted(by_fold) == [0, 1, 2, 3, 4]
     assert all(len(features) == 2 for features in by_fold.values())
+
+
+def test_run_selection_reads_categorical_features_by_default(data, settings, cfg, monkeypatch):
+    """Without ``discrete`` every caller (also Extension 1) gets the categorical list of
+    feature_types.csv, exactly as EXP-RQ1-SEL-01."""
+    from src.rq1 import selection
+
+    seen = []
+
+    def fake_mi(X, y, seed, discrete=None):
+        seen.append(discrete)
+        return pd.Series(np.arange(X.shape[1], dtype=float), index=X.columns)
+
+    monkeypatch.setattr(selection, "mi_scores", fake_mi)
+    X, y = data
+    folds = pd.Series(np.arange(N_ROWS) % 5, index=X.index)
+    only_mi = {**settings, "techniques": ["mi"]}
+    run_selection(X, y, folds, cfg, "EXP-TEST", only_mi, make_preprocessor=scaler)
+    assert len(seen) == 5
+    assert all(found == categorical_features(cfg, only_mi) for found in seen)
+    assert len(seen[0]) == 730
 
 
 def test_selection_ignores_test_rows(data, settings, cfg):
