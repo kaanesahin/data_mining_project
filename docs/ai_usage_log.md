@@ -32,3 +32,4 @@
 | 14.12.2026 | Halil (K3) | ChatGPT | Mevcut proje verilerinin Excel'e aktarılması için kod desteği alındı | Kod yerel projeye eklendi ve mevcut .venv etkinleştirilerek çalıştırıldı | build_data_xlsx.py ve çalışma kaydı taslakları kullanıldı | Excel oluşturuldu; yerel Ruff kontrolü ve 198 test başarıyla tamamlandı. Ayrı çalışma kopyasında Excel yeniden okunarak değerler ve boş hücreler karşılaştırıldı. |
 
 > > > > > > > ebaca28 (feat: export project data to Excel workbook)
+> > > > > > > | 14.12.2026 | Halil (K3) | ChatGPT | Metriklerin bağımsız doğrulanması için kod desteği alındı | OOF tahminlerinden metriklerin yeniden hesaplanması istendi | verify_metrics.py, 25 test ve çalışma kaydı taslakları kullanıldı | Dosyalar yerel projeye eklendi ve kontroller çalıştırıldı | Yerel Ruff kontrolü ve 223 test başarılı oldu. Gerçek deney sonuçlarının doğrulanması henüz yapılmadı. |
