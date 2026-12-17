@@ -10,5 +10,5 @@ random_repeats: 1000
 # Shuffled-label reference: the RQ1 selection is repeated this many times with labels shuffled
 # inside every fold. Nothing can be learned then, so the remaining overlap shows how much of the
 # stability comes from the technique itself (Random Forest importance favours features with many
-# different values). One shuffle is too noisy; each takes about half a minute.
+# different values). One shuffle is too noisy; each takes about two minutes.
 shuffled_repeats: 5

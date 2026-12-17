@@ -29,9 +29,10 @@ def test_every_valid_feature_has_a_type(cfg):
     assert not missing, f"{len(missing)} feature(s) without a type: {missing[:20]}"
 
 
-def test_exempt_measurements_are_continuous(cfg):
-    types = load_feature_types(cfg)
-    assert set(types[cfg["special_codes"]["exempt_columns"]]) == {"continuous"}
+def test_no_type_for_a_column_that_is_not_a_feature(cfg):
+    X, _ = prepare_features(load_raw(cfg), cfg)
+    extra = sorted(set(load_feature_types(cfg).index) - set(X.columns))
+    assert not extra, f"{len(extra)} typed column(s) are not valid features: {extra[:20]}"
 
 
 def test_real_data_can_be_preprocessed(cfg):

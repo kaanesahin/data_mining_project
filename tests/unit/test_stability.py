@@ -68,7 +68,7 @@ def make_shuffled() -> pd.DataFrame:
 @pytest.fixture(scope="module")
 def tables() -> dict[str, pd.DataFrame]:
     e1 = {"random_repeats": 200}
-    return stability_tables(make_log(LISTS), make_shuffled(), RQ1, e1, 778, 5, 42)
+    return stability_tables(make_log(LISTS), make_shuffled(), RQ1, e1, 132, 5, 42)
 
 
 def test_jaccard_by_hand():
@@ -178,13 +178,13 @@ def test_exact_random_reference_by_hand():
 
 @pytest.mark.parametrize("k", [10, 100])
 def test_simulation_agrees_with_exact_reference(k):
-    values = simulate_random_jaccard(778, k, 1000, 42)
+    values = simulate_random_jaccard(132, k, 1000, 42)
     error = values.std(ddof=1) / np.sqrt(len(values))
-    assert abs(values.mean() - expected_random_jaccard(778, k)) < 3 * error
+    assert abs(values.mean() - expected_random_jaccard(132, k)) < 3 * error
 
 
 def test_simulation_is_deterministic():
-    first, second = (simulate_random_jaccard(778, 10, 50, 42) for _ in range(2))
+    first, second = (simulate_random_jaccard(132, 10, 50, 42) for _ in range(2))
     np.testing.assert_array_equal(first, second)
 
 
@@ -192,7 +192,7 @@ def test_incomplete_log_rejected():
     log = make_log(LISTS)
     with pytest.raises(ValueError, match="expected 5 folds, found 4"):
         stability_tables(
-            log[log["fold"] != 4], make_shuffled(), RQ1, {"random_repeats": 10}, 778, 5, 42
+            log[log["fold"] != 4], make_shuffled(), RQ1, {"random_repeats": 10}, 132, 5, 42
         )
 
 
@@ -222,7 +222,7 @@ def official(tmp_path, monkeypatch) -> tuple[dict, list[str]]:
     monkeypatch.setattr(stability, "load_rq1_settings", lambda cfg: RQ1)
     settings = {"random_repeats": 20, "shuffled_repeats": 2}
     monkeypatch.setattr(stability, "load_e1_settings", lambda cfg: settings)
-    # The real selection on 778 features takes half a minute per shuffle.
+    # The real selection takes about two minutes per shuffle.
     monkeypatch.setattr(stability, "shuffled_selection", lambda *args: make_shuffled())
     monkeypatch.setattr(stability, "start_run", lambda *args, **kw: calls.append(args[1]))
     monkeypatch.setattr(stability, "finish_run", lambda *args, status: calls.append(status))
