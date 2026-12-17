@@ -1,0 +1,14 @@
+# Extension 1 settings: src/extension1/stability.py reads them.
+# Owner: K4 (Kaan) | Date: 2026-12-14
+# Extension 1 measures the RQ1 selection log. Techniques, k values and the consensus rule come
+# from configs/rq1/rq1.yaml and the seed from base.yaml, so that both studies always use the
+# same values.
+
+# Random reference: pairs of random k-feature subsets drawn for the 95th percentile.
+random_repeats: 1000
+
+# Shuffled-label reference: the RQ1 selection is repeated this many times with labels shuffled
+# inside every fold. Nothing can be learned then, so the remaining overlap shows how much of the
+# stability comes from the technique itself (Random Forest importance favours features with many
+# different values). One shuffle is too noisy; each takes about half a minute.
+shuffled_repeats: 5
