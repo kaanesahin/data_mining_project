@@ -1,0 +1,50 @@
+# Shared base configuration: all scripts and src/ modules read paths, seed,
+# target and special-code settings from this file only.
+# Owner: K1 (Kaan) | Date: 2026-12-10 | Special-code mapping: ADR-002
+
+# Single seed for every random operation (fold shuffling, models, clustering
+# initialisation) so results are reproducible.
+seed: 42
+
+# All paths are relative to the repository root; scripts are always run from the root.
+paths:
+  raw_csv: data/raw/nsch_2023_ml_ready_full.csv       # raw NSCH 2023 CSV, never modified
+  dataset_version: data/metadata/dataset_version.md   # source, size and SHA256 record of the raw CSV
+  processed_dir: data/processed                       # generated intermediate data, not tracked by git
+  folds: data/metadata/folds.csv                      # fixed stratified 5-fold assignment (child_id, fold), frozen once created
+  exclusion_table: data/metadata/exclusion_table.csv  # excluded columns with reasons (33 columns -> 778 valid features)
+  data_dictionary: data/metadata/data_dictionary.csv  # variable code, description, domain, type, special codes, source
+  data_profile: data/metadata/data_profile.csv        # per-column type, unique values, special-code counts, missing rate
+  feature_types: data/metadata/feature_types.csv      # continuous / categorical label for every valid feature
+  leakage_scan: results/tables/leakage_scan.csv       # values that alone determine the target (evidence for exclusion)
+  results_raw: results/raw                            # raw experiment outputs (fold metrics, OOF predictions, selection logs)
+  results_tables: results/tables                      # tables used in the report
+  results_figures: results/figures                    # figures used in the report
+  registry: experiments/registry.csv                  # one row per official experiment run
+  clustering_config: configs/clustering/clustering.yaml  # clustering settings (PCA, algorithms, k range)
+  models_config: configs/shared/models.yaml              # 12 classifiers and the Dummy reference (K2)
+  extension1_config: configs/extension1/e1.yaml          # selection stability settings (Extension 1)
+
+# Expected shape of the raw CSV; loading fails if it differs.
+raw_shape:
+  rows: 1978
+  cols: 811
+
+# Binary target (0/1) and the unique child identifier; neither is ever used as a model input.
+target: flourishing_all4
+id_column: child_id
+
+# NSCH special codes. "Not applicable" codes become their own category (-1); "true missing"
+# codes become NaN and are imputed later inside each training fold only (never on the full data set).
+special_codes:
+  not_applicable: [90, 95, 96]
+  not_applicable_value: -1
+  true_missing: [99, 995, 996, 999, 9990, 9999]
+  # Continuous columns where 90, 95, 96 and 99 are real measurements, not codes:
+  # FPL_I1-FPL_I6 (income-to-poverty ratio, 50-400) and BIRTHWT_OZ_S (birth weight, 72-155 oz).
+  # In these columns exempt_codes are kept as values; all other codes are mapped as usual.
+  exempt_columns: [FPL_I1, FPL_I2, FPL_I3, FPL_I4, FPL_I5, FPL_I6, BIRTHWT_OZ_S]
+  exempt_codes: [90, 95, 96, 99]
+
+# Number of stratified folds used for classification.
+n_folds: 5

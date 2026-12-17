@@ -1,0 +1,36 @@
+# Clustering settings: src/clustering/runner.py reads them; the seed comes from base.yaml.
+# Owner: K4 (Kaan) | Date: 2026-12-12
+# The target is never a clustering input; it is used only afterwards for interpretation.
+# k selection rule (in runner.py): among the solutions whose smallest cluster is large enough
+# (min_cluster_share) the highest silhouette wins; on a tie the smaller k is chosen (ADR-004).
+
+# Share of variance kept by PCA before clustering; the number of components follows from it.
+pca_variance: 0.80
+
+# Algorithms: kmeans (K-Means), ward (agglomerative, Ward linkage), gmm (Gaussian Mixture).
+algorithms: [kmeans, ward, gmm]
+
+# Every algorithm is run for k = k_min .. k_max (inclusive).
+k_min: 2
+k_max: 8
+
+# Smallest share of all children a cluster may have in a chosen solution (5% of 1978 = 99).
+# Without it the highest silhouette can go to a few outliers against one huge cluster.
+min_cluster_share: 0.05
+
+# K-Means restarts with different starting centroids; the best run is kept.
+kmeans_n_init: 10
+
+# Covariance type of the Gaussian Mixture.
+gmm_covariance_type: full
+
+# Cluster profiles: number of most distinctive features reported for every cluster.
+profile_top_n: 20
+
+# A reduced feature set is comparable to the full set if the adjusted Rand index reaches this
+# value and the order of the clusters by flourishing rate is preserved (ADR-004).
+comparable_min_ari: 0.5
+
+# Survey age form (1 = 0-5, 2 = 6-11, 3 = 12-17 years). Its distribution is reported for every
+# cluster, because many questions are asked in one age form only (clustering_design.md).
+age_form_column: FORMTYPE

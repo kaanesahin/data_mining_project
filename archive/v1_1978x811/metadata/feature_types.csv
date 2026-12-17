@@ -1,0 +1,779 @@
+column,type,reason
+HEIGHT,continuous,Height measurement; consistent with extracted Census response definition (extraction not individually audited).
+FORMTYPE,categorical,Survey form type; Provisional classification - codebook verification required.
+TOTKIDS_R,categorical,Grouped number of children; consistent with extracted Census response definition (extraction not individually audited).
+TENURE,categorical,Housing tenure category; consistent with extracted Census response definition (extraction not individually audited).
+HHLANGUAGE,categorical,Household language category; consistent with extracted Census response definition (extraction not individually audited).
+SC_AGE_YEARS,continuous,Child age in years; consistent with extracted Census response definition (extraction not individually audited).
+SC_SEX,categorical,Sex category; consistent with extracted Census response definition (extraction not individually audited).
+BIRTH_MO,categorical,Birth month category; consistent with extracted Census response definition (extraction not individually audited).
+BIRTH_YR,continuous,Birth year; Census 2023 Topical Variable List gives 2005–2023.; consistent with extracted Census response definition (extraction not individually audited).
+K6Q41R_STILL,categorical,Coded response categories: Stopped Breastfeeding - Still Breastfeeding (T1); consistent with extracted Census response definition (extraction not individually audited).
+K6Q42R_NEVER,categorical,Coded response categories: First Fed Formula - Never (T1); consistent with extracted Census response definition (extraction not individually audited).
+K6Q43R_NEVER,categorical,Coded response categories: First Fed Other - Never (T1); consistent with extracted Census response definition (extraction not individually audited).
+K6Q13A,categorical,Coded response categories: Questionnaire Covers Talks or Speech Sounds Concerns (T1); consistent with extracted Census response definition (extraction not individually audited).
+K6Q13B,categorical,Coded response categories: Questionnaire Covers Interaction Concerns (T1); consistent with extracted Census response definition (extraction not individually audited).
+K6Q14A,categorical,Coded response categories: Questionnaire Covers Words and Phrases Concerns (T1); consistent with extracted Census response definition (extraction not individually audited).
+K6Q14B,categorical,Coded response categories: Questionnaire Covers Behaves and Gets Along Concerns (T1); consistent with extracted Census response definition (extraction not individually audited).
+EYECARE1,categorical,Coded response categories: Eye Doctor Care - Examination (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+EYECARE2,categorical,Coded response categories: Eye Doctor Care - Corrective Lenses (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+EYECARE3,categorical,Coded response categories: Eye Doctor Care - Vision Disorder (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+EYECARE4,categorical,Coded response categories: Eye Doctor Care - Some other care (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K4Q30_R_1,categorical,Coded response categories: Dental Provider Visit - Dentist (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K4Q30_R_2,categorical,Coded response categories: Dental Provider Visit - Other (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K4Q30_R_3,categorical,Coded response categories: Dental Provider Visit - No (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+DENTALSERV1,categorical,Coded response categories: Dental Service - Check-up (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+DENTALSERV2,categorical,Coded response categories: Dental Service - Cleaning (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+DENTALSERV3,categorical,Coded response categories: Dental Service - Instructions on Toothbrushing (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+DENTALSERV4,categorical,Coded response categories: Dental Service - X-Rays (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+DENTALSERV5,categorical,Coded response categories: Dental Service - Fluoride Treatment (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+DENTALSERV6,categorical,Coded response categories: Dental Service - Sealant (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+DENTALSERV7,categorical,Coded response categories: Dental Service - Don't Know (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+SESPLANYR,continuous,Age at first special education plan in years; consistent with extracted Census response definition (extraction not individually audited).
+SESPLANMO,continuous,Age at first special education plan in months; consistent with extracted Census response definition (extraction not individually audited).
+K4Q37,continuous,Age at first special services in years; consistent with extracted Census response definition (extraction not individually audited).
+SPCSERVMO,continuous,Age at first special services in months; consistent with extracted Census response definition (extraction not individually audited).
+K11Q43R,continuous,Number of residential moves; consistent with extracted Census response definition (extraction not individually audited).
+PLACESLIVED,categorical,Coded response categories: Number of placed the child has lived  (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+A1_AGE,continuous,Age of the first adult; consistent with extracted Census response definition (extraction not individually audited).
+A2_AGE,continuous,Age of the second adult; consistent with extracted Census response definition (extraction not individually audited).
+HHCOUNT,continuous,Number of people living in the household; consistent with extracted Census response definition (extraction not individually audited).
+FAMCOUNT,continuous,Number of family members; consistent with extracted Census response definition (extraction not individually audited).
+BREATHING,categorical,Coded response categories: Difficulty Breathing Past 12 Months (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+SWALLOWING,categorical,Coded response categories: Difficulty Swallowing Past 12 Months (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+STOMACH,categorical,Coded response categories: Difficulty Stomach Past 12 Months (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+PHYSICALPAIN,categorical,Coded response categories: Difficulty Physical Pain Past 12 Months (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+HANDS,categorical,Coded response categories: Difficulty Hands Past 12 Months (T1); consistent with extracted Census response definition (extraction not individually audited).
+COORDINATION,categorical,Coded response categories: Difficulty Coordination Past 12 Months (T1); consistent with extracted Census response definition (extraction not individually audited).
+TOOTHACHES,categorical,Coded response categories: Difficulty Toothaches Past 12 Months (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+GUMBLEED,categorical,Coded response categories: Difficulty Bleeding Gums Past 12 Months (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+CAVITIES,categorical,Coded response categories: Difficulty Cavities Past 12 Months (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+MEMORYCOND,categorical,"Coded response categories: Serious Difficulty Concentrating, Remembering, or Making Decisions (T2 T3); consistent with extracted Census response definition (extraction not individually audited)."
+WALKSTAIRS,categorical,Coded response categories: Serious Difficulty Walking or Climbing Stairs (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+DRESSING,categorical,Coded response categories: Difficulty Dressing or Bathing (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ERRANDALONE,categorical,Coded response categories: Difficulty Doing Errands Alone (T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q43B,categorical,Coded response categories: Deafness (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+BLINDNESS,categorical,Coded response categories: Blindness (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ALLERGIES,categorical,Allergy status; consistent with extracted Census response definition (extraction not individually audited).
+K2Q40A,categorical,Coded response categories: Asthma (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+AUTOIMMUNE,categorical,Coded response categories: Autoimmune Disease (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q61A,categorical,Coded response categories: Cerebral Palsy (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+DIABETES,categorical,Diabetes status; consistent with extracted Census response definition (extraction not individually audited).
+K2Q42A,categorical,Coded response categories: Epilepsy (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+HEART,categorical,Coded response categories: Heart Condition (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+HEADACHE,categorical,Coded response categories: Headaches (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q38A,categorical,Coded response categories: Tourette Syndrome (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q33A,categorical,Coded response categories: Anxiety (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q32A,categorical,Coded response categories: Depression (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+DOWNSYN,categorical,Coded response categories: Down Syndrome (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+BLOOD,categorical,Coded response categories: Blood Disorder (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+CYSTFIB,categorical,Coded response categories: Cystic Fibrosis (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+FASD,categorical,Coded response categories: Fetal Alcohol Spectrum Disorder (FASD) (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q34A,categorical,Coded response categories: Behavior Problems (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q34B,categorical,Coded response categories: Behavior Problems Currently (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q36A,categorical,Coded response categories: Developmental Delay (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q36B,categorical,Coded response categories: Developmental Delay Currently (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q60A,categorical,Coded response categories: Intellectual Disability (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q37A,categorical,Coded response categories: Speech Disorder (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q37B,categorical,Coded response categories: Speech Disorder Currently (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q30A,categorical,Coded response categories: Learning Disability (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q30B,categorical,Coded response categories: Learning Disability Currently (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+AUTISMMED,categorical,Coded response categories: Autism ASD - Medication Currently (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+AUTISMTREAT,categorical,Coded response categories: Autism ASD - Behavioral Treatment (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q31A,categorical,Coded response categories: ADD/ADHD (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+CONCUSSION,categorical,Coded response categories: Concussion/Brain Injury (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q05,categorical,Coded response categories: Born 3 or More Weeks Before Due Date (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K6Q40,categorical,Coded response categories: Ever Breastfed (T1); consistent with extracted Census response definition (extraction not individually audited).
+S4Q01,categorical,Coded response categories: Doctor Visit (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+DOCPRIVATE,categorical,Coded response categories: Child Spoke with Doctor Privately (T3); consistent with extracted Census response definition (extraction not individually audited).
+OVERWEIGHT,categorical,Coded response categories: Doctor Identified as Overweight (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K6Q10,categorical,"Coded response categories: Asked about Learning, Development, Behavior Concerns (T1); consistent with extracted Census response definition (extraction not individually audited)."
+K6Q12,categorical,Coded response categories: Questionnaire - Development Concerns (T1); consistent with extracted Census response definition (extraction not individually audited).
+ENGAGE_FAST,categorical,Coded response categories: Eating Engagement - Fasting (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ENGAGE_INTEREST,categorical,Coded response categories: Eating Engagement - No Interest (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ENGAGE_PICKY,categorical,Coded response categories: Eating Engagement - Picky (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ENGAGE_BINGE,categorical,Coded response categories: Eating Engagement - Binging (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ENGAGE_PURG,categorical,Coded response categories: Eating Engagement - Purging (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ENGAGE_PILLS,categorical,Coded response categories: Eating Engagement - Pills (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ENGAGE_EXERCISE,categorical,Coded response categories: Eating Engagement - Over-Exercise (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ENGAGE_NOEAT,categorical,Coded response categories: Eating Engagement - Not Eating (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K4Q01,categorical,Coded response categories: Place Usually Goes Sick (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+USUALGO,categorical,Coded response categories: Place Usually Goes for Preventive Care (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+USUALSICK,categorical,Coded response categories: Place Usually Goes for Sick Same As Preventive (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+VISIONSCREENOTHER,categorical,Coded response categories: Vision Screening from Other Provider (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+VISIONEXAMREC,categorical,Coded response categories: Vision Test Recommended  (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+EYEDOCTOR,categorical,Coded response categories: Visition Tested by Eye Doctor (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K4Q23,categorical,Coded response categories: Emotions Concentration Behavior Medication (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K4Q27,categorical,Coded response categories: Needed Health Care Not Received (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+HOSPITALSTAY,categorical,Coded response categories: Admitted to Hospital (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K6Q15,categorical,Coded response categories: Special Education Plan (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+SESCURRSVC,categorical,Coded response categories: Special Education Plan - Currently (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K4Q36,categorical,Coded response categories: Received Special Services (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K4Q38,categorical,Coded response categories: Received Special Services - Currently (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K5Q10,categorical,Coded response categories: Need a Referral (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+DECISIONS_R,categorical,Coded response categories: Health Care Decisions Needed (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K5Q21,categorical,Coded response categories: Arrange Or Coordinate Care Extra Help (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+TREATCHILD,categorical,Coded response categories: Doctors Treat Only Children (T3); consistent with extracted Census response definition (extraction not individually audited).
+TREATADULT,categorical,Coded response categories: Talked About Child Seeing Doctors Who Treat Adults (T3); consistent with extracted Census response definition (extraction not individually audited).
+MEDHISTORY,categorical,Coded response categories: Receive Summary of Medical History (T3); consistent with extracted Census response definition (extraction not individually audited).
+WRITEPLAN,categorical,Coded response categories: Doctor Worked with You and Child To Create Written Plan (T3); consistent with extracted Census response definition (extraction not individually audited).
+RECEIVECOPY,categorical,Coded response categories: Have Access to Plan of Care (T3); consistent with extracted Census response definition (extraction not individually audited).
+HEALTHKNOW,categorical,Coded response categories: How Child Will Be Insured as an Adult (T3); consistent with extracted Census response definition (extraction not individually audited).
+KEEPINSADULT,categorical,Coded response categories: How to Obtain/Keep Health Insurance as Child Becomes Adult (T3); consistent with extracted Census response definition (extraction not individually audited).
+CURRCOV,categorical,Coded response categories: Health Insurance Coverage - Currently Covered (Use CURRINS) (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K12Q03,categorical,Coded response categories: Health Insurance - Current/Former Employer or Union (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K12Q04,categorical,Coded response categories: Health Insurance - Insurance Company (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K12Q12,categorical,Coded response categories: Health Insurance - Government Assistance Plan (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+TRICARE,categorical,Coded response categories: Health Insurance - TRICARE (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K11Q03R,categorical,Coded response categories: Health Insurance - Indian Health Service (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+HCCOVOTH,categorical,Coded response categories: Health Insurance - Other (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K3Q25,categorical,Coded response categories: Problems Paying for Medical or Health Care (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+STOPWORK,categorical,Coded response categories: Past 12 Months - Stopped Working because of Health Status (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+CUTHOURS,categorical,Coded response categories: Past 12 Months -Cut Hours because of Health Conditions (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+AVOIDCHG,categorical,Coded response categories: Past 12 Months - Avoided Changing Jobs to Maintain Health Insurance (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ONEWORD,categorical,Coded response categories: Say One Word (T1); consistent with extracted Census response definition (extraction not individually audited).
+TWOWORDS,categorical,Coded response categories: Use Two Words Together (T1); consistent with extracted Census response definition (extraction not individually audited).
+THREEWORDS,categorical,Coded response categories: Use Three Words Together (T1); consistent with extracted Census response definition (extraction not individually audited).
+ASKQUESTION,categorical,"Coded response categories: Ask Questions: Who, What, When, Where (T1); consistent with extracted Census response definition (extraction not individually audited)."
+ASKQUESTION2,categorical,"Coded response categories: Ask Questions:  Why, How (T1); consistent with extracted Census response definition (extraction not individually audited)."
+TELLSTORY,categorical,Coded response categories: Tell a Story (T1); consistent with extracted Census response definition (extraction not individually audited).
+UNDERSTAND,categorical,"Coded response categories: Understand ""No"" (T1); consistent with extracted Census response definition (extraction not individually audited)."
+DIRECTIONS,categorical,Coded response categories: Follow Verbal Directions (T1); consistent with extracted Census response definition (extraction not individually audited).
+POINT,categorical,Coded response categories: Point to Things (T1); consistent with extracted Census response definition (extraction not individually audited).
+DIRECTIONS2,categorical,Coded response categories: Follow Two Step Directions (T1); consistent with extracted Census response definition (extraction not individually audited).
+UNDERSTAND2,categorical,"Coded response categories: Understand ""In"", ""On"", ""Under"" (T1); consistent with extracted Census response definition (extraction not individually audited)."
+REPEATED,categorical,Coded response categories: Child Repeated Any Grades (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K7Q30,categorical,Coded response categories: Sports Team or Sports Lessons - Past 12 Months (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K7Q31,categorical,Coded response categories: Clubs or Organizations - Past 12 Months (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K7Q32,categorical,Coded response categories: Organized Activities or Lessons - Past 12 Months (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K7Q37,categorical,Coded response categories: Community Service or Volunteer Work - Past 12 Months (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K7Q38,categorical,Coded response categories: Paid Work or Regular Job - Past 12 Months (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+BORNUSA,categorical,Coded response categories: Born in the United States (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K8Q35,categorical,Coded response categories: Someone to Turn To for Emotional Support (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K6Q27,categorical,Coded response categories: Job Change Because Problems with Child Care (T1); consistent with extracted Census response definition (extraction not individually audited).
+K9Q40,categorical,Coded response categories: Anyone in Household Use Cigarettes (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+VAPE,categorical,Coded response categories: Vape/E-Cigarettes inside of Home (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K11Q60,categorical,Coded response categories: Cash Assistance from Government - Past 12 Months (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K11Q61,categorical,Coded response categories: Food Stamps - Past 12 Months (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K11Q62,categorical,Coded response categories: Free or Reduced Cost Meals - Past 12 Months (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+EBTCARDS,categorical,Coded response categories: School Meal Debit  (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+S9Q34,categorical,Coded response categories: WIC Benefits - Past 12 Months (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+SSI,categorical,Coded response categories: Receive SSI  (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K10Q11,categorical,Coded response categories: Neighborhood - Sidewalks or Walking Paths (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K10Q12,categorical,Coded response categories: Neighborhood - Park or Playground (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K10Q13,categorical,Coded response categories: Neighborhood - Recreation Center (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K10Q14,categorical,Coded response categories: Neighborhood - Library or Bookmobile (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K10Q20,categorical,Coded response categories: Neighborhood - Litter or Garbage (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K10Q22,categorical,Coded response categories: Neighborhood - Poorly Kept or Rundown Housing (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K10Q23,categorical,Coded response categories: Neighborhood - Vandalism (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K9Q96,categorical,Coded response categories: Other Adult Child Can Rely On For Advice (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ACE3,categorical,Coded response categories: Child Experienced - Parent or Guardian Divorced (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ACE4,categorical,Coded response categories: Child Experienced - Parent or Guardian Died (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ACE5,categorical,Coded response categories: Child Experienced - Parent or Guardian Time in Jail (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ACE6,categorical,"Coded response categories: Child Experienced - Adults Slap, Hit, Kick, Punch Others (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited)."
+ACE7,categorical,Coded response categories: Child Experienced - Victim of Violence (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ACE8,categorical,Coded response categories: Child Experienced - Lived with Mentally Ill (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ACE9,categorical,Coded response categories: Child Experienced - Lived with Person with Alcohol/Drug Problem (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ACE10,categorical,Coded response categories: Child Experienced - Treated Unfairly Because of Race (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ACE11,categorical,Coded response categories: Child Experienced - Treated Unfairly Because of Health Condition (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+VIDEOPHONE,categorical,Coded response categories: COVID - Virtual Health Care Visits (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q36C,categorical,Coded response categories: Developmental Delay Severity Description (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q30C,categorical,Coded response categories: Learning Disability Severity Description (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ENGAGECONCERN,categorical,Coded response categories: Concerned over Child's Engagement in Eating Behaviors (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+BODYIMAGE,categorical,Coded response categories: Child's concern over body image  (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+BOUNCEABALL,categorical,Coded response categories: Bounce Ball (T1); consistent with extracted Census response definition (extraction not individually audited).
+DRAWACIRCLE,categorical,Coded response categories: Draw a Circle (T1); consistent with extracted Census response definition (extraction not individually audited).
+DRAWAFACE,categorical,Coded response categories: Draw a Face (T1); consistent with extracted Census response definition (extraction not individually audited).
+DRAWAPERSON,categorical,Coded response categories: Draw a Person (T1); consistent with extracted Census response definition (extraction not individually audited).
+A1_SEX,categorical,Sex category of the first adult; consistent with extracted Census response definition (extraction not individually audited).
+A1_BORN,categorical,Coded response categories: Adult 1 - Where Born (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+A1_EMPLOYED_R,categorical,Coded response categories: Adult 1 - Current Employment Status (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+A1_GRADE,categorical,Education level of the first adult; consistent with extracted Census response definition (extraction not individually audited).
+A1_MARITAL,categorical,Marital status of the first adult; consistent with extracted Census response definition (extraction not individually audited).
+A1_RELATION,categorical,Coded response categories: Adult 1 - How Related to Child (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+A2_SEX,categorical,Sex category of the second adult; consistent with extracted Census response definition (extraction not individually audited).
+A2_BORN,categorical,Coded response categories: Adult 2 - Where Born (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+A2_EMPLOYED_R,categorical,Coded response categories: Adult 2 - Current Employment Status (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+A2_GRADE,categorical,Education level of the second adult; consistent with extracted Census response definition (extraction not individually audited).
+A2_MARITAL,categorical,Marital status of the second adult; consistent with extracted Census response definition (extraction not individually audited).
+A2_RELATION,categorical,Coded response categories: Adult 2 - How Related to Child (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+A1_ACTIVE,categorical,Coded response categories: Adult 1 - Active Duty (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+A2_ACTIVE,categorical,Coded response categories: Adult 2 - Active Duty (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+A1_PHYSHEALTH,categorical,Physical health rating; consistent with extracted Census response definition (extraction not individually audited).
+A1_MENTHEALTH,categorical,Mental health rating; consistent with extracted Census response definition (extraction not individually audited).
+A2_PHYSHEALTH,categorical,Physical health rating; consistent with extracted Census response definition (extraction not individually audited).
+A2_MENTHEALTH,categorical,Mental health rating; consistent with extracted Census response definition (extraction not individually audited).
+K2Q01,categorical,Coded response categories: General Health (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K2Q01_D,categorical,Coded response categories: Teeth Description (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K5Q40,categorical,Coded response categories: How Often - Spend Enough Time (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K5Q41,categorical,Coded response categories: How Often - Listen Carefully (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K5Q42,categorical,Coded response categories: How Often - Show Sensitivity (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K5Q43,categorical,Coded response categories: How Often - Provide Specific Information (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K5Q44,categorical,Coded response categories: How Often - Feel Like a Partner (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+DISCUSSOPT,categorical,Coded response categories: How Often - Provider Discussed Range of Options (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+RAISECONC,categorical,Coded response categories: How Often - Easy to Raise Concerns or Disagree (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+BESTFORCHILD,categorical,Coded response categories: How Often - Work to Decide Together Treatment (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K3Q20,categorical,Coded response categories: Health Insurance - Benefits Cover Services (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K3Q22,categorical,Coded response categories: Health Insurance - Allow to See Provider (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K3Q21B,categorical,Coded response categories: How Often Costs Reasonable (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K7Q70_R,categorical,Coded response categories: Argues Too Much (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+BULLIED_R,categorical,"Coded response categories: Bullied, Picked On, or Excluded by Others (T2 T3); consistent with extracted Census response definition (extraction not individually audited)."
+BULLY,categorical,"Coded response categories: Bullies Others, Picks on Them, or Excludes Them (T2 T3); consistent with extracted Census response definition (extraction not individually audited)."
+RECOGBEGIN,categorical,Coded response categories: Recognize Beginning Sound of a Word (T1); consistent with extracted Census response definition (extraction not individually audited).
+SAMESOUND,categorical,Coded response categories: Words with Same Start Sound (T1); consistent with extracted Census response definition (extraction not individually audited).
+CLEAREXP,categorical,Coded response categories: How Often - Explain Things Good Idea (T1); consistent with extracted Census response definition (extraction not individually audited).
+WRITENAME,categorical,Coded response categories: How Often - Write First Name (T1); consistent with extracted Census response definition (extraction not individually audited).
+FOCUSON,categorical,Coded response categories: Focus on a Task (T1); consistent with extracted Census response definition (extraction not individually audited).
+READONEDIGIT,categorical,Coded response categories: Read One Digit (T1); consistent with extracted Census response definition (extraction not individually audited).
+SIMPLEADDITION,categorical,Coded response categories: Simple Addition (T1); consistent with extracted Census response definition (extraction not individually audited).
+GROUPOFOBJECTS,categorical,Coded response categories: Group of Objects (T1); consistent with extracted Census response definition (extraction not individually audited).
+NAMEEMOTIONS,categorical,Coded response categories: Recognize Emotion (T1); consistent with extracted Census response definition (extraction not individually audited).
+STARTNEWACT,categorical,Coded response categories: How Often - Difficulty End/Starting Activities (T1); consistent with extracted Census response definition (extraction not individually audited).
+TEMPER_R,categorical,Coded response categories: How Often - Loses Temper (T1); consistent with extracted Census response definition (extraction not individually audited).
+PLAYWELL,categorical,Coded response categories: How Often - Play Well with Others (T1); consistent with extracted Census response definition (extraction not individually audited).
+DISTRACTED,categorical,Coded response categories: How Often - Easily Distracted (T1); consistent with extracted Census response definition (extraction not individually audited).
+HURTSAD,categorical,Coded response categories: How Often - Show Concern (T1); consistent with extracted Census response definition (extraction not individually audited).
+CALMDOWN_R,categorical,Coded response categories: How Often - Calms Down When Excited (T1); consistent with extracted Census response definition (extraction not individually audited).
+WAITFORTURN,categorical,Coded response categories: How Often - Waits for Their Turn (T1); consistent with extracted Census response definition (extraction not individually audited).
+HARDWORK,categorical,Coded response categories: How Often - Work even when hard  (T1); consistent with extracted Census response definition (extraction not individually audited).
+SHARETOYS,categorical,Coded response categories: Share Toys (T1); consistent with extracted Census response definition (extraction not individually audited).
+RECOGABC,categorical,Coded response categories: Recognize Letters of Alphabet (T1); consistent with extracted Census response definition (extraction not individually audited).
+TALKABOUT,categorical,Coded response categories: Facing Problems - How Often Talk Together (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+WKTOSOLVE,categorical,Coded response categories: Facing Problems - How Often Work Together (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+STRENGTHS,categorical,Coded response categories: Facing Problems - How Often Draw on Strengths (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+HOPEFUL,categorical,Coded response categories: Facing Problems - How Often Stay Hopeful (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K10Q30,categorical,Coded response categories: People In Neighborhood Help Each Other Out (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K10Q31,categorical,Coded response categories: Watch Out for Other's Children (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K10Q40_R,categorical,Coded response categories: Child is Safe In Neighborhood (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+GOFORHELP,categorical,Coded response categories: Know Where to Go For Help (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K10Q41_R,categorical,Coded response categories: Child Is Safe at School (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K8Q31,categorical,Coded response categories: How Often Have You Felt - Child Hard to Care For (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K8Q32,categorical,Coded response categories: How Often Have You Felt - Child Really Bothers You (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K8Q34,categorical,Coded response categories: How Often Have You Felt - Angry with Child (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+HOWMUCH,categorical,Coded response categories: How Much Medical Health Care - Past 12 Months (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ATHOMEHC,categorical,Coded response categories: Hours Spent Providing Home Health Care (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ARRANGEHC,categorical,Coded response categories: Hours Spent Arranging Health Medical Care (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K7Q02R_R,categorical,Coded response categories: Days Child Missed School - Illness or Injury (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K7Q04R_R,categorical,Coded response categories: Times School Contacted Household About Problems (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+PHYSACTIV,categorical,"Coded response categories: Exercise, Play Sport, or Physical Activity for 60 Minutes (T2 T3); consistent with extracted Census response definition (extraction not individually audited)."
+HOURSLEEP05,categorical,Coded response categories: Past Week - How Many Hours of Sleep Average (T1); consistent with extracted Census response definition (extraction not individually audited).
+HOURSLEEP,categorical,Coded response categories: Past Week - How Many Hours of Sleep Average (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+OUTDOORSWKDAY,categorical,Coded response categories: Time Spent Playing Outdoors - Weekday (T1); consistent with extracted Census response definition (extraction not individually audited).
+OUTDOORSWKEND,categorical,Coded response categories: Time Spent Playing Outdoors - Weekend (T1); consistent with extracted Census response definition (extraction not individually audited).
+SCREENTIME,categorical,"Coded response categories: How Much Time Spent with TV, Cellphone, Computer (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited)."
+K6Q60_R,categorical,Coded response categories: How Many Days Read to Child (T1); consistent with extracted Census response definition (extraction not individually audited).
+K6Q61_R,categorical,Coded response categories: How Many Days Tell Stories or Sing to Child (T1); consistent with extracted Census response definition (extraction not individually audited).
+K8Q11,categorical,Coded response categories: How Many Days - Family Eat Meal Together (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+FOODSIT,categorical,Coded response categories: Food Situation In Household - Past 12 Months (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+EVALFASD,categorical,Coded response categories: Evaluation for a Fetal Alcohol Spectrum Disorder Recommended (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+RECEVALFASD,categorical,Coded response categories: Received an Evaluation for FASD (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+POSCHOICE,categorical,Coded response categories: Doctor Worked with Child to Make Positive Choices (T3); consistent with extracted Census response definition (extraction not individually audited).
+GAINSKILLS,categorical,Coded response categories: Doctor Worked with Child to Gain Skills to Manage Health (T3); consistent with extracted Census response definition (extraction not individually audited).
+CHANGEAGE,categorical,Coded response categories: Doctor Worked with Child to Understand Health Care Changes (T3); consistent with extracted Census response definition (extraction not individually audited).
+MISSMORTGAGE,categorical,Coded response categories: Not Able to Pay Mortgage or Rent (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+EVERHOMELESS,categorical,Coded response categories: Homeless or Lived in Shelter  (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+HCABILITY,categorical,Coded response categories: Health Affected Ability - How Often (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+HCEXTENT,categorical,Coded response categories: Health Affected Ability - Extent (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K4Q20R,categorical,Coded response categories: Preventive Visit - How Many Times (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+DOCROOM,categorical,Coded response categories: Preventive Visit - How Long with Doctor (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+WGTCONC,categorical,Coded response categories: Concerned About Weight (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+GOWHENSICK,categorical,Coded response categories: Place Usually Goes Sick - Where (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+DENTISTVISIT,categorical,Coded response categories: Preventive Dental Visit - How Many Visits (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K4Q22_R,categorical,Coded response categories: Mental Health Professional Treatment (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K4Q24_R,categorical,Coded response categories: Specialist Visit (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+C4Q04,categorical,Coded response categories: Frustrated In Efforts to Get Service (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+HOSPITALER,categorical,Coded response categories: Hospital Emergency Room Visits (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K4Q04_R,categorical,Coded response categories: Personal Doctor or Nurse - One or More (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K5Q20_R,categorical,Coded response categories: Arrange Or Coordinate Care Among Doctors (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K5Q30,categorical,Coded response categories: Communication Satisfaction Among Doctors (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K5Q31_R,categorical,"Coded response categories: Provider Communication with School, Child Care, Special Education Program (T1 T2; consistent with extracted Census response definition (extraction not individually audited)."
+K8Q21,categorical,Coded response categories: Share Ideas or Talk About Things That Matter (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K8Q30,categorical,Coded response categories: How Well Handling Demands of Raising Children (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+COUNTTO_R,categorical,Coded response categories: Can Count How High (T1); consistent with extracted Census response definition (extraction not individually audited).
+K7Q33,categorical,Coded response categories: How Often Attend Events or Activities (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+BEDTIME,categorical,Coded response categories: How Often - Go to Bed at Same Time (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+K3Q04_R,categorical,Coded response categories: Health Insurance Coverage - Past 12 Months (Use INSGAP) (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+ACE1,categorical,Coded response categories: Hard to Cover Basics Like Food or Housing (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+MAKEFRIEND,categorical,Coded response categories: Difficulty Making or Keeping Friends (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+STARTSCHOOL,categorical,Coded response categories: Has Child Started School (T1); consistent with extracted Census response definition (extraction not individually audited).
+SUGARDRINK,categorical,Coded response categories: How Many Surgary Drinks (T1); consistent with extracted Census response definition (extraction not individually audited).
+VEGETABLES,categorical,Coded response categories: How Many Vegetables (T1); consistent with extracted Census response definition (extraction not individually audited).
+FRUIT,categorical,Coded response categories: How Many Fruits (T1); consistent with extracted Census response definition (extraction not individually audited).
+PLANNEEDS_R,categorical,Coded response categories: Plan Address Transition (T3); consistent with extracted Census response definition (extraction not individually audited).
+RHYMEWORD_R,categorical,Coded response categories: Rhyme Words (T1); consistent with extracted Census response definition (extraction not individually audited).
+GRADES,categorical,Coded response categories: Grades Received in School  (T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+HOMEEVIC,categorical,Coded response categories: Worried about Being Evicted  (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+CBSAFP_YN,categorical,Coded response categories: Core Based Statistical Area Status (Operational); consistent with extracted Census response definition (extraction not individually audited).
+METRO_YN,categorical,Coded response categories: Metropolitan Statistical Area Status (Operational); consistent with extracted Census response definition (extraction not individually audited).
+MPC_YN,categorical,Coded response categories: Metropolitan Principal City Status (Operational); consistent with extracted Census response definition (extraction not individually audited).
+TOTAGE_0_5,continuous,Number of children aged 0 to 5; consistent with extracted Census response definition (extraction not individually audited).
+TOTAGE_6_11,continuous,Number of children aged 6 to 11; consistent with extracted Census response definition (extraction not individually audited).
+TOTAGE_12_17,continuous,Number of children aged 12 to 17; consistent with extracted Census response definition (extraction not individually audited).
+TOTCSHCN,continuous,Number of children with special health care needs; consistent with extracted Census response definition (extraction not individually audited).
+TOTNONSHCN,continuous,Number of children without special health care needs; consistent with extracted Census response definition (extraction not individually audited).
+SC_CSHCN,categorical,Special health care needs indicator; consistent with extracted Census response definition (extraction not individually audited).
+SC_RACE_R,categorical,Race category; consistent with extracted Census response definition (extraction not individually audited).
+SC_HISPANIC_R,categorical,"Coded response categories: Hispanic Origin of Selected Child, Recode (S1); consistent with extracted Census response definition (extraction not individually audited)."
+SC_ENGLISH,categorical,Coded response categories: SC  Speaks English (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_K2Q10,categorical,Coded response categories: SC Needs or Uses Medication Currently (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_K2Q13,categorical,Coded response categories: SC Needs or Uses More Medical Care than Others (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_K2Q14,categorical,Coded response categories: SC Medical Care Used or Needed for Health Condition (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_K2Q15,categorical,Coded response categories: SC Medical Care Currently for 12 Months (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_K2Q16,categorical,Coded response categories: SC Limited Ability (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_K2Q17,categorical,Coded response categories: SC Limited Ability from Health Condition (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_K2Q18,categorical,Coded response categories: SC Limited Ability from Health Condition for 12 Months (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_K2Q19,categorical,Coded response categories: SC Special Therapy (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_K2Q20,categorical,Coded response categories: SC Special Therapy for Health Condition (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_K2Q21,categorical,Coded response categories: SC Special Therapy for Health Condition for 12 Months (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_K2Q22,categorical,Coded response categories: SC Needs Treatment for Emotion Develop Behave (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_K2Q23,categorical,Coded response categories: SC Treatment for Chronic Emotion Develop Behave (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_AGE_LT4,categorical,Coded response categories: Age of Selected Child - Less than 4 Months (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_AGE_LT6,categorical,Coded response categories: Age of Selected Child - Less than 6 Months (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_AGE_LT9,categorical,Coded response categories: Age of Selected Child - Less than 9 Months (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_AGE_LT10,categorical,Coded response categories: Age of Selected Child - Less than 10 Months (S1); consistent with extracted Census response definition (extraction not individually audited).
+AGEPOS4,categorical,Coded response categories: Birth Order of Selected Children in Household (S1); consistent with extracted Census response definition (extraction not individually audited).
+TENURE_IF,categorical,Coded response categories: Imputation Flag for TENURE (Operational); consistent with extracted Census response definition (extraction not individually audited).
+TOTMALE,continuous,Number of male children; consistent with extracted Census response definition (extraction not individually audited).
+TOTFEMALE,continuous,Number of female children; consistent with extracted Census response definition (extraction not individually audited).
+SC_RACE_R_IF,categorical,Coded response categories: Imputation Flag for SC_RACE_R (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_RACER,categorical,"Coded response categories: Race of Selected Child, Recode (S1); consistent with extracted Census response definition (extraction not individually audited)."
+SC_HISPANIC_R_IF,categorical,Coded response categories: Imputation Flag for SC_HISPANIC_R (S1); consistent with extracted Census response definition (extraction not individually audited).
+SC_SEX_IF,categorical,Coded response categories: Imputation Flag for SC_SEX (S1); consistent with extracted Census response definition (extraction not individually audited).
+BIRTHWT_OZ_S,continuous,Birth weight in ounces; Provisional classification - codebook verification required.
+BREASTFEDEND_DAY_S,continuous,Age at breastfeeding cessation in days; consistent with extracted Census response definition (extraction not individually audited).
+BREASTFEDEND_WK_S,continuous,Age at breastfeeding cessation in weeks; consistent with extracted Census response definition (extraction not individually audited).
+BREASTFEDEND_MO_S,continuous,Age at breastfeeding cessation in months; consistent with extracted Census response definition (extraction not individually audited).
+FRSTFORMULA_DAY_S,continuous,Age at introduction of formula in days; consistent with extracted Census response definition (extraction not individually audited).
+FRSTFORMULA_WK_S,continuous,Age at introduction of formula in weeks; consistent with extracted Census response definition (extraction not individually audited).
+FRSTFORMULA_MO_S,continuous,Age at introduction of formula in months; consistent with extracted Census response definition (extraction not individually audited).
+FRSTSOLIDS_DAY_S,continuous,Age at introduction of solid foods in days; consistent with extracted Census response definition (extraction not individually audited).
+FRSTSOLIDS_WK_S,continuous,Age at introduction of solid foods in weeks; consistent with extracted Census response definition (extraction not individually audited).
+FRSTSOLIDS_MO_S,continuous,Age at introduction of solid foods in months; consistent with extracted Census response definition (extraction not individually audited).
+HOUSE_GEN,categorical,Parental nativity category; Provisional classification - codebook verification required.
+FAMILY_R,categorical,Coded response categories: Family Structure (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+CURRINS,categorical,Current insurance status; consistent with extracted Census response definition (extraction not individually audited).
+INSGAP,categorical,Coded response categories: Health Insurance Coverage - Past 12 Months (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+INSTYPE,categorical,Health insurance type; consistent with extracted Census response definition (extraction not individually audited).
+BIRTHWT_VL,categorical,Very low birth weight indicator; consistent with extracted Census response definition (extraction not individually audited).
+BIRTHWT_L,categorical,Low birth weight indicator; consistent with extracted Census response definition (extraction not individually audited).
+BIRTHWT,categorical,Coded response categories: Birth Weight Status (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+FPL_IF,categorical,Coded response categories: Imputation Flag for FPL (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+A1_GRADE_IF,categorical,Coded response categories: Imputation Flag for A1_GRADE (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+BIRTH_YR_F,categorical,Coded response categories: BIRTH_YR Data Quality Flag (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+SC_ASIAN,categorical,Coded response categories: Asian Alone or in Combination with Other Race (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+SC_AIAN,categorical,Coded response categories: American Indian or Alaska Native Alone or in Combination with Other Race (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+SC_NHPI,categorical,Coded response categories: Native Hawaiian or Other Pacific Islanders Alone or in Combination with Other Race; consistent with extracted Census response definition (extraction not individually audited).
+WEIGHT,continuous,Weight measurement; consistent with extracted Census response definition (extraction not individually audited).
+BMICLASS,categorical,Body mass index category; consistent with extracted Census response definition (extraction not individually audited).
+HHCOUNT_IF,categorical,Coded response categories: Imputation Flag for HHCOUNT (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+HIGRADE,categorical,Coded response categories: Highest Level of Education among Reported Adults (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited).
+HIGRADE_TVIS,categorical,"Coded response categories: Highest Level of Education among Reported Adults, Detail (T1 T2 T3); consistent with extracted Census response definition (extraction not individually audited)."
+FPL_I1,continuous,Family income as a percentage of the federal poverty level; Provisional classification - codebook verification required.
+FPL_I2,continuous,Family income as a percentage of the federal poverty level; Provisional classification - codebook verification required.
+FPL_I3,continuous,Family income as a percentage of the federal poverty level; Provisional classification - codebook verification required.
+FPL_I4,continuous,Family income as a percentage of the federal poverty level; Provisional classification - codebook verification required.
+FPL_I5,continuous,Family income as a percentage of the federal poverty level; Provisional classification - codebook verification required.
+FPL_I6,continuous,Family income as a percentage of the federal poverty level; Provisional classification - codebook verification required.
+hrsareg,categorical,Provisional: apparent HRSA region code; observed codes 1–10; source definition pending.; Provisional classification - codebook verification required.
+age3_23,categorical,Three child age groups; CAHMI SPSS codebook PDF p. 342 lists response labels; exact recode semantics not individually audited.
+age5_23,categorical,Five child age groups; CAHMI SPSS codebook PDF p. 343 lists response labels; exact recode semantics not individually audited.
+sex_23,categorical,Child sex category; CAHMI SPSS codebook PDF p. 344 lists response labels; exact recode semantics not individually audited.
+hispanic_23,categorical,Hispanic origin category; Provisional classification - codebook verification required.
+race4_23,categorical,Race and ethnicity category; CAHMI SPSS codebook PDF p. 345 lists response labels; exact recode semantics not individually audited.
+raceASIA_23,categorical,Race and ethnicity category; CAHMI SPSS codebook PDF p. 346 lists response labels; exact recode semantics not individually audited.
+race7_23,categorical,Seven race and ethnicity categories; CAHMI SPSS codebook PDF p. 347 lists response labels; exact recode semantics not individually audited.
+PrntNativity_23,categorical,Parental nativity category; CAHMI SPSS codebook PDF p. 349 lists response labels; exact recode semantics not individually audited.
+HHLanguage_23,categorical,Primary household language; CAHMI SPSS codebook PDF p. 350 lists response labels; exact recode semantics not individually audited.
+hisplang_23,categorical,Language category; CAHMI SPSS codebook PDF p. 351 lists response labels; exact recode semantics not individually audited.
+famstruct5_23,categorical,Family structure category; CAHMI SPSS codebook PDF p. 352 lists response labels; exact recode semantics not individually audited.
+povlev4_23,categorical,Four poverty level categories; CAHMI SPSS codebook PDF p. 258 lists response labels; exact recode semantics not individually audited.
+povSCHIP_23,categorical,Grouped family poverty level; CAHMI SPSS codebook PDF p. 354 lists response labels; exact recode semantics not individually audited.
+AdultEduc_23,categorical,Adult education category; CAHMI SPSS codebook PDF p. 356 lists response labels; exact recode semantics not individually audited.
+BornUSA_23,categorical,Birth country indicator; CAHMI SPSS codebook PDF p. 357 lists response labels; exact recode semantics not individually audited.
+FamCount_23,categorical,"Grouped family size: 1-2, 3, 4, 5, or 6-8 members. CAHMI 2023 SPSS Codebook, PDF page(s) 358.; CAHMI SPSS codebook PDF p. 358 lists response labels; exact recode semantics not individually audited."
+MilitarySt_23,categorical,Military status category; CAHMI SPSS codebook PDF p. 359 lists response labels; exact recode semantics not individually audited.
+ChHlthSt_23,categorical,Child health status category; CAHMI SPSS codebook PDF p. 18 lists response labels; exact recode semantics not individually audited.
+TeethCond_23,categorical,Dental health status category; CAHMI SPSS codebook PDF p. 19 lists response labels; exact recode semantics not individually audited.
+OralProb_23,categorical,Team rule for derived _23 indicators. Reported health symptom or condition status; CAHMI SPSS codebook PDF p. 21 lists response labels; exact recode semantics not individually audited.
+toothache_23,categorical,Team rule for derived _23 indicators. Reported health symptom or condition status; CAHMI SPSS codebook PDF p. 20 lists response labels; exact recode semantics not individually audited.
+gumbleed_23,categorical,Team rule for derived _23 indicators. Reported health symptom or condition status; CAHMI SPSS codebook PDF p. 20 lists response labels; exact recode semantics not individually audited.
+cavities_23,categorical,Team rule for derived _23 indicators. Reported health symptom or condition status; CAHMI SPSS codebook PDF p. 21 lists response labels; exact recode semantics not individually audited.
+BrstEver_23,categorical,Breastfeeding history category; CAHMI SPSS codebook PDF p. 22 lists response labels; exact recode semantics not individually audited.
+ExBrstFd_23,categorical,Exclusive breastfeeding status; course variable directory; CAHMI SPSS codebook PDF p. 24 lists response labels; exact recode semantics not individually audited.
+ExBrstfed6mto2y_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 26 lists response labels; exact recode semantics not individually audited.
+fruit_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 29 lists response labels; exact recode semantics not individually audited.
+SugarDrink_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 28 lists response labels; exact recode semantics not individually audited.
+vegetables_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 28 lists response labels; exact recode semantics not individually audited.
+BMI4_6to17_23,categorical,Four weight status categories; CAHMI SPSS codebook PDF p. 31 lists response labels; exact recode semantics not individually audited.
+BMI3_6to17_23,categorical,Three weight status categories; CAHMI SPSS codebook PDF p. 33 lists response labels; exact recode semantics not individually audited.
+ToldOverweight_23,categorical,Reported overweight status; CAHMI SPSS codebook PDF p. 34 lists response labels; exact recode semantics not individually audited.
+MealSkip_23,categorical,Team rule for derived _23 indicators. Reported eating behavior response category; CAHMI SPSS codebook PDF p. 35 lists response labels; exact recode semantics not individually audited.
+LowInterest_23,categorical,Team rule for derived _23 indicators. Reported eating behavior response category; CAHMI SPSS codebook PDF p. 35 lists response labels; exact recode semantics not individually audited.
+PickyEat_23,categorical,Team rule for derived _23 indicators. Reported eating behavior response category; CAHMI SPSS codebook PDF p. 36 lists response labels; exact recode semantics not individually audited.
+binge_23,categorical,Team rule for derived _23 indicators. Reported eating behavior response category; CAHMI SPSS codebook PDF p. 36 lists response labels; exact recode semantics not individually audited.
+purge_23,categorical,Team rule for derived _23 indicators. Reported eating behavior response category; CAHMI SPSS codebook PDF p. 36 lists response labels; exact recode semantics not individually audited.
+DietPills_23,categorical,Team rule for derived _23 indicators. Reported eating behavior response category; CAHMI SPSS codebook PDF p. 36 lists response labels; exact recode semantics not individually audited.
+OverExercise_23,categorical,Team rule for derived _23 indicators. Reported eating behavior response category; CAHMI SPSS codebook PDF p. 36 lists response labels; exact recode semantics not individually audited.
+FearToEat_23,categorical,Team rule for derived _23 indicators. Reported eating behavior response category; CAHMI SPSS codebook PDF p. 37 lists response labels; exact recode semantics not individually audited.
+PrntCncrn_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 38 lists response labels; exact recode semantics not individually audited.
+BodyImage_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 39 lists response labels; exact recode semantics not individually audited.
+PhysAct_23,categorical,"Team rule for derived _23 indicators. Coded survey response: Indicator 1.5: Physical activity, age 6-; CAHMI SPSS codebook PDF p. 40 lists response labels; exact recode semantics not individually audited."
+OutdrsWkend_23,categorical,Team rule for derived _23 indicators. Coded survey response: Time spent outdoors on an average; CAHMI SPSS codebook PDF p. 42 lists response labels; exact recode semantics not individually audited.
+OutdrsWkDay_23,categorical,Team rule for derived _23 indicators. Coded survey response: Time spent outdoors on most; CAHMI SPSS codebook PDF p. 41 lists response labels; exact recode semantics not individually audited.
+WgtConcn_23,categorical,Parental concern about child weight; CAHMI SPSS codebook PDF p. 43 lists response labels; exact recode semantics not individually audited.
+LowBWght_23,categorical,Low birth weight indicator; CAHMI SPSS codebook PDF p. 44 lists response labels; exact recode semantics not individually audited.
+VeryLBWght_23,categorical,Low or very low birth weight category; CAHMI SPSS codebook PDF p. 45 lists response labels; exact recode semantics not individually audited.
+BornPre_23,categorical,Premature birth indicator; CAHMI SPSS codebook PDF p. 46 lists response labels; exact recode semantics not individually audited.
+CondCnt_23,continuous,Number of health conditions; Provisional classification - codebook verification required.
+Cond2more_23,categorical,Indicator of two or more health conditions; CAHMI SPSS codebook PDF p. 54 lists response labels; exact recode semantics not individually audited.
+allergies_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 48 lists response labels; exact recode semantics not individually audited.
+autoimmune_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 48 lists response labels; exact recode semantics not individually audited.
+asthma_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 48 lists response labels; exact recode semantics not individually audited.
+BloodScr_23,categorical,Team rule for derived _23 indicators. Reported screening status; CAHMI SPSS codebook PDF p. 48 lists response labels; exact recode semantics not individually audited.
+blood_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 49 lists response labels; exact recode semantics not individually audited.
+palsy_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 49 lists response labels; exact recode semantics not individually audited.
+CystFibScr_23,categorical,Team rule for derived _23 indicators. Reported screening status; CAHMI SPSS codebook PDF p. 49 lists response labels; exact recode semantics not individually audited.
+CystFib_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 49 lists response labels; exact recode semantics not individually audited.
+Type2diabetes_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 49 lists response labels; exact recode semantics not individually audited.
+DownSynd_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 50 lists response labels; exact recode semantics not individually audited.
+FASD_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 50 lists response labels; exact recode semantics not individually audited.
+seizure_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 50 lists response labels; exact recode semantics not individually audited.
+heart_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 50 lists response labels; exact recode semantics not individually audited.
+headache_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 51 lists response labels; exact recode semantics not individually audited.
+tourette_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 51 lists response labels; exact recode semantics not individually audited.
+anxiety_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 51 lists response labels; exact recode semantics not individually audited.
+depress_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 51 lists response labels; exact recode semantics not individually audited.
+behavior_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 52 lists response labels; exact recode semantics not individually audited.
+DevDelay_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 52 lists response labels; exact recode semantics not individually audited.
+IntDisab_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 52 lists response labels; exact recode semantics not individually audited.
+speech_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 53 lists response labels; exact recode semantics not individually audited.
+learning_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 53 lists response labels; exact recode semantics not individually audited.
+autism_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 53 lists response labels; exact recode semantics not individually audited.
+ADHD_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 53 lists response labels; exact recode semantics not individually audited.
+hearing_23,categorical,Health condition status; CAHMI SPSS codebook PDF p. 54 lists response labels; exact recode semantics not individually audited.
+vision_23,categorical,Health condition status; Provisional classification - codebook verification required.
+BrainInjTold_23,categorical,Team rule for derived _23 indicators. Reported health symptom or condition status; CAHMI SPSS codebook PDF p. 55 lists response labels; exact recode semantics not individually audited.
+HeartBorn_23,categorical,Team rule for derived _23 indicators. Reported health symptom or condition status; CAHMI SPSS codebook PDF p. 55 lists response labels; exact recode semantics not individually audited.
+AllerSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 57 lists response labels; exact recode semantics not individually audited.
+AsthmSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 57 lists response labels; exact recode semantics not individually audited.
+AutoimmuneSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 57 lists response labels; exact recode semantics not individually audited.
+BloodSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 57 lists response labels; exact recode semantics not individually audited.
+PalsySev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 58 lists response labels; exact recode semantics not individually audited.
+Type2DiabetSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 58 lists response labels; exact recode semantics not individually audited.
+SeizSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 58 lists response labels; exact recode semantics not individually audited.
+HeartSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 59 lists response labels; exact recode semantics not individually audited.
+HeadSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 59 lists response labels; exact recode semantics not individually audited.
+TouretSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 59 lists response labels; exact recode semantics not individually audited.
+AnxietSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 60 lists response labels; exact recode semantics not individually audited.
+DepresSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 60 lists response labels; exact recode semantics not individually audited.
+BehavSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 60 lists response labels; exact recode semantics not individually audited.
+DevDelSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 61 lists response labels; exact recode semantics not individually audited.
+IntDisSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 61 lists response labels; exact recode semantics not individually audited.
+SpeechSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 61 lists response labels; exact recode semantics not individually audited.
+LearnSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 62 lists response labels; exact recode semantics not individually audited.
+AutismSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 62 lists response labels; exact recode semantics not individually audited.
+ADHDSev_23,categorical,Health condition severity category; CAHMI SPSS codebook PDF p. 62 lists response labels; exact recode semantics not individually audited.
+cntdiff,continuous,Number of functional difficulties; Provisional classification - codebook verification required.
+Diff2more_23,categorical,Indicator of two or more difficulties; CAHMI SPSS codebook PDF p. 67 lists response labels; exact recode semantics not individually audited.
+DiffBreath_23,categorical,Functional difficulty response category; CAHMI SPSS codebook PDF p. 63 lists response labels; exact recode semantics not individually audited.
+DiffSwall_23,categorical,Functional difficulty response category; CAHMI SPSS codebook PDF p. 64 lists response labels; exact recode semantics not individually audited.
+DiffDigest_23,categorical,Functional difficulty response category; CAHMI SPSS codebook PDF p. 64 lists response labels; exact recode semantics not individually audited.
+DiffPain_23,categorical,Functional difficulty response category; CAHMI SPSS codebook PDF p. 64 lists response labels; exact recode semantics not individually audited.
+DiffHands_23,categorical,Functional difficulty response category; CAHMI SPSS codebook PDF p. 64 lists response labels; exact recode semantics not individually audited.
+DiffCoor_23,categorical,Functional difficulty response category; CAHMI SPSS codebook PDF p. 65 lists response labels; exact recode semantics not individually audited.
+DiffMem_23,categorical,Functional difficulty response category; CAHMI SPSS codebook PDF p. 65 lists response labels; exact recode semantics not individually audited.
+DiffWalk_23,categorical,Functional difficulty response category; CAHMI SPSS codebook PDF p. 65 lists response labels; exact recode semantics not individually audited.
+DiffDress_23,categorical,Functional difficulty response category; CAHMI SPSS codebook PDF p. 65 lists response labels; exact recode semantics not individually audited.
+DiffErrand_23,categorical,Functional difficulty response category; CAHMI SPSS codebook PDF p. 66 lists response labels; exact recode semantics not individually audited.
+qualnum4_23,categorical,"Grouped CSHCN criteria count; four and five criteria are combined. CAHMI 2023 SPSS Codebook, PDF page(s) 70.; CAHMI SPSS codebook PDF p. 70 lists response labels; exact recode semantics not individually audited."
+CSHCN_23,categorical,Special health care needs status; CAHMI SPSS codebook PDF p. 70 lists response labels; exact recode semantics not individually audited.
+rxmeds_23,categorical,Team rule for derived _23 indicators. Special health care needs qualifying indicator; CAHMI SPSS codebook PDF p. 68 lists response labels; exact recode semantics not individually audited.
+serve_23,categorical,Team rule for derived _23 indicators. Special health care needs qualifying indicator; CAHMI SPSS codebook PDF p. 69 lists response labels; exact recode semantics not individually audited.
+func_23,categorical,Team rule for derived _23 indicators. Special health care needs qualifying indicator; CAHMI SPSS codebook PDF p. 69 lists response labels; exact recode semantics not individually audited.
+therapy_23,categorical,Team rule for derived _23 indicators. Special health care needs qualifying indicator; CAHMI SPSS codebook PDF p. 69 lists response labels; exact recode semantics not individually audited.
+mhealth_23,categorical,Team rule for derived _23 indicators. Special health care needs qualifying indicator; CAHMI SPSS codebook PDF p. 69 lists response labels; exact recode semantics not individually audited.
+mhneeds_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 70 lists response labels; exact recode semantics not individually audited.
+CSHCNtype_23,categorical,Special health care needs category; CAHMI SPSS codebook PDF p. 71 lists response labels; exact recode semantics not individually audited.
+CSHCNComplex_23,categorical,Complexity of special health care needs; CAHMI SPSS codebook PDF p. 71 lists response labels; exact recode semantics not individually audited.
+CSHCNExpanded_23,categorical,Expanded special health care needs status; CAHMI SPSS codebook PDF p. 73 lists response labels; exact recode semantics not individually audited.
+CSHCNComplexExp_23,categorical,Expanded complexity category; CAHMI SPSS codebook PDF p. 73 lists response labels; exact recode semantics not individually audited.
+DailyAct_23,categorical,Effect of health conditions on daily activities; CAHMI SPSS codebook PDF p. 75 lists response labels; exact recode semantics not individually audited.
+bully_23,categorical,Bullying behavior response category; CAHMI SPSS codebook PDF p. 76 lists response labels; exact recode semantics not individually audited.
+bullied_23,categorical,Bullying experience response category; CAHMI SPSS codebook PDF p. 77 lists response labels; exact recode semantics not individually audited.
+argue_23,categorical,Arguing behavior response category; CAHMI SPSS codebook PDF p. 84 lists response labels; exact recode semantics not individually audited.
+MakeFriend_23,categorical,Friendship difficulty category; CAHMI SPSS codebook PDF p. 85 lists response labels; exact recode semantics not individually audited.
+ADHDind_23,categorical,ADHD prevalence category; CAHMI SPSS codebook PDF p. 86 lists response labels; exact recode semantics not individually audited.
+ADHDSevInd_23,categorical,ADHD severity category; CAHMI SPSS codebook PDF p. 87 lists response labels; exact recode semantics not individually audited.
+ADHDMed_23,categorical,ADHD medication status; CAHMI SPSS codebook PDF p. 88 lists response labels; exact recode semantics not individually audited.
+ADHDBehTreat_23,categorical,ADHD behavioral treatment status; CAHMI SPSS codebook PDF p. 89 lists response labels; exact recode semantics not individually audited.
+AutismInd_23,categorical,Autism prevalence indicator; CAHMI SPSS codebook PDF p. 90 lists response labels; exact recode semantics not individually audited.
+ASDSevInd_23,categorical,Autism severity category; CAHMI SPSS codebook PDF p. 91 lists response labels; exact recode semantics not individually audited.
+ASDMed_23,categorical,Autism medication status; CAHMI SPSS codebook PDF p. 92 lists response labels; exact recode semantics not individually audited.
+ASDBehTreat_23,categorical,Autism behavioral treatment status; CAHMI SPSS codebook PDF p. 93 lists response labels; exact recode semantics not individually audited.
+ASDAge_23,categorical,Team rule for derived _23 indicators. Coded survey response: Indicator 2.8d: Age of diagnosis for; CAHMI SPSS codebook PDF p. 94 lists response labels; exact recode semantics not individually audited.
+MedEmotion_23,categorical,Medication use indicator; CAHMI SPSS codebook PDF p. 96 lists response labels; exact recode semantics not individually audited.
+MEDB10ScrQ5_23,categorical,Mental or behavioral condition indicator; CAHMI SPSS codebook PDF p. 101 lists response labels; exact recode semantics not individually audited.
+CurrIns_23,categorical,Health insurance status or coverage category; CAHMI SPSS codebook PDF p. 102 lists response labels; exact recode semantics not individually audited.
+InsGap_23,categorical,Health insurance status or coverage category; CAHMI SPSS codebook PDF p. 103 lists response labels; exact recode semantics not individually audited.
+instype_23,categorical,Health insurance type; CAHMI SPSS codebook PDF p. 104 lists response labels; exact recode semantics not individually audited.
+InsAdeq_23,categorical,Health insurance status or coverage category; CAHMI SPSS codebook PDF p. 106 lists response labels; exact recode semantics not individually audited.
+benefits_23,categorical,Health insurance status or coverage category; CAHMI SPSS codebook PDF p. 105 lists response labels; exact recode semantics not individually audited.
+allows_23,categorical,Health insurance status or coverage category; CAHMI SPSS codebook PDF p. 106 lists response labels; exact recode semantics not individually audited.
+expense_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 106 lists response labels; exact recode semantics not individually audited.
+insurance_23,categorical,Health insurance status or coverage category; CAHMI SPSS codebook PDF p. 110 lists response labels; exact recode semantics not individually audited.
+OutOfPckt_23,categorical,Team rule for derived _23 indicators. Coded survey response: Indicator 3.6: Out-of-pocket cost for; CAHMI SPSS codebook PDF p. 111 lists response labels; exact recode semantics not individually audited.
+MedCare_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 112 lists response labels; exact recode semantics not individually audited.
+VideoPhone_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 113 lists response labels; exact recode semantics not individually audited.
+PrevMed_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 114 lists response labels; exact recode semantics not individually audited.
+VisitTime_23,categorical,Team rule for derived _23 indicators. Coded survey response: Indicator 4.1b: Time with doctor during; CAHMI SPSS codebook PDF p. 116 lists response labels; exact recode semantics not individually audited.
+PrivateTalk_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 117 lists response labels; exact recode semantics not individually audited.
+DentCare_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 118 lists response labels; exact recode semantics not individually audited.
+DentCare2_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 119 lists response labels; exact recode semantics not individually audited.
+PrevDent_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 120 lists response labels; exact recode semantics not individually audited.
+DentCheck_23,categorical,Team rule for derived _23 indicators. Reported dental service response category; CAHMI SPSS codebook PDF p. 121 lists response labels; exact recode semantics not individually audited.
+DentCleaning_23,categorical,Team rule for derived _23 indicators. Reported dental service response category; CAHMI SPSS codebook PDF p. 121 lists response labels; exact recode semantics not individually audited.
+DentInstruct_23,categorical,Team rule for derived _23 indicators. Reported dental service response category; CAHMI SPSS codebook PDF p. 121 lists response labels; exact recode semantics not individually audited.
+DentXray_23,categorical,Team rule for derived _23 indicators. Reported dental service response category; CAHMI SPSS codebook PDF p. 122 lists response labels; exact recode semantics not individually audited.
+fluoride_23,categorical,Team rule for derived _23 indicators. Reported dental service response category; CAHMI SPSS codebook PDF p. 122 lists response labels; exact recode semantics not individually audited.
+sealant_23,categorical,Team rule for derived _23 indicators. Reported dental service response category; CAHMI SPSS codebook PDF p. 123 lists response labels; exact recode semantics not individually audited.
+MedDentCare_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 125 lists response labels; exact recode semantics not individually audited.
+MentHCare_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 126 lists response labels; exact recode semantics not individually audited.
+MentHDiff_23,categorical,Difficulty obtaining mental health care category; course variable directory; CAHMI SPSS codebook PDF p. 127 lists response labels; exact recode semantics not individually audited.
+SpecCare_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 128 lists response labels; exact recode semantics not individually audited.
+EyeDoctor_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 130 lists response labels; exact recode semantics not individually audited.
+EyeExam_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 130 lists response labels; exact recode semantics not individually audited.
+EyeGlassContact_23,categorical,Team rule for derived _23 indicators. Reported health symptom or condition status; CAHMI SPSS codebook PDF p. 131 lists response labels; exact recode semantics not individually audited.
+VisionDisorder_23,categorical,Team rule for derived _23 indicators. Reported health symptom or condition status; CAHMI SPSS codebook PDF p. 131 lists response labels; exact recode semantics not individually audited.
+VisnScrnOther_23,categorical,Vision screening receipt indicator; course variable directory; CAHMI SPSS codebook PDF p. 132 lists response labels; exact recode semantics not individually audited.
+RecEyeExam_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 133 lists response labels; exact recode semantics not individually audited.
+ERVisit_23,categorical,Team rule for derived _23 indicators. Coded survey response: Indicator 4.7: Hospital emergency; CAHMI SPSS codebook PDF p. 134 lists response labels; exact recode semantics not individually audited.
+HospitalStay_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 135 lists response labels; exact recode semantics not individually audited.
+DrAskConc_23,categorical,Doctor asked about parental concerns indicator; course variable directory; CAHMI SPSS codebook PDF p. 137 lists response labels; exact recode semantics not individually audited.
+DevScrnng_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 139 lists response labels; exact recode semantics not individually audited.
+SpecServ_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 140 lists response labels; exact recode semantics not individually audited.
+SpSerAge_23,categorical,Team rule for derived _23 indicators. Coded survey response: Indicator 4.11a: Age started receiving; CAHMI SPSS codebook PDF p. 141 lists response labels; exact recode semantics not individually audited.
+MedHome_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 147 lists response labels; exact recode semantics not individually audited.
+PerDrNs_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 143 lists response labels; exact recode semantics not individually audited.
+UsualSck_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 143 lists response labels; exact recode semantics not individually audited.
+FamCent_23,categorical,Team rule for derived _23 indicators. Family-centered care indicator; CAHMI SPSS codebook PDF p. 145 lists response labels; exact recode semantics not individually audited.
+time_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 143 lists response labels; exact recode semantics not individually audited.
+listen_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 143 lists response labels; exact recode semantics not individually audited.
+sensitiv_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 144 lists response labels; exact recode semantics not individually audited.
+info_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 144 lists response labels; exact recode semantics not individually audited.
+partner_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 144 lists response labels; exact recode semantics not individually audited.
+NoRefPrb_23,categorical,Referral problem category; course variable directory; CAHMI SPSS codebook PDF p. 145 lists response labels; exact recode semantics not individually audited.
+NoRefPrb2_23,categorical,Referral difficulty category; course variable directory; CAHMI SPSS codebook PDF p. 154 lists response labels; exact recode semantics not individually audited.
+CareCoor_23,categorical,Effective care coordination indicator; course variable directory; CAHMI SPSS codebook PDF p. 147 lists response labels; exact recode semantics not individually audited.
+CareCoorR_23,categorical,Effective care coordination indicator among children needing coordination; course variable directory; CAHMI SPSS codebook PDF p. 157 lists response labels; exact recode semantics not individually audited.
+HelpCoord_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 157 lists response labels; exact recode semantics not individually audited.
+ExtraHelp_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 158 lists response labels; exact recode semantics not individually audited.
+OtherComm_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; Provisional classification - codebook verification required.
+SatOthComm_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 159 lists response labels; exact recode semantics not individually audited.
+DrCommR_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 158 lists response labels; exact recode semantics not individually audited.
+ShareDec_23,categorical,Team rule for derived _23 indicators. Shared decision-making indicator; CAHMI SPSS codebook PDF p. 165 lists response labels; exact recode semantics not individually audited.
+DiscussOpt_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 163 lists response labels; exact recode semantics not individually audited.
+RaiseConc_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 164 lists response labels; exact recode semantics not individually audited.
+BestChoice_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 164 lists response labels; exact recode semantics not individually audited.
+Transition_23,categorical,Team rule for derived _23 indicators. Transition to adult health care indicator; CAHMI SPSS codebook PDF p. 168 lists response labels; exact recode semantics not individually audited.
+TimeAlone_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 166 lists response labels; exact recode semantics not individually audited.
+ActiveWork_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 167 lists response labels; exact recode semantics not individually audited.
+TrtAdult_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 167 lists response labels; exact recode semantics not individually audited.
+ChngeAge_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 168 lists response labels; exact recode semantics not individually audited.
+PosChoice_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 168 lists response labels; exact recode semantics not individually audited.
+GainSkill_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 169 lists response labels; exact recode semantics not individually audited.
+PlanCare_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 169 lists response labels; exact recode semantics not individually audited.
+PlanAccess_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 169 lists response labels; exact recode semantics not individually audited.
+PlanNeeds_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 170 lists response labels; exact recode semantics not individually audited.
+MedHistory_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 169 lists response labels; exact recode semantics not individually audited.
+InsNeeds_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 170 lists response labels; exact recode semantics not individually audited.
+SystCare2_23,categorical,Team rule for derived _23 indicators. Systems of care indicator; CAHMI SPSS codebook PDF p. 184 lists response labels; exact recode semantics not individually audited.
+sys0to11care2_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 183 lists response labels; exact recode semantics not individually audited.
+ForgoneCare_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 185 lists response labels; exact recode semantics not individually audited.
+ForgoneMed_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 185 lists response labels; exact recode semantics not individually audited.
+ForgoneDent_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 186 lists response labels; exact recode semantics not individually audited.
+ForgoneVis_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 186 lists response labels; exact recode semantics not individually audited.
+ForgoneHear_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 186 lists response labels; exact recode semantics not individually audited.
+ForgoneMH_23,categorical,Health care access or service indicator; CAHMI SPSS codebook PDF p. 187 lists response labels; exact recode semantics not individually audited.
+MedBills_23,categorical,Problem paying medical bills category; course variable directory; CAHMI SPSS codebook PDF p. 190 lists response labels; exact recode semantics not individually audited.
+frustrated_23,categorical,Frustration obtaining services response category; course variable directory; CAHMI SPSS codebook PDF p. 191 lists response labels; exact recode semantics not individually audited.
+FASDeval_23,categorical,Receipt of fetal alcohol spectrum disorder evaluation indicator; course variable directory; CAHMI SPSS codebook PDF p. 192 lists response labels; exact recode semantics not individually audited.
+SpEducPln_23,categorical,Special education or early intervention plan indicator; course variable directory; CAHMI SPSS codebook PDF p. 193 lists response labels; exact recode semantics not individually audited.
+SpEdAge_23,categorical,Team rule for derived _23 indicators. Coded survey response: Indicator 5.1a: Age started special; CAHMI SPSS codebook PDF p. 194 lists response labels; exact recode semantics not individually audited.
+grades6to11_23,categorical,School participation or performance category; CAHMI SPSS codebook PDF p. 197 lists response labels; exact recode semantics not individually audited.
+grades12to17_23,categorical,School participation or performance category; CAHMI SPSS codebook PDF p. 198 lists response labels; exact recode semantics not individually audited.
+ReptGrade_23,categorical,School participation or performance category; CAHMI SPSS codebook PDF p. 199 lists response labels; exact recode semantics not individually audited.
+SchlMiss_23,categorical,"Team rule for derived _23 indicators. Coded survey response: Indicator 5.4: Missed school days, age; CAHMI SPSS codebook PDF p. 200 lists response labels; exact recode semantics not individually audited."
+AftSchAct_23,categorical,School participation or performance category; CAHMI SPSS codebook PDF p. 202 lists response labels; exact recode semantics not individually audited.
+sports_23,categorical,School participation or performance category; CAHMI SPSS codebook PDF p. 201 lists response labels; exact recode semantics not individually audited.
+clubs_23,categorical,School participation or performance category; CAHMI SPSS codebook PDF p. 201 lists response labels; exact recode semantics not individually audited.
+lessons_23,categorical,School participation or performance category; CAHMI SPSS codebook PDF p. 202 lists response labels; exact recode semantics not individually audited.
+EventPart_23,categorical,Parental participation response category; course variable directory; CAHMI SPSS codebook PDF p. 203 lists response labels; exact recode semantics not individually audited.
+volunteer_23,categorical,School participation or performance category; CAHMI SPSS codebook PDF p. 204 lists response labels; exact recode semantics not individually audited.
+workpay_23,categorical,School participation or performance category; CAHMI SPSS codebook PDF p. 205 lists response labels; exact recode semantics not individually audited.
+mentor_23,categorical,School participation or performance category; CAHMI SPSS codebook PDF p. 206 lists response labels; exact recode semantics not individually audited.
+SchoolReadiness_23,categorical,Team rule for derived _23 indicators. School readiness assessment category; CAHMI SPSS codebook PDF p. 226 lists response labels; exact recode semantics not individually audited.
+EL_domain_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 223 lists response labels; exact recode semantics not individually audited.
+RecogBegin_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 226 lists response labels; exact recode semantics not individually audited.
+SameSound_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 227 lists response labels; exact recode semantics not individually audited.
+WriteName_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 227 lists response labels; exact recode semantics not individually audited.
+ReadOneDigit_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 227 lists response labels; exact recode semantics not individually audited.
+SimpleAddition_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 228 lists response labels; exact recode semantics not individually audited.
+GroupOfObjects_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 228 lists response labels; exact recode semantics not individually audited.
+CountToR_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 228 lists response labels; exact recode semantics not individually audited.
+RecogLetter_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 229 lists response labels; exact recode semantics not individually audited.
+RhymeWordR_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 229 lists response labels; exact recode semantics not individually audited.
+SE_domain_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 223 lists response labels; exact recode semantics not individually audited.
+ClearExp_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 229 lists response labels; exact recode semantics not individually audited.
+FocusOn_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 230 lists response labels; exact recode semantics not individually audited.
+NameEmotions_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 230 lists response labels; exact recode semantics not individually audited.
+PlayWell_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 230 lists response labels; exact recode semantics not individually audited.
+HurtSad_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 231 lists response labels; exact recode semantics not individually audited.
+ShareToys_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 231 lists response labels; exact recode semantics not individually audited.
+SR_domain_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 223 lists response labels; exact recode semantics not individually audited.
+StartNewAct_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 231 lists response labels; exact recode semantics not individually audited.
+temperR_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 232 lists response labels; exact recode semantics not individually audited.
+distracted_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 232 lists response labels; exact recode semantics not individually audited.
+CalmDownR_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 232 lists response labels; exact recode semantics not individually audited.
+WaitForTurn_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 233 lists response labels; exact recode semantics not individually audited.
+M_domain_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 224 lists response labels; exact recode semantics not individually audited.
+BounceBall_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 233 lists response labels; exact recode semantics not individually audited.
+DrawCircle_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 233 lists response labels; exact recode semantics not individually audited.
+DrawFace_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 234 lists response labels; exact recode semantics not individually audited.
+DrawPerson_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 234 lists response labels; exact recode semantics not individually audited.
+H_domain_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 224 lists response labels; exact recode semantics not individually audited.
+HardWork_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 236 lists response labels; exact recode semantics not individually audited.
+OneWord_23,categorical,Team rule for derived _23 indicators. Developmental milestone response category; CAHMI SPSS codebook PDF p. 236 lists response labels; exact recode semantics not individually audited.
+TwoWords_23,categorical,Team rule for derived _23 indicators. Developmental milestone response category; CAHMI SPSS codebook PDF p. 237 lists response labels; exact recode semantics not individually audited.
+ThreeWords_23,categorical,Team rule for derived _23 indicators. Developmental milestone response category; CAHMI SPSS codebook PDF p. 237 lists response labels; exact recode semantics not individually audited.
+AskQuest1_23,categorical,Team rule for derived _23 indicators. Developmental milestone response category; CAHMI SPSS codebook PDF p. 237 lists response labels; exact recode semantics not individually audited.
+AskQuest2_23,categorical,Team rule for derived _23 indicators. Developmental milestone response category; CAHMI SPSS codebook PDF p. 238 lists response labels; exact recode semantics not individually audited.
+TellStory_23,categorical,Team rule for derived _23 indicators. Developmental milestone response category; CAHMI SPSS codebook PDF p. 238 lists response labels; exact recode semantics not individually audited.
+understand_23,categorical,Team rule for derived _23 indicators. Developmental milestone response category; CAHMI SPSS codebook PDF p. 238 lists response labels; exact recode semantics not individually audited.
+directions_23,categorical,Team rule for derived _23 indicators. Developmental milestone response category; CAHMI SPSS codebook PDF p. 238 lists response labels; exact recode semantics not individually audited.
+point_23,categorical,Team rule for derived _23 indicators. Developmental milestone response category; CAHMI SPSS codebook PDF p. 239 lists response labels; exact recode semantics not individually audited.
+TwoStepDirec_23,categorical,Team rule for derived _23 indicators. Developmental milestone response category; CAHMI SPSS codebook PDF p. 239 lists response labels; exact recode semantics not individually audited.
+Understand2_23,categorical,Team rule for derived _23 indicators. Developmental milestone response category; CAHMI SPSS codebook PDF p. 239 lists response labels; exact recode semantics not individually audited.
+MothPhyH_23,categorical,Parent health status category; CAHMI SPSS codebook PDF p. 241 lists response labels; exact recode semantics not individually audited.
+FathPhyH_23,categorical,Parent health status category; CAHMI SPSS codebook PDF p. 243 lists response labels; exact recode semantics not individually audited.
+MotherMH_23,categorical,Parent health status category; CAHMI SPSS codebook PDF p. 245 lists response labels; exact recode semantics not individually audited.
+FatherMH_23,categorical,Parent health status category; CAHMI SPSS codebook PDF p. 247 lists response labels; exact recode semantics not individually audited.
+MotherHSt_23,categorical,Parent health status category; CAHMI SPSS codebook PDF p. 250 lists response labels; exact recode semantics not individually audited.
+FatherHSt_23,categorical,Parent health status category; CAHMI SPSS codebook PDF p. 253 lists response labels; exact recode semantics not individually audited.
+smoking_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 254 lists response labels; exact recode semantics not individually audited.
+SmkInside_23,categorical,Indoor smoking status; CAHMI SPSS codebook PDF p. 255 lists response labels; exact recode semantics not individually audited.
+vape_23,categorical,Household vaping indicator; CAHMI SPSS codebook PDF p. 256 lists response labels; exact recode semantics not individually audited.
+EmploymentSt_23,categorical,Caregiver employment status; CAHMI SPSS codebook PDF p. 257 lists response labels; exact recode semantics not individually audited.
+WrkngPoorR_23,categorical,Working poor household indicator; CAHMI SPSS codebook PDF p. 259 lists response labels; exact recode semantics not individually audited.
+ShareIdeas_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 260 lists response labels; exact recode semantics not individually audited.
+readto_23,categorical,"Team rule for derived _23 indicators. Coded survey response: Indicator 6.7: Family reads to children,; CAHMI SPSS codebook PDF p. 261 lists response labels; exact recode semantics not individually audited."
+SingStory_23,categorical,Team rule for derived _23 indicators. Coded survey response: Indicator 6.8: Family sings and tells; CAHMI SPSS codebook PDF p. 262 lists response labels; exact recode semantics not individually audited.
+MealTogether_23,categorical,Team rule for derived _23 indicators. Coded survey response: Indicator 6.9: Family eats meals; CAHMI SPSS codebook PDF p. 263 lists response labels; exact recode semantics not individually audited.
+ScreenTime_23,categorical,Team rule for derived _23 indicators. Coded survey response: Indicator 6.10: Time spent in front of; CAHMI SPSS codebook PDF p. 264 lists response labels; exact recode semantics not individually audited.
+CtFamRes_23,continuous,"Exact count of four family resilience responses rated all or most of the time. CAHMI 2023 SPSS Codebook, PDF page(s) 266.; Provisional classification - codebook verification required."
+FamResilience_23,categorical,Family resilience category; CAHMI SPSS codebook PDF p. 267 lists response labels; exact recode semantics not individually audited.
+TalkAbout_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 265 lists response labels; exact recode semantics not individually audited.
+WrkToSolve_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 266 lists response labels; exact recode semantics not individually audited.
+strengths_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 266 lists response labels; exact recode semantics not individually audited.
+hopeful_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 266 lists response labels; exact recode semantics not individually audited.
+ACEct_23,continuous,Number of adverse childhood experiences; Provisional classification - codebook verification required.
+ACE2more_23,categorical,Indicator of two or more adverse experiences; CAHMI SPSS codebook PDF p. 271 lists response labels; exact recode semantics not individually audited.
+ACEincome_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 268 lists response labels; exact recode semantics not individually audited.
+ACEincome2_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 269 lists response labels; exact recode semantics not individually audited.
+ACEdivorce_23,categorical,Adverse childhood experience indicator; CAHMI SPSS codebook PDF p. 269 lists response labels; exact recode semantics not individually audited.
+ACEdeath_23,categorical,Adverse childhood experience indicator; CAHMI SPSS codebook PDF p. 269 lists response labels; exact recode semantics not individually audited.
+ACEjail_23,categorical,Adverse childhood experience indicator; CAHMI SPSS codebook PDF p. 269 lists response labels; exact recode semantics not individually audited.
+ACEdomviol_23,categorical,Adverse childhood experience indicator; CAHMI SPSS codebook PDF p. 270 lists response labels; exact recode semantics not individually audited.
+ACEneighviol_23,categorical,Adverse childhood experience indicator; CAHMI SPSS codebook PDF p. 270 lists response labels; exact recode semantics not individually audited.
+ACEmhealth_23,categorical,Adverse childhood experience indicator; CAHMI SPSS codebook PDF p. 270 lists response labels; exact recode semantics not individually audited.
+ACEdrug_23,categorical,Adverse childhood experience indicator; CAHMI SPSS codebook PDF p. 270 lists response labels; exact recode semantics not individually audited.
+ACEdiscrim_23,categorical,Adverse childhood experience indicator; CAHMI SPSS codebook PDF p. 271 lists response labels; exact recode semantics not individually audited.
+ACEHealthDiscrim_23,categorical,Adverse childhood experience indicator; CAHMI SPSS codebook PDF p. 271 lists response labels; exact recode semantics not individually audited.
+ACE6ctHH_23,continuous,Count of household adverse childhood experiences; Provisional classification - codebook verification required.
+ACE2more6HH_23,categorical,Grouped household adverse experiences; CAHMI SPSS codebook PDF p. 274 lists response labels; exact recode semantics not individually audited.
+ACEctComm_23,continuous,Count of community adverse childhood experiences; Provisional classification - codebook verification required.
+ACE1moreComm_23,categorical,Community adverse experience indicator; CAHMI SPSS codebook PDF p. 276 lists response labels; exact recode semantics not individually audited.
+ParAggrav_23,categorical,Parental aggravation indicator; CAHMI SPSS codebook PDF p. 278 lists response labels; exact recode semantics not individually audited.
+DiffCare_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 277 lists response labels; exact recode semantics not individually audited.
+bother_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 277 lists response labels; exact recode semantics not individually audited.
+angry_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 278 lists response labels; exact recode semantics not individually audited.
+EmSupport_23,categorical,Emotional support indicator; CAHMI SPSS codebook PDF p. 279 lists response labels; exact recode semantics not individually audited.
+ParCoping_23,categorical,Parental coping response category; course variable directory; CAHMI SPSS codebook PDF p. 280 lists response labels; exact recode semantics not individually audited.
+JobChange_23,categorical,Job change due to child care problems indicator; course variable directory; CAHMI SPSS codebook PDF p. 281 lists response labels; exact recode semantics not individually audited.
+StopCutWork_23,categorical,Work interruption due to child health indicator; course variable directory; CAHMI SPSS codebook PDF p. 282 lists response labels; exact recode semantics not individually audited.
+AvoidChng_23,categorical,Avoided job change to maintain insurance indicator; course variable directory; CAHMI SPSS codebook PDF p. 283 lists response labels; exact recode semantics not individually audited.
+TimeCoord_23,categorical,Team rule for derived _23 indicators. Coded survey response: Indicator 6.20b: Time spent; CAHMI SPSS codebook PDF p. 285 lists response labels; exact recode semantics not individually audited.
+BedTime_23,categorical,Bedtime regularity category; CAHMI SPSS codebook PDF p. 286 lists response labels; exact recode semantics not individually audited.
+HrsSleep_23,categorical,Adequate sleep indicator; CAHMI SPSS codebook PDF p. 288 lists response labels; exact recode semantics not individually audited.
+FoodSit_23,categorical,Food insufficiency category; CAHMI SPSS codebook PDF p. 289 lists response labels; exact recode semantics not individually audited.
+FoodCash2_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; CAHMI SPSS codebook PDF p. 290 lists response labels; exact recode semantics not individually audited.
+FoodCash_23,categorical,Receipt of food or cash assistance indicator; course variable directory; CAHMI SPSS codebook PDF p. 291 lists response labels; exact recode semantics not individually audited.
+WIC_23,categorical,Family or household assistance indicator; CAHMI SPSS codebook PDF p. 291 lists response labels; exact recode semantics not individually audited.
+CashAss_23,categorical,Family or household assistance indicator; CAHMI SPSS codebook PDF p. 291 lists response labels; exact recode semantics not individually audited.
+FoodStamp_23,categorical,Family or household assistance indicator; CAHMI SPSS codebook PDF p. 291 lists response labels; exact recode semantics not individually audited.
+MealFree_23,categorical,Family or household assistance indicator; CAHMI SPSS codebook PDF p. 292 lists response labels; exact recode semantics not individually audited.
+EBTCards_23,categorical,Family or household assistance indicator; CAHMI SPSS codebook PDF p. 292 lists response labels; exact recode semantics not individually audited.
+SSI_23,categorical,Family or household assistance indicator; CAHMI SPSS codebook PDF p. 293 lists response labels; exact recode semantics not individually audited.
+SSIDisability_23,categorical,Family or household assistance indicator; CAHMI SPSS codebook PDF p. 294 lists response labels; exact recode semantics not individually audited.
+HousingInstab_23,categorical,Family or household assistance indicator; CAHMI SPSS codebook PDF p. 295 lists response labels; exact recode semantics not individually audited.
+MissRentMortgage_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; Provisional classification - codebook verification required.
+PlacesLived_23,categorical,Team rule for derived _23 indicators; exact recode definition not independently verified.; Provisional classification - codebook verification required.
+EverHomeless_23,categorical,Family or household assistance indicator; Provisional classification - codebook verification required.
+HomeEvic_23,categorical,Caregiver eviction-related stress category; CAHMI SPSS codebook PDF p. 296 lists response labels; exact recode semantics not individually audited.
+NbhdSupp_23,categorical,Neighborhood condition indicator; CAHMI SPSS codebook PDF p. 297 lists response labels; exact recode semantics not individually audited.
+NbhdSafe_23,categorical,Neighborhood condition indicator; CAHMI SPSS codebook PDF p. 298 lists response labels; exact recode semantics not individually audited.
+SchlSafe_23,categorical,Neighborhood condition indicator; CAHMI SPSS codebook PDF p. 299 lists response labels; exact recode semantics not individually audited.
+NbhdAmenities_23,continuous,"Exact count of neighborhood amenities, 0 to 4. CAHMI 2023 SPSS Codebook, PDF page(s) 301.; Provisional classification - codebook verification required."
+SideWlks_23,categorical,Neighborhood condition indicator; CAHMI SPSS codebook PDF p. 300 lists response labels; exact recode semantics not individually audited.
+park_23,categorical,Neighborhood condition indicator; CAHMI SPSS codebook PDF p. 300 lists response labels; exact recode semantics not individually audited.
+RecCentr_23,categorical,Neighborhood condition indicator; CAHMI SPSS codebook PDF p. 300 lists response labels; exact recode semantics not individually audited.
+library_23,categorical,Neighborhood condition indicator; CAHMI SPSS codebook PDF p. 300 lists response labels; exact recode semantics not individually audited.
+NbhdDetract_23,continuous,"Exact count of detracting neighborhood elements, 0 to 3. CAHMI 2023 SPSS Codebook, PDF page(s) 303.; Provisional classification - codebook verification required."
+litter_23,categorical,Neighborhood condition indicator; CAHMI SPSS codebook PDF p. 302 lists response labels; exact recode semantics not individually audited.
+housing_23,categorical,Neighborhood condition indicator; CAHMI SPSS codebook PDF p. 302 lists response labels; exact recode semantics not individually audited.
+vandal_23,categorical,Neighborhood condition indicator; CAHMI SPSS codebook PDF p. 302 lists response labels; exact recode semantics not individually audited.
+MedRiskct_23,continuous,Number of medical risk factors; Provisional classification - codebook verification required.
+MedRisk2more_23,categorical,Team rule for derived _23 indicators. Threshold indicator for risk factors; CAHMI SPSS codebook PDF p. 312 lists response labels; exact recode semantics not individually audited.
+MedRisk1more_23,categorical,Team rule for derived _23 indicators. Threshold indicator for risk factors; CAHMI SPSS codebook PDF p. 312 lists response labels; exact recode semantics not individually audited.
+SocRiskct_23,continuous,Number of social risk factors; Provisional classification - codebook verification required.
+SocRisk2more_23,categorical,Team rule for derived _23 indicators. Threshold indicator for risk factors; CAHMI SPSS codebook PDF p. 315 lists response labels; exact recode semantics not individually audited.
+SocRisk1more_23,categorical,Team rule for derived _23 indicators. Threshold indicator for risk factors; CAHMI SPSS codebook PDF p. 315 lists response labels; exact recode semantics not individually audited.
+RelHlthRiskct_23,continuous,Number of relational health risk factors; Provisional classification - codebook verification required.
+RelHlthRisk2more_23,categorical,Team rule for derived _23 indicators. Threshold indicator for risk factors; CAHMI SPSS codebook PDF p. 321 lists response labels; exact recode semantics not individually audited.
+RelHlthRisk1more_23,categorical,Team rule for derived _23 indicators. Threshold indicator for risk factors; CAHMI SPSS codebook PDF p. 321 lists response labels; exact recode semantics not individually audited.
+WCRIdomains_23,continuous,Number of whole child risk domains; Provisional classification - codebook verification required.
+RiskCombo_23,categorical,Combination of risk domains; CAHMI SPSS codebook PDF p. 340 lists response labels; exact recode semantics not individually audited.
+npmExBrstfed6mto2y_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 363 lists response labels; exact recode semantics not individually audited.
+npmHousingInstab_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 364 lists response labels; exact recode semantics not individually audited.
+npmDevScrnng_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 366 lists response labels; exact recode semantics not individually audited.
+npmPrevDent1to17_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 369 lists response labels; exact recode semantics not individually audited.
+npmPhysAct6to11_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 370 lists response labels; exact recode semantics not individually audited.
+npmFoodSit0to11_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 371 lists response labels; exact recode semantics not individually audited.
+npmMentor12to17_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 375 lists response labels; exact recode semantics not individually audited.
+npmMedHome_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 382 lists response labels; exact recode semantics not individually audited.
+npmMedHomeCSHCN_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 390 lists response labels; exact recode semantics not individually audited.
+npmPerDrNs_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 392 lists response labels; exact recode semantics not individually audited.
+npmPerDrNsCSHCN_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 395 lists response labels; exact recode semantics not individually audited.
+npmUsualSck_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 397 lists response labels; exact recode semantics not individually audited.
+npmUsualSckCSHCN_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 400 lists response labels; exact recode semantics not individually audited.
+npmFamCent_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 403 lists response labels; exact recode semantics not individually audited.
+npmFamCentCSHCN_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 407 lists response labels; exact recode semantics not individually audited.
+npmNoRefPrb2_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 409 lists response labels; exact recode semantics not individually audited.
+npmNoRefPrb2CSHCN_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 412 lists response labels; exact recode semantics not individually audited.
+npmCareCoorR_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 415 lists response labels; exact recode semantics not individually audited.
+npmCareCoorRCSHCN_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 419 lists response labels; exact recode semantics not individually audited.
+npmTransition_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 422 lists response labels; exact recode semantics not individually audited.
+npmTransitionCSHCN_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 426 lists response labels; exact recode semantics not individually audited.
+npmBully12to17_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 427 lists response labels; exact recode semantics not individually audited.
+npmBully12to17CSHCN_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 429 lists response labels; exact recode semantics not individually audited.
+npmBullied12to17_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 430 lists response labels; exact recode semantics not individually audited.
+npmBullied12to17CSHCN_23,categorical,Derived survey performance or outcome indicator; Provisional classification - codebook verification required.
+nomSchoolReadiness_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 453 lists response labels; exact recode semantics not individually audited.
+nomCavities_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 454 lists response labels; exact recode semantics not individually audited.
+nomChHlthSt_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 455 lists response labels; exact recode semantics not individually audited.
+nomObesity6to17_23,categorical,Obesity status category; CAHMI SPSS codebook PDF p. 457 lists response labels; exact recode semantics not individually audited.
+nomSystCareCSHCN_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 476 lists response labels; exact recode semantics not individually audited.
+nomACE2more_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 490 lists response labels; exact recode semantics not individually audited.
+smSmoking_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 491 lists response labels; exact recode semantics not individually audited.
+smPhysAct12to17_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 492 lists response labels; exact recode semantics not individually audited.
+smAdeqIns_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 496 lists response labels; exact recode semantics not individually audited.
+smForgoneHC_23,categorical,Derived survey performance or outcome indicator; CAHMI SPSS codebook PDF p. 497 lists response labels; exact recode semantics not individually audited.

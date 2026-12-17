@@ -2,3 +2,5 @@
 data/raw/** -text
 # Dondurulmuş fold ataması da bayt bayt korunur; SHA256'sı registry'ye yazılır.
 data/metadata/folds.csv -text
+# Arşiv dosyaları değiştirilmez; kayıtlardaki SHA256 değerleri geçerli kalır.
+archive/** -text
