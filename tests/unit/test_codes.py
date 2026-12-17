@@ -106,35 +106,38 @@ def test_count_special_codes_empty_after_mapping(cfg, frame):
 
 
 @pytest.fixture
+def exempt_cfg(cfg) -> dict:
+    """Configuration with one exempt column; the current data set itself needs none."""
+    return {**cfg, "special_codes": {**cfg["special_codes"], "exempt_columns": ["measure"]}}
+
+
+@pytest.fixture
 def exempt_frame(cfg) -> pd.DataFrame:
     """One exempt column and one ordinary column holding the same values."""
-    exempt_col = cfg["special_codes"]["exempt_columns"][0]
     values = [90, 95, 96, 99, 9999, 150]
     return pd.DataFrame(
         {
             cfg["id_column"]: [0, 1, 2, 3, 4, 5],
             cfg["target"]: [0, 1, 0, 1, 0, 1],
-            exempt_col: values,
+            "measure": values,
             "ordinary": values,
         }
     )
 
 
-def test_exempt_column_keeps_real_values(cfg, exempt_frame):
-    exempt_col = cfg["special_codes"]["exempt_columns"][0]
-    out = map_special_codes(exempt_frame, cfg)
-    assert out[exempt_col].tolist()[:4] == [90, 95, 96, 99]
-    assert np.isnan(out.loc[4, exempt_col])
-    assert out.loc[5, exempt_col] == 150
+def test_exempt_column_keeps_real_values(exempt_cfg, exempt_frame):
+    out = map_special_codes(exempt_frame, exempt_cfg)
+    assert out["measure"].tolist()[:4] == [90, 95, 96, 99]
+    assert np.isnan(out.loc[4, "measure"])
+    assert out.loc[5, "measure"] == 150
     assert out["ordinary"].tolist()[:3] == [-1, -1, -1]
     assert out["ordinary"].isna().tolist() == [False, False, False, True, True, False]
 
 
-def test_count_special_codes_skips_exempt_codes(cfg, exempt_frame):
-    exempt_col = cfg["special_codes"]["exempt_columns"][0]
+def test_count_special_codes_skips_exempt_codes(exempt_cfg, exempt_frame):
     na, tm = "not_applicable", "true_missing"
     rows = [
-        (exempt_col, 9999, tm, 1),
+        ("measure", 9999, tm, 1),
         ("ordinary", 90, na, 1),
         ("ordinary", 95, na, 1),
         ("ordinary", 96, na, 1),
@@ -142,4 +145,4 @@ def test_count_special_codes_skips_exempt_codes(cfg, exempt_frame):
         ("ordinary", 9999, tm, 1),
     ]
     expected = pd.DataFrame(rows, columns=["column", "code", "kind", "count"])
-    pd.testing.assert_frame_equal(count_special_codes(exempt_frame, cfg), expected)
+    pd.testing.assert_frame_equal(count_special_codes(exempt_frame, exempt_cfg), expected)

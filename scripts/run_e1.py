@@ -2,7 +2,7 @@
 
 RQ1'in seçim kaydını (results/raw/selection_log.csv) okur; önce EXP-RQ1-SEL-01 çalışmış
 olmalı. Çıktılar: e1_jaccard.csv, core_set.csv, core_set_sizes.csv, consensus_sets.csv.
-Seçim, karışık etiketlerle 5 kez tekrarlandığı için yaklaşık 3 dakika sürer.
+Seçim, karışık etiketlerle 5 kez tekrarlandığı için yaklaşık 10 dakika sürer.
 
 Çalıştırma: python -m scripts.run_e1 --exp EXP-E1-01
 Önce kod commit ve push edilmiş olmalı.

@@ -30,7 +30,7 @@ def folds(cfg) -> pd.DataFrame:
 
 
 def test_folds_cover_every_child_once(cfg, raw, folds):
-    assert len(folds) == 1978
+    assert len(folds) == 32934
     assert sorted(folds[cfg["id_column"]]) == sorted(raw[cfg["id_column"]])
     assert sorted(folds["fold"].unique()) == [0, 1, 2, 3, 4]
 
@@ -41,8 +41,8 @@ def test_frozen_file_matches_regeneration(cfg, raw, folds):
 
 def test_fold_class_balance(cfg, raw, folds):
     summary = fold_summary(folds, raw, cfg)
-    assert ((summary["positive_rate"] - 0.462).abs() <= 0.01).all()
-    assert sorted(summary["n"]) == [395, 395, 396, 396, 396]
+    assert ((summary["positive_rate"] - 0.5766).abs() <= 0.001).all()
+    assert sorted(summary["n"]) == [6586, 6587, 6587, 6587, 6587]
 
 
 def test_folds_file_uses_lf_line_endings(cfg):

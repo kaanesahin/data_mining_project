@@ -61,11 +61,10 @@ def _statistics(prep) -> pd.Series:
 
 
 def test_features_are_numeric_and_complete(cfg, X):
-    assert X.shape == (1978, 778)
+    assert X.shape == (32934, 132)
     assert all(pd.api.types.is_numeric_dtype(X[col]) for col in X.columns)
-    text_source = X["nomObesity6to17_23"]
-    assert (text_source == cfg["special_codes"]["not_applicable_value"]).sum() == 542
-    assert text_source.isna().sum() == 74
+    assert (X == cfg["special_codes"]["not_applicable_value"]).sum().sum() == 40760 + 31242
+    assert X.isna().sum().sum() == 40905
 
 
 @pytest.mark.parametrize("number", range(5))
@@ -84,7 +83,7 @@ def test_changing_test_rows_does_not_change_training_features(cfg, raw, X, fold)
     changed[features] = changed[features].astype(float)
     changed.loc[fold == 0, features] = 12345.0
     result = prepare_features(changed, cfg)[0]
-    assert (result.loc[fold == 0, "HEIGHT"] == 12345.0).all()
+    assert (result.loc[fold == 0, "CondCnt_23"] == 12345.0).all()
     training = fold != 0
     pd.testing.assert_frame_equal(result[training], X[training], check_dtype=False)
 
@@ -100,5 +99,5 @@ def test_transform_does_not_relearn(cfg, X, fold, types):
 def test_transformed_folds_have_no_missing_values(cfg, X, fold, types, number):
     prep = build_preprocessor(*types, cfg).fit(X[fold != number])
     out = prep.transform(X[fold == number])
-    assert out.shape == (int((fold == number).sum()), 778)
+    assert out.shape == (int((fold == number).sum()), 132)
     assert np.isfinite(out.to_numpy()).all()

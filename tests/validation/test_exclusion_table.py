@@ -1,10 +1,11 @@
-"""Validation tests on the real exclusion table and raw data: 33 excluded, 778 valid features."""
+"""Validation tests on the real exclusion table and raw data: 23 excluded, 132 valid features."""
 
 from pathlib import Path
 
 import pandas as pd
 import pytest
 
+from scripts.leakage_scan import scan_leakage
 from src.common.codes import map_special_codes
 from src.common.exclusion import (
     excluded_columns,
@@ -31,35 +32,45 @@ def raw(cfg) -> pd.DataFrame:
     return load_raw(cfg)
 
 
-def test_table_has_33_rows_and_778_valid_features(cfg, raw):
-    assert len(load_exclusion_table(cfg)) == 33
-    assert len(valid_feature_columns(raw, cfg)) == 778
+def test_table_has_23_rows_and_132_valid_features(cfg, raw):
+    assert len(load_exclusion_table(cfg)) == 23
+    assert len(valid_feature_columns(raw, cfg)) == 132
 
 
 def test_category_counts(cfg):
     counts = dict(zip(exclusion_summary(cfg)["category"], exclusion_summary(cfg)["n_columns"]))
     assert counts == {
-        "administrative": 4,
+        "administrative": 3,
+        "duplicate": 18,
         "identifier": 1,
-        "leakage": 1,
         "target": 1,
-        "target_derived": 26,
     }
 
 
-def test_target_id_and_leaky_column_excluded(cfg):
-    excluded = set(excluded_columns(cfg))
-    assert {"flourishing_all4", "child_id", "ASDDrType_23"} <= excluded
+def test_target_and_id_excluded(cfg):
+    assert {"flourishing_all4", "child_id"} <= set(excluded_columns(cfg))
 
 
-def test_columns_named_in_project_description_excluded(cfg):
+def test_columns_named_in_project_description_are_not_features(cfg, raw):
+    """The five flourishing items are not in this file; the three survey columns are excluded."""
     named = {"K6Q71_R", "K7Q84_R", "K7Q85_R", "K7Q82_R", "K7Q83_R", "FWC", "STRATUM", "FIPSST"}
-    assert named <= set(excluded_columns(cfg))
+    assert not named & set(valid_feature_columns(raw, cfg))
 
 
-def test_every_leakage_scan_column_excluded(cfg):
-    scan = pd.read_csv(cfg["paths"]["leakage_scan"], encoding="utf-8-sig")
-    assert set(scan["column"]) <= set(excluded_columns(cfg))
+def test_no_feature_value_determines_the_target(cfg, raw):
+    """Same rule as scripts/leakage_scan.py: no value seen 30 times or more has only one class."""
+    scan = scan_leakage(raw[[*valid_feature_columns(raw, cfg), cfg["target"]]], cfg, 30)
+    assert scan.empty, scan.to_string()
+
+
+def test_duplicates_are_exact_copies_and_none_is_left(cfg, raw):
+    table = load_exclusion_table(cfg).set_index("column")
+    valid = raw[valid_feature_columns(raw, cfg)]
+    for column, reason in table.loc[table["category"] == "duplicate", "reason"].items():
+        twin = reason.removeprefix("Identical to ").split(" ")[0]
+        assert twin in valid.columns, f"{column}: {twin} must stay as a feature"
+        assert raw[column].equals(raw[twin]), f"{column} is not identical to {twin}"
+    assert not valid.T.duplicated().any()
 
 
 def test_every_excluded_column_exists_in_raw(cfg, raw):
@@ -74,8 +85,8 @@ def test_table_sorted_by_category_then_column(cfg):
 
 def test_split_shapes_and_target_counts(cfg, raw):
     X, y = split_features_target(raw, cfg)
-    assert X.shape == (1978, 778)
-    assert y.value_counts().to_dict() == {0: 1064, 1: 914}
+    assert X.shape == (32934, 132)
+    assert y.value_counts().to_dict() == {1: 18990, 0: 13944}
 
 
 def test_split_works_on_code_mapped_data(cfg, raw):

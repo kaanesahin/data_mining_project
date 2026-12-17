@@ -12,7 +12,7 @@ import pandas as pd
 
 # Required columns of exclusion_table.csv and the allowed values of its "category" column.
 TABLE_COLUMNS = ["column", "category", "reason", "source"]
-ALLOWED_CATEGORIES = {"target", "identifier", "target_derived", "leakage", "administrative"}
+ALLOWED_CATEGORIES = {"target", "identifier", "target_derived", "leakage", "administrative", "duplicate"}
 
 
 def load_exclusion_table(cfg: dict) -> pd.DataFrame:

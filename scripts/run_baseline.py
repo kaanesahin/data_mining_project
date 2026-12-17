@@ -1,8 +1,6 @@
-"""Tam geçerli kümede (778 değişken) referans deneyleri çalıştırır.
+"""Geçerli değişkenlerin tamamıyla referans deneyleri çalıştırır.
 
 EXP-BASE-CLU-01: 3 kümeleme algoritması, k = 2-8 (K4, Kaan) -> clu_full*.csv
-EXP-BASE-CLU-02: aynısı, yalnızca her yaş formunda sorulan değişkenlerle; ek analiz (K4, Kaan)
--> clu_shared*.csv
 EXP-BASE-CLS-01: 12 model + Dummy, 5 fold (K2, Osman) -> cls_full.csv; kendi fonksiyonunu
 EXPERIMENTS sözlüğüne ekler.
 
@@ -14,12 +12,11 @@ Sahip: K2 (Osman) ve K4 (Kaan) | Tarih: 14 Aralık 2026
 
 import argparse
 
-from src.clustering.experiments import run_full_set_clustering, run_shared_questions_clustering
+from src.clustering.experiments import run_full_set_clustering
 from src.evaluation.experiments import run_full_set_classification
 
 EXPERIMENTS = {
     "EXP-BASE-CLU-01": run_full_set_clustering,
-    "EXP-BASE-CLU-02": run_shared_questions_clustering,
     "EXP-BASE-CLS-01": run_full_set_classification,
 }
 

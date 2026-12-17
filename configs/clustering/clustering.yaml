@@ -14,7 +14,7 @@ algorithms: [kmeans, ward, gmm]
 k_min: 2
 k_max: 8
 
-# Smallest share of all children a cluster may have in a chosen solution (5% of 1978 = 99).
+# Smallest share of all children a cluster may have in a chosen solution (5% of 32,934 = 1647).
 # Without it the highest silhouette can go to a few outliers against one huge cluster.
 min_cluster_share: 0.05
 
@@ -30,7 +30,3 @@ profile_top_n: 20
 # A reduced feature set is comparable to the full set if the adjusted Rand index reaches this
 # value and the order of the clusters by flourishing rate is preserved (ADR-004).
 comparable_min_ari: 0.5
-
-# Survey age form (1 = 0-5, 2 = 6-11, 3 = 12-17 years). Its distribution is reported for every
-# cluster, because many questions are asked in one age form only (clustering_design.md).
-age_form_column: FORMTYPE

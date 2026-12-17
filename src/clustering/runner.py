@@ -12,11 +12,13 @@ Sahip: K4 (Kaan) | Tarih: 12 Aralık 2026 (küme boyutu şartı: 14 Aralık 2026
 """
 
 import math
+from collections.abc import Iterable
 from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
-from sklearn.cluster import AgglomerativeClustering, KMeans
+from scipy.cluster.hierarchy import fcluster, linkage
+from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 from sklearn.metrics import calinski_harabasz_score, davies_bouldin_score, silhouette_score
 from sklearn.mixture import GaussianMixture
@@ -169,7 +171,7 @@ def cluster_labels(Z: np.ndarray, algorithm: str, k: int, settings: dict, seed: 
     if algorithm == "kmeans":
         model = KMeans(n_clusters=k, n_init=settings["kmeans_n_init"], random_state=seed)
     elif algorithm == "ward":
-        model = AgglomerativeClustering(n_clusters=k, linkage="ward")
+        return ward_labels(Z, [k])[k]
     elif algorithm == "gmm":
         model = GaussianMixture(
             n_components=k, covariance_type=settings["gmm_covariance_type"], random_state=seed
@@ -179,6 +181,28 @@ def cluster_labels(Z: np.ndarray, algorithm: str, k: int, settings: dict, seed: 
             f"Unknown clustering algorithm {algorithm!r}; allowed: {list(ALGORITHMS)}."
         )
     return np.asarray(model.fit_predict(Z))
+
+
+def ward_labels(Z: np.ndarray, k_values: Iterable[int]) -> dict[int, np.ndarray]:
+    """Build one Ward tree and cut it into every requested number of clusters.
+
+    The tree does not depend on k and is by far the slowest step, so it is built once. It needs
+    all pairwise distances in memory (about 4.3 GB for 32,934 children).
+
+    Parameters
+    ----------
+    Z : numpy.ndarray
+        Data to cluster.
+    k_values : iterable of int
+        Numbers of clusters.
+
+    Returns
+    -------
+    dict
+        k -> one integer label (from 0) per row.
+    """
+    tree = linkage(Z, method="ward")
+    return {k: fcluster(tree, k, criterion="maxclust") - 1 for k in k_values}
 
 
 def run_clustering(X: pd.DataFrame, cfg: dict, settings: dict | None = None) -> ClusteringResult:
@@ -216,9 +240,11 @@ def run_clustering(X: pd.DataFrame, cfg: dict, settings: dict | None = None) -> 
     seed = cfg["seed"]
     Z, pca = reduce_dimensions(X, settings, seed)
     rows, labels = [], {}
+    k_values = range(settings["k_min"], settings["k_max"] + 1)
     for algorithm in settings["algorithms"]:
-        for k in range(settings["k_min"], settings["k_max"] + 1):
-            found = cluster_labels(Z, algorithm, k, settings, seed)
+        ward = ward_labels(Z, k_values) if algorithm == "ward" else {}
+        for k in k_values:
+            found = ward[k] if ward else cluster_labels(Z, algorithm, k, settings, seed)
             labels[(algorithm, k)] = found
             rows.append(_measure(Z, found, algorithm, k))
     metrics = pd.DataFrame(rows, columns=METRIC_COLUMNS)

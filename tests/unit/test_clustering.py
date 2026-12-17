@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+from sklearn.cluster import AgglomerativeClustering
 from sklearn.datasets import make_blobs
 from sklearn.metrics import adjusted_rand_score
 
@@ -14,6 +15,7 @@ from src.clustering.runner import (
     run_clustering,
     select_k,
     smallest_allowed_cluster,
+    ward_labels,
 )
 from src.common.io import load_config
 
@@ -159,9 +161,18 @@ def test_select_k_skips_solutions_with_tiny_clusters():
     assert chosen["meets_min_size"].tolist() == [True, False]
 
 
-@pytest.mark.parametrize(("n_rows", "expected"), [(1978, 99), (140, 7), (100, 5)])
+@pytest.mark.parametrize(("n_rows", "expected"), [(32934, 1647), (140, 7), (100, 5)])
 def test_smallest_allowed_cluster(settings, n_rows, expected):
     assert smallest_allowed_cluster(n_rows, settings) == expected
+
+
+def test_one_ward_tree_equals_separate_ward_runs():
+    """Cutting one tree gives the same groups as fitting scikit-learn's Ward for every k."""
+    Z = np.random.default_rng(0).normal(size=(400, 5))
+    for k, found in ward_labels(Z, range(2, 9)).items():
+        assert sorted(np.unique(found)) == list(range(k))
+        expected = AgglomerativeClustering(n_clusters=k, linkage="ward").fit_predict(Z)
+        assert adjusted_rand_score(expected, found) == 1.0
 
 
 def test_bad_min_cluster_share_rejected(cfg, settings, blobs):
