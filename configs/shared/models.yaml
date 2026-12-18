@@ -1,10 +1,13 @@
 # Classification models: src/evaluation/models.py builds the models only from this file.
-# Owner: K2 (Osman) | Issue: #17 | Date: 2026-12-12
+# Owner: K2 (Osman) | Issue: #17 | Date: 2026-12-12 | Updated: 2026-12-18 (data version 2)
 #
-# 12 classifiers with fixed parameters; no hyperparameter tuning (ADR-003).
+# 11 classifiers with fixed parameters; no hyperparameter tuning (ADR-003). The project asks for at
+# least 10. SVM (RBF) was removed for data version 2: on 32,934 children its training time grows
+# with the square of the rows (ADR-003, change log 18 Dec 2026). n_jobs: -1 only spreads the trees
+# of the forests over the CPU cores; the results do not change.
 # random_state comes from base.yaml (seed) and is set on every model that accepts it.
 # "class" must be a scikit-learn class path; "params" are passed to it unchanged.
-# The Dummy reference does not count towards the 12: it is the "better than chance?" line.
+# The Dummy reference does not count towards the 11: it is the "better than chance?" line.
 
 models:
   - name: LogisticRegression
@@ -29,11 +32,11 @@ models:
 
   - name: RandomForest
     class: sklearn.ensemble.RandomForestClassifier
-    params: {n_estimators: 300}
+    params: {n_estimators: 300, n_jobs: -1}
 
   - name: ExtraTrees
     class: sklearn.ensemble.ExtraTreesClassifier
-    params: {n_estimators: 300}
+    params: {n_estimators: 300, n_jobs: -1}
 
   - name: AdaBoost
     class: sklearn.ensemble.AdaBoostClassifier
@@ -46,10 +49,6 @@ models:
   - name: HistGradientBoosting
     class: sklearn.ensemble.HistGradientBoostingClassifier
     params: {}
-
-  - name: SVM_RBF
-    class: sklearn.svm.SVC
-    params: {kernel: rbf, probability: true}
 
   - name: MLP
     class: sklearn.neural_network.MLPClassifier

@@ -2,7 +2,7 @@
 
 EXP-RQ1-SEL-01: 60 seçim (3 teknik × 4 k × 5 fold) + konsensüs kümeleri (K2, Osman)
 -> results/raw/selection_log.csv, results/tables/consensus_sets.csv.
-EXP-RQ1-CLS-01: küçük kümelerde 12 model + Dummy ve ADR-003 hükmü (K2, Osman)
+EXP-RQ1-CLS-01: küçük kümelerde 11 model + Dummy ve ADR-003 hükmü (K2, Osman)
 -> results/tables/cls_rq1.csv, rq1_verdict.csv, rq1_answer.csv.
 EXP-RQ1-CLU-01: konsensüs kümelerinde kümeleme + ARI (K4, Kaan); kendi fonksiyonunu
 EXPERIMENTS sözlüğüne ekler.

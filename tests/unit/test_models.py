@@ -48,13 +48,12 @@ def test_fixed_parameters_from_yaml(cfg):
     assert models["kNN"].get_params()["n_neighbors"] == 15
     assert models["RandomForest"].get_params()["n_estimators"] == 300
     assert models["MLP"].get_params()["hidden_layer_sizes"] == (64,)
-    assert models["SVM_RBF"].get_params()["probability"] is True
+    assert models["RandomForest"].get_params()["n_jobs"] == -1
+    assert models["ExtraTrees"].get_params()["n_jobs"] == -1
+    assert "SVM_RBF" not in models
 
 
-# SVC(probability=True) is deprecated in scikit-learn 1.9 (removed in 1.11); the pinned 1.9.1
-# still supports it, so the FutureWarning is expected here (see the K2 worklog).
 @pytest.mark.filterwarnings("ignore::sklearn.exceptions.ConvergenceWarning")
-@pytest.mark.filterwarnings("ignore:The `probability` parameter was deprecated:FutureWarning")
 def test_every_model_fits_and_gives_probabilities(cfg, data):
     X, y = data
     for name, model in build_models(cfg).items():
@@ -81,8 +80,8 @@ def _write_settings(tmp_path: Path, settings: dict, cfg: dict) -> dict:
 
 def test_wrong_model_count_rejected(cfg, tmp_path):
     settings = load_model_settings(cfg)
-    settings["models"] = settings["models"][:11]
-    with pytest.raises(ValueError, match="12 models"):
+    settings["models"] = settings["models"][:10]
+    with pytest.raises(ValueError, match="11 models"):
         load_model_settings(_write_settings(tmp_path, settings, cfg))
 
 

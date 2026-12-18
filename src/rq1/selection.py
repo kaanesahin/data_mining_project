@@ -257,7 +257,7 @@ def run_selection(
         ``f(columns, cfg) -> transformer``; ``preprocessor_for`` when ``None``.
     discrete : iterable of str or None
         Categorical features for MI. When ``None`` and ``cfg`` names the feature-types file, they
-        come from ``categorical_features``, so every caller (also the shuffled-label reference of
+        come from ``discrete_features``, so every caller (also the shuffled-label reference of
         Extension 1) scores MI the same way as EXP-RQ1-SEL-01.
 
     Returns
@@ -269,7 +269,7 @@ def run_selection(
     make_preprocessor = make_preprocessor or preprocessor_for
     # Small test configurations without a feature-types file keep every feature continuous.
     if discrete is None and "feature_types" in cfg.get("paths", {}):
-        discrete = categorical_features(cfg, settings)
+        discrete = discrete_features(cfg, settings)
     if not folds.index.equals(X.index):
         raise ValueError("folds must have the same index as X (use cv_runner.fold_series).")
     seed = int(cfg["seed"])
@@ -290,13 +290,24 @@ def run_selection(
     return log[LOG_COLUMNS]
 
 
-def categorical_features(cfg: dict, settings: dict) -> list[str] | None:
-    """Features MI treats as discrete: the categorical ones of feature_types.csv, if rq1.yaml
-    sets ``mi.discrete_categorical``; otherwise ``None`` (all continuous)."""
-    if not settings.get("mi", {}).get("discrete_categorical", False):
+MI_DISCRETE_CHOICES = ("all", "categorical", "none")
+
+
+def discrete_features(cfg: dict, settings: dict) -> list[str] | None:
+    """Features MI scores as discrete, from rq1.yaml ``mi.discrete``.
+
+    ``all``: every feature of feature_types.csv; ``categorical``: only the categorical ones;
+    ``none``: ``None`` (all scored with the k-nearest-neighbour estimator).
+    """
+    choice = settings.get("mi", {}).get("discrete", "none")
+    if choice not in MI_DISCRETE_CHOICES:
+        raise ValueError(f"mi.discrete must be one of {MI_DISCRETE_CHOICES}, got {choice!r}.")
+    if choice == "none":
         return None
     types = load_feature_types(cfg)
-    return types[types == CATEGORICAL].index.tolist()
+    if choice == "categorical":
+        types = types[types == CATEGORICAL]
+    return types.index.tolist()
 
 
 def features_by_fold(log: pd.DataFrame, technique: str, k: int) -> dict[int, list[str]]:

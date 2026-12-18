@@ -8,7 +8,7 @@
 Şekiller yalnızca results/ altındaki dosyaları okur, model eğitmez. Her şekil results/figures'a
 SVG ve PNG olarak yazılır. Çalıştırma: python -m scripts.make_figures
 
-Sahip: K2 (Osman) | Tarih: 15 Aralık 2026
+Sahip: K2 (Osman) | Tarih: 15 Aralık 2026 | Güncelleme: 18 Aralık 2026 (değişken sayısı veriden)
 """
 
 from pathlib import Path
@@ -20,6 +20,7 @@ import pandas as pd
 from matplotlib.figure import Figure
 from sklearn.metrics import roc_curve
 
+from src.common.preprocess import load_feature_types
 from src.evaluation.cv_runner import COMPARABLE_MAX_DROP
 
 # Categorical slots 1-5 of the reference palette (dataviz skill), fixed order, validated for lines.
@@ -105,7 +106,7 @@ def mean_roc(oof: pd.DataFrame, model: str) -> tuple[np.ndarray, np.ndarray]:
     return FPR_GRID, tpr_mean
 
 
-def plot_roc(oof: pd.DataFrame, summary: pd.DataFrame, n: int = 5) -> Figure:
+def plot_roc(oof: pd.DataFrame, summary: pd.DataFrame, n_features: int, n: int = 5) -> Figure:
     """ROC curves of the top ``n`` models (mean over folds) with the chance line."""
     models = top_models(summary, n)
     auc = summary.set_index("model")
@@ -120,7 +121,7 @@ def plot_roc(oof: pd.DataFrame, summary: pd.DataFrame, n: int = 5) -> Figure:
     ax.set_aspect("equal")
     ax.set_xlabel("False positive rate (1 - specificity)")
     ax.set_ylabel("True positive rate (recall)")
-    ax.set_title(f"ROC curves, top {len(models)} models, all 778 features")
+    ax.set_title(f"ROC curves, top {len(models)} models, all {n_features} features")
     ax.legend(
         title="Model (mean AUC ± SD, 5 folds)", loc="lower right", fontsize=9, title_fontsize=9
     )
@@ -136,7 +137,7 @@ def confusion_totals(fold_metrics: pd.DataFrame, model: str) -> np.ndarray:
     return np.array([[tn, fp], [fn, tp]])
 
 
-def plot_confusion(counts: np.ndarray, model: str) -> Figure:
+def plot_confusion(counts: np.ndarray, model: str, n_features: int) -> Figure:
     """Confusion matrix with counts and the share of each true class (row %)."""
     shares = counts / counts.sum(axis=1, keepdims=True)
     cmap = matplotlib.colors.LinearSegmentedColormap.from_list("blue", SEQUENTIAL)
@@ -172,11 +173,11 @@ def plot_confusion(counts: np.ndarray, model: str) -> Figure:
     ax.tick_params(length=0)
     ax.set_xlabel("Predicted class (threshold 0.5)")
     ax.set_ylabel("True class")
-    ax.set_title(f"{model}, all 778 features, 5 test folds (n = {int(counts.sum())})")
+    ax.set_title(f"{model}, all {n_features} features, 5 test folds (n = {int(counts.sum()):,})")
     return fig
 
 
-def plot_metric_vs_k(rq1: pd.DataFrame, full: pd.DataFrame, model: str) -> Figure:
+def plot_metric_vs_k(rq1: pd.DataFrame, full: pd.DataFrame, model: str, n_features: int) -> Figure:
     """AUC and F1 of ``model`` against k for each technique, with the full-set value and the
     ADR-003 band (a drop of at most 0.02 still counts as comparable)."""
     rows = rq1[rq1["model"] == model]
@@ -193,7 +194,7 @@ def plot_metric_vs_k(rq1: pd.DataFrame, full: pd.DataFrame, model: str) -> Figur
         ax.text(
             len(ks) - 0.55,
             reference,
-            f"778 features\n{reference:.3f}",
+            f"{n_features} features\n{reference:.3f}",
             color=TEXT_SECONDARY,
             fontsize=8,
             va="center",
@@ -219,7 +220,7 @@ def plot_metric_vs_k(rq1: pd.DataFrame, full: pd.DataFrame, model: str) -> Figur
         ax.set_title(metric)
     axes[0].legend(loc="lower right", fontsize=9)
     fig.suptitle(
-        f"{model}: reduced sets against all 778 features "
+        f"{model}: reduced sets against all {n_features} features "
         f"(grey band = comparable, drop ≤ {COMPARABLE_MAX_DROP})",
         fontsize=10,
         color=TEXT_PRIMARY,
@@ -241,11 +242,14 @@ def classification_figures(cfg: dict) -> list[Path]:
     if len(best) != 1:
         raise ValueError("cls_full.csv must mark exactly one best model.")
     best = best.iloc[0]
+    n_features = len(load_feature_types(cfg))
     apply_style()
     written = []
-    written += save(plot_roc(oof, full), out, "cls_roc_top5")
+    written += save(plot_roc(oof, full, n_features), out, "cls_roc_top5")
     written += save(
-        plot_confusion(confusion_totals(fold_metrics, best), best), out, f"cls_confusion_{best}"
+        plot_confusion(confusion_totals(fold_metrics, best), best, n_features),
+        out,
+        f"cls_confusion_{best}",
     )
-    written += save(plot_metric_vs_k(rq1, full, best), out, "rq1_metric_vs_k")
+    written += save(plot_metric_vs_k(rq1, full, best, n_features), out, "rq1_metric_vs_k")
     return written

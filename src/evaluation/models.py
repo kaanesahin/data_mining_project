@@ -1,10 +1,10 @@
 """Sınıflandırıcıları yapılandırmadan kurar.
 
-12 sınıflandırıcı ve Dummy referansı yalnızca configs/shared/models.yaml'dan
+11 sınıflandırıcı ve Dummy referansı yalnızca configs/shared/models.yaml'dan
 okunur; parametreler sabittir, hiperparametre ayarı yapılmaz (ADR-003, TU-06).
 random_state, base.yaml'daki seed ile destekleyen her modele verilir.
 
-Sahip: K2 (Osman) | Issue: #17 | Tarih: 12 Aralık 2026
+Sahip: K2 (Osman) | Issue: #17 | Tarih: 12 Aralık 2026 | Güncelleme: 18 Aralık 2026 (SVM çıktı)
 """
 
 import importlib
@@ -15,9 +15,10 @@ from sklearn.base import ClassifierMixin
 
 # Used when base.yaml has no paths.models_config entry.
 DEFAULT_MODELS_CONFIG = "configs/shared/models.yaml"
-# The project description asks for at least 10 classifiers; the plan fixes 12 (2 spare).
+# The project description asks for at least 10 classifiers; data version 2 uses 11 (SVM removed,
+# ADR-003 change log 18 Dec 2026).
 MIN_MODELS = 10
-EXPECTED_MODELS = 12
+EXPECTED_MODELS = 11
 
 
 def load_model_settings(cfg: dict) -> dict:
@@ -37,7 +38,7 @@ def load_model_settings(cfg: dict) -> dict:
     Raises
     ------
     ValueError
-        If the file does not list exactly 12 models, a name repeats, an entry is incomplete or a
+        If the file does not list exactly ``EXPECTED_MODELS`` models, a name repeats, an entry is incomplete or a
         class is not a scikit-learn class.
     """
     path = Path(cfg.get("paths", {}).get("models_config", DEFAULT_MODELS_CONFIG))
@@ -74,14 +75,14 @@ def _make_model(entry: dict, seed: int) -> ClassifierMixin:
 
 
 def build_models(cfg: dict, include_reference: bool = True) -> dict[str, ClassifierMixin]:
-    """Build the 12 classifiers (and the Dummy reference) as unfitted scikit-learn models.
+    """Build the 11 classifiers (and the Dummy reference) as unfitted scikit-learn models.
 
     Parameters
     ----------
     cfg : dict
         Shared configuration (``seed``; optionally ``paths.models_config``).
     include_reference : bool, default True
-        Add the Dummy reference after the 12 models.
+        Add the Dummy reference after the 11 models.
 
     Returns
     -------

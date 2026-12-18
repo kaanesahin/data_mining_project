@@ -21,7 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 N_ROWS = 200
 
 # The Dummy model never predicts 1, so precision, F1 and GPS are 0 by design (metrics.py warns).
-# Synthetic data is easy, so the leakage alert (AUC > 0.80) fires on purpose here.
+# Synthetic data is easy, so the leakage alert (AUC > 0.90) fires on purpose here.
 pytestmark = [
     pytest.mark.filterwarnings("ignore::RuntimeWarning"),
     pytest.mark.filterwarnings("ignore::UserWarning"),
@@ -59,6 +59,7 @@ def official(cfg, data, tmp_path, monkeypatch):
     local = copy.deepcopy(cfg)
     local["paths"]["results_raw"] = str(tmp_path / "raw")
     local["paths"]["results_tables"] = str(tmp_path / "tables")
+    local["paths"]["processed_dir"] = str(tmp_path / "processed")
     settings = copy.deepcopy(load_rq1_settings(cfg))
     settings["k_values"] = [2, 4]
     settings["rf"]["n_estimators"] = 20
@@ -127,6 +128,13 @@ def test_rq1_run_gives_verdict_and_answer(official):
     assert answer["smallest_comparable_k"].astype(str).tolist() == ["2", "2", "2"]
     assert answer["h1_supported"].all()
     assert len(pd.read_csv(folder / "cls_rq1.csv")) == 3 * 2 * 2
+    # The tracked OOF file keeps only the best full-set model; all models go to processed_dir.
+    kept = pd.read_csv(Path(local["paths"]["results_raw"]) / "EXP-RQ1-CLS-01_oof.csv")
+    assert set(kept["model"]) == {"LogisticRegression"}
+    assert len(kept) == 3 * 2 * N_ROWS
+    every = pd.read_csv(Path(local["paths"]["processed_dir"]) / "EXP-RQ1-CLS-01_oof_all.csv")
+    assert set(every["model"]) == {"LogisticRegression", "Dummy"}
+    assert len(every) == 3 * 2 * 2 * N_ROWS
 
 
 def test_failed_run_is_recorded(official, monkeypatch):
@@ -140,9 +148,9 @@ def test_failed_run_is_recorded(official, monkeypatch):
 
 
 def test_sanity_checks():
-    ok = pd.DataFrame({"model": ["LR", "Dummy"], "CA_mean": [0.6, 0.538], "AUC_mean": [0.65, 0.5]})
-    assert sanity_checks(ok) == []
-    bad = ok.assign(AUC_mean=[0.85, 0.5], CA_mean=[0.6, 0.6])
+    ok = pd.DataFrame({"model": ["LR", "Dummy"], "CA_mean": [0.6, 0.577], "AUC_mean": [0.85, 0.5]})
+    assert sanity_checks(ok) == []  # 0.85 is below the data version 2 alert of 0.90
+    bad = ok.assign(AUC_mean=[0.95, 0.5], CA_mean=[0.6, 0.538])
     messages = sanity_checks(bad)
     assert len(messages) == 2 and "STOP" in messages[1]
 

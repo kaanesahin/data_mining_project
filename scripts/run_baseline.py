@@ -1,7 +1,7 @@
 """Geçerli değişkenlerin tamamıyla referans deneyleri çalıştırır.
 
 EXP-BASE-CLU-01: 3 kümeleme algoritması, k = 2-8 (K4, Kaan) -> clu_full*.csv
-EXP-BASE-CLS-01: 12 model + Dummy, 5 fold (K2, Osman) -> cls_full.csv; kendi fonksiyonunu
+EXP-BASE-CLS-01: 11 model + Dummy, 5 fold (K2, Osman) -> cls_full.csv; kendi fonksiyonunu
 EXPERIMENTS sözlüğüne ekler.
 
 Çalıştırma: python -m scripts.run_baseline --exp EXP-BASE-CLU-01

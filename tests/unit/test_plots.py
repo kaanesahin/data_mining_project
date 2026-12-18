@@ -51,6 +51,18 @@ def _fold_metrics() -> pd.DataFrame:
     )
 
 
+def _feature_types(path) -> str:
+    """Three features, so the figure titles say "all 3 features"."""
+    pd.DataFrame(
+        {
+            "column": ["a", "b", "c"],
+            "type": ["categorical", "categorical", "continuous"],
+            "reason": "test",
+        }
+    ).to_csv(path, index=False)
+    return str(path)
+
+
 def _rq1() -> pd.DataFrame:
     rows = []
     for technique in ["mi", "l1", "rf"]:
@@ -82,9 +94,19 @@ def test_confusion_totals_sum_the_folds():
     assert counts.tolist() == [[100, 20], [30, 50]]
 
 
+def test_titles_use_the_real_feature_count():
+    """The number of features comes from the data (data version 2: 132), never a fixed 778."""
+    roc = plots.plot_roc(_oof(), _summary(), n_features=132)
+    confusion = plots.plot_confusion(np.array([[5, 1], [2, 4]]), "B", n_features=132)
+    for fig in (roc, confusion):
+        title = fig.axes[0].get_title()
+        assert "132 features" in title and "778" not in title
+        matplotlib.pyplot.close(fig)
+
+
 def test_metric_vs_k_needs_the_model():
     with pytest.raises(ValueError, match="No reduced-set"):
-        plots.plot_metric_vs_k(_rq1(), _summary(), "A")
+        plots.plot_metric_vs_k(_rq1(), _summary(), "A", n_features=3)
 
 
 def test_classification_figures_write_svg_and_png(tmp_path):
@@ -100,6 +122,7 @@ def test_classification_figures_write_svg_and_png(tmp_path):
             "results_raw": str(raw_dir),
             "results_tables": str(tables),
             "results_figures": str(figures),
+            "feature_types": _feature_types(tmp_path / "feature_types.csv"),
         }
     }
     written = plots.classification_figures(cfg)
@@ -126,6 +149,7 @@ def test_classification_figures_need_one_best_model(tmp_path):
             "results_raw": str(tmp_path / "raw"),
             "results_tables": str(tables),
             "results_figures": str(tmp_path / "figures"),
+            "feature_types": _feature_types(tmp_path / "feature_types.csv"),
         }
     }
     with pytest.raises(ValueError, match="exactly one best"):

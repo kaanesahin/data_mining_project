@@ -2,16 +2,18 @@
 
 EXP-RQ1-SEL-01: 3 teknik × 4 k × 5 fold seçim (yalnızca eğitim satırlarında) ve konsensüs
 kümeleri -> results/raw/selection_log.csv, results/tables/consensus_sets.csv.
-EXP-BASE-CLS-01: 778 değişkenle 12 model + Dummy, 5 fold -> results/tables/cls_full.csv.
-EXP-RQ1-CLS-01: her teknik ve k için fold'un kendi seçimiyle 12 model + Dummy ve ADR-003
-hükmü -> results/tables/cls_rq1.csv, rq1_verdict.csv, rq1_answer.csv.
+EXP-BASE-CLS-01: bütün geçerli değişkenlerle 11 model + Dummy, 5 fold -> results/tables/cls_full.csv.
+EXP-RQ1-CLS-01: her teknik ve k için fold'un kendi seçimiyle 11 model + Dummy ve ADR-003
+hükmü -> results/tables/cls_rq1.csv, rq1_verdict.csv, rq1_answer.csv. Repoya giren tahmin dosyası
+(results/raw/EXP-RQ1-CLS-01_oof.csv) yalnızca tam kümedeki en iyi modelin tahminlerini tutar; bütün
+modellerinki (veri sürümü 2'de ~270 MB, GitHub sınırı 100 MB) data/processed'a yazılır, git izlemez.
 
 Çalıştırma: python -m scripts.run_rq1 --exp EXP-RQ1-SEL-01
             python -m scripts.run_baseline --exp EXP-BASE-CLS-01
             python -m scripts.run_rq1 --exp EXP-RQ1-CLS-01
 Önce kod commit edilmiş olmalı; registry, commit edilmemiş değişiklik varsa deneyi başlatmaz.
 
-Sahip: K2 (Osman) | Tarih: 14 Aralık 2026
+Sahip: K2 (Osman) | Tarih: 14 Aralık 2026 | Güncelleme: 18 Aralık 2026 (veri sürümü 2)
 """
 
 import warnings
@@ -35,7 +37,7 @@ from src.evaluation.registry import DONE, FAILED, finish_run, start_run
 from src.rq1.consensus import consensus_sets, write_consensus_sets
 from src.rq1.selection import (
     DEFAULT_RQ1_CONFIG,
-    categorical_features,
+    discrete_features,
     features_by_fold,
     load_rq1_settings,
     run_selection,
@@ -44,12 +46,15 @@ from src.rq1.selection import (
 
 BASE_CONFIG = "configs/shared/base.yaml"
 SELECTION_SCOPE = "RQ1 feature selection: mi, l1, rf x k 10/25/50/100 x 5 folds + consensus"
-FULL_CLS_SCOPE = "full valid set classification: 12 models + Dummy, 5 folds"
-RQ1_CLS_SCOPE = "RQ1 classification on fold-wise selections: 12 sets x 12 models + Dummy"
-# Sanity limits from the task list: Dummy CA close to the majority share, no AUC above 0.80.
-DUMMY_CA_EXPECTED = 0.538
-AUC_ALERT = 0.80
+FULL_CLS_SCOPE = "full valid set classification: 11 models + Dummy, 5 folds"
+RQ1_CLS_SCOPE = "RQ1 classification on fold-wise selections: 12 sets x 11 models + Dummy"
+# Sanity limits (ADR-003, change log 18 Dec 2026): Dummy CA close to the majority share of data
+# version 2 (18,990 / 32,934 = 0.577), and no AUC above 0.90 (possible leakage).
+DUMMY_CA_EXPECTED = 0.577
+DUMMY_CA_TOLERANCE = 0.005
+AUC_ALERT = 0.90
 MAX_K_FOR_H1 = 50  # ADR-003: H1 is about subsets with at most 50 features.
+DEFAULT_PROCESSED_DIR = "data/processed"  # not tracked by git
 
 
 def _with_key(table: pd.DataFrame, key: dict) -> pd.DataFrame:
@@ -118,7 +123,7 @@ def run_selection_experiment(exp_id: str) -> dict[str, pd.DataFrame]:
     summary_path = Path(cfg["paths"]["results_tables"]) / "selection_summary.csv"
 
     def work() -> dict[str, pd.DataFrame]:
-        discrete = categorical_features(cfg, settings)
+        discrete = discrete_features(cfg, settings)
         log = run_selection(X, y, folds, cfg, exp_id, settings, discrete=discrete)
         write_selection_log(log, cfg)
         sets = consensus_sets(log, settings, cfg["n_folds"])
@@ -142,11 +147,12 @@ def mark_best(summary: pd.DataFrame) -> pd.DataFrame:
 
 
 def sanity_checks(summary: pd.DataFrame) -> list[str]:
-    """Warnings from the task list: Dummy CA far from 0.538, or any AUC above 0.80."""
+    """Warnings: Dummy CA far from ``DUMMY_CA_EXPECTED``, or any AUC above ``AUC_ALERT``."""
     messages = []
     table = summary.set_index("model")
-    if "Dummy" in table.index and abs(table.loc["Dummy", "CA_mean"] - DUMMY_CA_EXPECTED) > 0.005:
-        messages.append(f"Dummy CA is {table.loc['Dummy', 'CA_mean']:.4f}, expected about 0.538.")
+    dummy_ca = table.loc["Dummy", "CA_mean"] if "Dummy" in table.index else None
+    if dummy_ca is not None and abs(dummy_ca - DUMMY_CA_EXPECTED) > DUMMY_CA_TOLERANCE:
+        messages.append(f"Dummy CA is {dummy_ca:.4f}, expected about {DUMMY_CA_EXPECTED}.")
     high = table[table["AUC_mean"] > AUC_ALERT]
     if len(high):
         messages.append(
@@ -157,7 +163,7 @@ def sanity_checks(summary: pd.DataFrame) -> list[str]:
 
 
 def run_full_set_classification(exp_id: str) -> dict[str, pd.DataFrame]:
-    """EXP-BASE-CLS-01: 12 models + Dummy on the 778 valid features."""
+    """EXP-BASE-CLS-01: 11 models + Dummy on all valid features."""
     cfg = load_config(BASE_CONFIG)
     raw, X, y, folds = _data(cfg)
     folder = Path(cfg["paths"]["results_raw"])
@@ -242,10 +248,15 @@ def rq1_tables(
 
 
 def run_rq1_classification(exp_id: str) -> dict[str, pd.DataFrame]:
-    """EXP-RQ1-CLS-01: needs selection_log.csv (EXP-RQ1-SEL-01) and cls_full.csv (EXP-BASE-CLS-01)."""
+    """EXP-RQ1-CLS-01: needs selection_log.csv (EXP-RQ1-SEL-01) and cls_full.csv (EXP-BASE-CLS-01).
+
+    results/raw/<exp_id>_oof.csv keeps only the best full-set model (the file under version
+    control); the predictions of every model go to ``<processed_dir>/<exp_id>_oof_all.csv``.
+    """
     cfg = load_config(BASE_CONFIG)
     raw, X, y, folds = _data(cfg)
     raw_dir, tables_dir = Path(cfg["paths"]["results_raw"]), Path(cfg["paths"]["results_tables"])
+    processed_dir = Path(cfg["paths"].get("processed_dir", DEFAULT_PROCESSED_DIR))
     log = pd.read_csv(raw_dir / "selection_log.csv")
     full_summary = pd.read_csv(tables_dir / "cls_full.csv")
     paths = {"metrics": tables_dir / "rq1_verdict.csv", "output": raw_dir / f"{exp_id}_oof.csv"}
@@ -255,7 +266,9 @@ def run_rq1_classification(exp_id: str) -> dict[str, pd.DataFrame]:
             X, y, folds, cfg, exp_id, log, full_summary, build_models(cfg), raw[cfg["id_column"]]
         )
         _write(tables["metrics"], raw_dir / f"{exp_id}_fold_metrics.csv")
-        _write(tables["oof"], raw_dir / f"{exp_id}_oof.csv")
+        winner = best_model(full_summary)
+        _write(tables["oof"][tables["oof"]["model"] == winner], raw_dir / f"{exp_id}_oof.csv")
+        _write(tables["oof"], processed_dir / f"{exp_id}_oof_all.csv")
         for name, file in [
             ("summary", "cls_rq1"),
             ("verdict", "rq1_verdict"),

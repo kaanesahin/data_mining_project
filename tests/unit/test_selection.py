@@ -12,7 +12,7 @@ from src.common.io import load_config
 from src.rq1.selection import (
     LOG_COLUMNS,
     TECHNIQUES,
-    categorical_features,
+    discrete_features,
     features_by_fold,
     load_rq1_settings,
     mi_scores,
@@ -71,15 +71,21 @@ def test_settings_from_rq1_yaml(cfg):
     assert settings["k_values"] == [10, 25, 50, 100]
     assert settings["rf"]["n_estimators"] == 500
     assert settings["consensus"]["min_folds"] == 3
-    assert settings["mi"]["discrete_categorical"] is True
+    assert settings["mi"]["discrete"] == "all"
 
 
-def test_categorical_features_follow_the_switch(cfg):
+def test_discrete_features_follow_the_switch(cfg):
+    """feature_types.csv (data version 2): 121 categorical and 11 continuous features."""
     settings = load_rq1_settings(cfg)
-    names = categorical_features(cfg, settings)
-    assert len(names) == 730  # feature_types.csv: 730 categorical, 48 continuous
-    off = {**settings, "mi": {"discrete_categorical": False}}
-    assert categorical_features(cfg, off) is None
+    assert len(discrete_features(cfg, settings)) == 132
+    categorical = {**settings, "mi": {"discrete": "categorical"}}
+    assert len(discrete_features(cfg, categorical)) == 121
+    assert discrete_features(cfg, {**settings, "mi": {"discrete": "none"}}) is None
+
+
+def test_discrete_features_reject_an_unknown_choice(cfg, settings):
+    with pytest.raises(ValueError, match="mi.discrete"):
+        discrete_features(cfg, {**settings, "mi": {"discrete": "some"}})
 
 
 def test_mi_discrete_feature_is_scored(data):
@@ -143,9 +149,9 @@ def test_run_selection_log_shape_and_columns(data, settings, cfg):
     assert all(len(features) == 2 for features in by_fold.values())
 
 
-def test_run_selection_reads_categorical_features_by_default(data, settings, cfg, monkeypatch):
-    """Without ``discrete`` every caller (also Extension 1) gets the categorical list of
-    feature_types.csv, exactly as EXP-RQ1-SEL-01."""
+def test_run_selection_reads_discrete_features_by_default(data, settings, cfg, monkeypatch):
+    """Without ``discrete`` every caller (also Extension 1) gets the list of rq1.yaml
+    ``mi.discrete``, exactly as EXP-RQ1-SEL-01."""
     from src.rq1 import selection
 
     seen = []
@@ -160,8 +166,8 @@ def test_run_selection_reads_categorical_features_by_default(data, settings, cfg
     only_mi = {**settings, "techniques": ["mi"]}
     run_selection(X, y, folds, cfg, "EXP-TEST", only_mi, make_preprocessor=scaler)
     assert len(seen) == 5
-    assert all(found == categorical_features(cfg, only_mi) for found in seen)
-    assert len(seen[0]) == 730
+    assert all(found == discrete_features(cfg, only_mi) for found in seen)
+    assert len(seen[0]) == 132
 
 
 def test_selection_ignores_test_rows(data, settings, cfg):
