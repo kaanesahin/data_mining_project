@@ -2,7 +2,7 @@
 
 Child flourishing is an important aspect of children's overall well-being and development. It is associated with children's emotional, social, physical, and family environments. Understanding the characteristics associated with flourishing may help identify relevant patterns in children's health and living conditions and support better planning of educational and family-support programs.
 
-This project investigates child flourishing using a dataset derived from the 2023 National Survey of Children's Health (NSCH). The provided dataset contains 1,978 child records and 811 columns, covering demographic characteristics, physical and mental health, socioeconomic conditions, family characteristics, healthcare access, and environmental factors.
+This project investigates child flourishing using a dataset derived from the 2023 National Survey of Children's Health (NSCH). The provided dataset contains 32,934 child records and 155 columns, covering demographic characteristics, physical and mental health, socioeconomic conditions, family characteristics, healthcare access, and environmental factors.
 
 The binary target variable, `flourishing_all4`, indicates whether a child meets four survey-based criteria related to learning interest, task persistence, emotional regulation, and caring about school performance. The original target variable is preserved without modification or recomputation.
 
@@ -12,7 +12,7 @@ A major challenge in this dataset is its high dimensionality. Using a large numb
 
 **Can a smaller and more interpretable set of predictors achieve classification and clustering results comparable to the full valid feature set?**
 
-After excluding 33 columns according to the project requirements and leakage-prevention decisions, 778 eligible features remain available for analysis.
+After excluding 23 columns according to the project requirements and leakage-prevention decisions, 132 eligible features remain available for analysis.
 
 Three feature selection techniques are considered:
 
@@ -20,7 +20,7 @@ Three feature selection techniques are considered:
 - L1-penalized Logistic Regression
 - Random Forest feature importance
 
-Reduced feature subsets containing 10, 25, 50, and 100 variables are compared with the full set of 778 eligible features.
+Reduced feature subsets containing 10, 25, 50, and 100 variables are compared with the full set of 132 eligible features.
 
 The research question is investigated through two complementary analyses:
 
@@ -54,7 +54,7 @@ Random-selection and shuffled-label references provide additional context for in
 
 The main contributions of this project include:
 
-- Preparation and documentation of 778 eligible features after excluding 33 columns.
+- Preparation and documentation of 132 eligible features after excluding 23 columns.
 - Creation of a data dictionary describing feature meanings, types, domains, special response codes, and information sources.
 - Identification of continuous and categorical features based on their meanings and response definitions.
 - Consistent handling of missing values and special survey response codes.
