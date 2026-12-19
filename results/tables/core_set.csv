@@ -1,0 +1,85 @@
+exp_id,k,feature,mean_position,folds_mi,folds_l1,folds_rf,agreed_in_all,description,domain
+EXP-E1-01,10,DiffCare_23,3.0,5,5,5,True,Parent felt child is much harder to care for than most children during the past month,Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,10,bother_23,3.6666666666666665,5,5,5,True,Parent felt that their child does things that bother them during the past month,Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,10,MEDB10ScrQ5_23,4.333333333333333,5,5,5,True,"Indicator 2.10: Children with mental, emotional, developmental or behavioral problems, age 3-17 years",Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,25,DiffCare_23,3.3333333333333335,5,5,5,True,Parent felt child is much harder to care for than most children during the past month,Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,25,bother_23,4.0,5,5,5,True,Parent felt that their child does things that bother them during the past month,Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,25,MEDB10ScrQ5_23,4.666666666666667,5,5,5,True,"Indicator 2.10: Children with mental, emotional, developmental or behavioral problems, age 3-17 years",Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,25,GRADES,8.0,5,5,5,True,Grades Received in School (T2 T3),Child and Family Health Measures– Community and School Activities
+EXP-E1-01,25,MakeFriend_23,8.666666666666666,5,5,5,True,"Indicator 2.6: Difficulties making or keeping friends, age 6-17 years",Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,25,ShareIdeas_23,10.666666666666666,5,5,5,True,"Indicator 6.6: How well children share ideas or talk about things that really matter with their parents, age 6-17 years",Child and Family Health Measures – Family Health and Activities
+EXP-E1-01,25,MedRiskct_23,11.333333333333334,5,5,5,True,"Count of medical health risks - 4 components, age 0-17 years",Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,25,SC_K2Q22,16.666666666666668,5,5,5,True,SC Needs Treatment for Emotion Develop Behave (S1),Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,50,DiffCare_23,3.3333333333333335,5,5,5,True,Parent felt child is much harder to care for than most children during the past month,Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,50,bother_23,4.0,5,5,5,True,Parent felt that their child does things that bother them during the past month,Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,50,GRADES,7.333333333333333,5,5,5,True,Grades Received in School (T2 T3),Child and Family Health Measures– Community and School Activities
+EXP-E1-01,50,MakeFriend_23,8.0,5,5,5,True,"Indicator 2.6: Difficulties making or keeping friends, age 6-17 years",Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,50,MEDB10ScrQ5_23,8.333333333333334,5,5,5,True,"Indicator 2.10: Children with mental, emotional, developmental or behavioral problems, age 3-17 years",Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,50,K8Q21,12.666666666666666,5,5,5,True,Share Ideas or Talk About Things That Matter (T2 T3),Child and Family Health Measures – Family Health and Activities
+EXP-E1-01,50,ShareIdeas_23,14.0,5,5,5,True,"Indicator 6.6: How well children share ideas or talk about things that really matter with their parents, age 6-17 years",Child and Family Health Measures – Family Health and Activities
+EXP-E1-01,50,K7Q70_R,15.333333333333334,5,5,5,True,Argues Too Much (T2 T3),Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,50,MEMORYCOND,19.333333333333332,5,5,5,True,"Serious Difficulty Concentrating, Remembering, or Making Decisions (T2 T3)","Child and Family Health Measures– Physical, Oral Health and Functional Status"
+EXP-E1-01,50,SC_K2Q22,19.666666666666668,5,5,5,True,SC Needs Treatment for Emotion Develop Behave (S1),Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,50,MedRisk2more_23,22.0,5,4,5,True,Children who met 2 or more medical health risks from 4 risk components,Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,50,K7Q04R_R,24.0,5,5,5,True,Times School Contacted Household About Problems (T2 T3),Child and Family Health Measures– Community and School Activities
+EXP-E1-01,50,angry_23,24.666666666666668,5,5,5,True,Parent felt angry with child during the past month,Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,50,bullied_23,28.0,5,5,5,True,"Indicator 2.2: Children who are bullied, picked on, or excluded by other children during the past 12 months, age 6-17 years",Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,50,ParCoping_23,38.666666666666664,5,5,5,True,Indicator 6.16: Coping with day-to-day demands of raising children,Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,100,DiffCare_23,3.6666666666666665,5,5,5,True,Parent felt child is much harder to care for than most children during the past month,Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,100,bother_23,3.6666666666666665,5,5,5,True,Parent felt that their child does things that bother them during the past month,Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,100,GRADES,7.666666666666667,5,5,5,True,Grades Received in School (T2 T3),Child and Family Health Measures– Community and School Activities
+EXP-E1-01,100,MakeFriend_23,8.333333333333334,5,5,5,True,"Indicator 2.6: Difficulties making or keeping friends, age 6-17 years",Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,100,K8Q32,10.0,5,5,5,True,How Often Have You Felt - Child Really Bothers You (T1 T2 T3),Child and Family Health Measures – Family Health and Activities
+EXP-E1-01,100,K8Q21,11.0,5,5,5,True,Share Ideas or Talk About Things That Matter (T2 T3),Child and Family Health Measures – Family Health and Activities
+EXP-E1-01,100,MEDB10ScrQ5_23,12.333333333333334,5,5,5,True,"Indicator 2.10: Children with mental, emotional, developmental or behavioral problems, age 3-17 years",Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,100,CondCnt_23,13.333333333333334,5,5,5,True,Number of current health conditions reported from a list of 24,"Child and Family Health Measures– Physical, Oral Health and Functional Status"
+EXP-E1-01,100,K7Q70_R,15.666666666666666,5,5,5,True,Argues Too Much (T2 T3),Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,100,K8Q31,18.333333333333332,5,4,5,True,How Often Have You Felt - Child Hard to Care For (T1 T2 T3),Child and Family Health Measures – Family Health and Activities
+EXP-E1-01,100,MEMORYCOND,19.666666666666668,5,5,5,True,"Serious Difficulty Concentrating, Remembering, or Making Decisions (T2 T3)","Child and Family Health Measures– Physical, Oral Health and Functional Status"
+EXP-E1-01,100,SC_K2Q22,20.666666666666668,5,5,5,True,SC Needs Treatment for Emotion Develop Behave (S1),Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,100,MedRiskct_23,21.0,5,5,5,True,"Count of medical health risks - 4 components, age 0-17 years",Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,100,ShareIdeas_23,23.0,5,4,5,True,"Indicator 6.6: How well children share ideas or talk about things that really matter with their parents, age 6-17 years",Child and Family Health Measures – Family Health and Activities
+EXP-E1-01,100,K7Q04R_R,25.0,5,5,5,True,Times School Contacted Household About Problems (T2 T3),Child and Family Health Measures– Community and School Activities
+EXP-E1-01,100,angry_23,25.0,5,5,5,True,Parent felt angry with child during the past month,Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,100,K2Q01_D,28.666666666666668,5,5,5,True,Teeth Description (T1 T2 T3),"Child and Family Health Measures– Physical, Oral Health and Functional Status"
+EXP-E1-01,100,bullied_23,28.666666666666668,5,5,5,True,"Indicator 2.2: Children who are bullied, picked on, or excluded by other children during the past 12 months, age 6-17 years",Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,100,A1_MENTHEALTH,29.333333333333332,5,5,5,True,Adult 1 - Mental or Emotional Health (T1 T2 T3),Child and Family Health Measures – Family Health and Activities
+EXP-E1-01,100,RiskCombo_23,31.333333333333332,5,4,5,True,"Combination of Whole Child Risk Index domains - medical, social and relational health risks",Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,100,CSHCNComplex_23,33.666666666666664,5,5,5,True,Complexity of health care needs,Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,100,Cond2more_23,34.666666666666664,5,5,5,True,Indicator 1.9: Number of current or lifelong health conditions reported from a list of 24 health conditions,"Child and Family Health Measures– Physical, Oral Health and Functional Status"
+EXP-E1-01,100,WCRIdomains_23,34.666666666666664,5,4,5,True,"Whole Child Risk Index: number of risk domains - 3 domains: medical, social health and relational health risks",Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,100,MedRisk2more_23,37.666666666666664,5,3,5,True,Children who met 2 or more medical health risks from 4 risk components,Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,100,mhealth_23,37.666666666666664,5,4,5,True,"Children qualifying on the CSHCN Screener ongoing emotional, developmental or behavioral criteria for which treatment or counseling is needed",Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,100,K2Q34A,40.0,5,5,5,True,Behavior Problems (T1 T2 T3),Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,100,ADHDSev_23,41.666666666666664,5,5,5,True,"Parent-rated severity of child's current ADD/ADHD, age 3-17 years","Child and Family Health Measures– Physical, Oral Health and Functional Status"
+EXP-E1-01,100,cntdiff,44.333333333333336,5,5,5,True,Number of functional difficulties reported from list of 12 different difficulties asked in the survey,Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,100,ParCoping_23,45.0,5,5,5,True,Indicator 6.16: Coping with day-to-day demands of raising children,Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,100,K2Q31A,46.333333333333336,5,5,5,True,ADD/ADHD (T1 T2 T3),Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,100,HOPEFUL,47.333333333333336,5,5,5,True,Facing Problems - How Often Stay Hopeful (T1 T2 T3),Child and Family Health Measures – Family Health and Activities
+EXP-E1-01,100,K4Q22_R,47.666666666666664,5,5,5,True,Mental Health Professional Treatment (T1 T2 T3),Child and Family Health Measures–Health Care Access and Activities
+EXP-E1-01,100,K2Q01,49.333333333333336,5,5,5,True,General Health (T1 T2 T3),"Child and Family Health Measures– Physical, Oral Health and Functional Status"
+EXP-E1-01,100,BULLY,51.333333333333336,5,5,5,True,"Bullies Others, Picks on Them, or Excludes Them (T2 T3)",Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,100,MotherHSt_23,52.333333333333336,5,5,5,True,Indicator 6.3: Overall physical and mental health status of children's mothers,Child and Family Health Measures – Family Health and Activities
+EXP-E1-01,100,AnxietSev_23,54.0,5,5,5,True,"Parent-rated severity of child's current anxiety, age 3-17 years","Child and Family Health Measures– Physical, Oral Health and Functional Status"
+EXP-E1-01,100,ADHDMed_23,55.0,5,4,5,True,"Indicator 2.7b: Children currently taking medication for ADD/ADHD, age 3-17 years",Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,100,ENGAGE_PICKY,56.666666666666664,5,5,5,True,Eating Engagement - Picky (T2 T3),"Child and Family Health Measures– Physical, Oral Health and Functional Status"
+EXP-E1-01,100,Diff2more_23,57.333333333333336,5,5,5,True,Indicator 1.10: Number of functional difficulties reported from a list of 12 difficulties,"Child and Family Health Measures– Physical, Oral Health and Functional Status"
+EXP-E1-01,100,TOTNONSHCN,58.0,5,5,5,True,Count of Children without Special Health Care Needs in Household (S1),Child and Family Health Measures - Child and Family Demographics
+EXP-E1-01,100,ADHDind_23,58.333333333333336,5,3,5,True,"Indicator 2.7: Children who currently have Attention Deficit Disorder (ADD) or Attention-Deficit Hyperactivity Disorder (ADHD), age 3-17 years",Child and Family Health Measures– Emotional and Mental Health
+EXP-E1-01,100,RelHlthRiskct_23,58.333333333333336,5,5,5,True,Number of relational health risks- among children who have at least 2 valid responses from 4 items,Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,100,A2_MENTHEALTH,60.0,5,4,5,True,Adult 2 - Mental or Emotional Health (T1 T2 T3),Child and Family Health Measures – Family Health and Activities
+EXP-E1-01,100,MotherMH_23,60.333333333333336,5,5,5,True,Indicator 6.2: Mental health status of child’s mother,Child and Family Health Measures – Family Health and Activities
+EXP-E1-01,100,HCABILITY,61.666666666666664,5,3,5,True,Health Affected Ability - How Often (T1 T2 T3),"Child and Family Health Measures– Physical, Oral Health and Functional Status"
+EXP-E1-01,100,K6Q15,63.333333333333336,5,5,5,True,Special Education Plan (T1 T2 T3),Child and Family Health Measures– Community and School Activities
+EXP-E1-01,100,STRENGTHS,64.33333333333333,5,4,5,True,Facing Problems - How Often Draw on Strengths (T1 T2 T3),Child and Family Health Measures – Family Health and Activities
+EXP-E1-01,100,TOTCSHCN,64.33333333333333,5,4,5,True,Count of Children with Special Health Care Needs in Household (S1),Child and Family Health Measures - Child and Family Demographics
+EXP-E1-01,100,RelHlthRisk2more_23,67.0,5,3,5,True,"Children who experience 2 or more relational health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,100,ACE2more_23,69.66666666666667,5,5,5,True,"Indicator 6.13: Children experienced two or more adverse childhood experiences, of 10 items asked about",Title V Maternal and Child Health Service Block Grant Measures– National Outcome Measures
+EXP-E1-01,100,SpEdAge_23,70.0,5,5,5,True,"Indicator 5.1a: Age started special education or early intervention plan, age 1-17 years",Child and Family Health Measures– Community and School Activities
+EXP-E1-01,100,anxiety_23,70.0,5,3,5,True,"Children who currently have anxiety problems, age 3-17 years",Title V Maternal and Child Health Service Block Grant Measures– National Outcome Measures
+EXP-E1-01,100,CSHCNExpanded_23,70.66666666666667,5,3,5,True,Children who meet the expanded criteria for special health care needs,Title V Maternal and Child Health Service Block Grant Measures– National Outcome Measures
+EXP-E1-01,100,C4Q04,78.0,5,3,5,True,Frustrated In Efforts to Get Service (T1 T2 T3),Child and Family Health Measures–Health Care Access and Activities
+EXP-E1-01,100,CtFamRes_23,81.0,5,4,5,True,Count of all of time and most of time responses,Child and Family Health Measures – Family Health and Activities
+EXP-E1-01,100,RelHlthRisk1more_23,86.0,3,5,5,True,"Children who experience 1 or more relational health risks from 4 risk components, among children who have at least 2 valid responses from 4 items",Child and Family Health Measures– Whole Child Risk Index
+EXP-E1-01,100,ARRANGEHC,92.66666666666667,5,4,5,True,Hours Spent Arranging Health Medical Care (T1 T2 T3),Child and Family Health Measures–Health Care Access and Activities
+EXP-E1-01,100,SC_K2Q10,95.66666666666667,5,4,5,True,SC Needs or Uses Medication Currently (S1),"Child and Family Health Measures– Physical, Oral Health and Functional Status"
