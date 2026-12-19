@@ -34,3 +34,10 @@ Owner: Halil (K3)
 
 The existing scripts and shared configuration were used.
 No changes were made to the raw dataset.
+
+## Additional Tasks
+
+- Updated the dataset figures in ADR-001.
+- Completed the experiment design document based on ADR-003 and ADR-004.
+- Corrected the formatting of the assigned AI usage log entries.
+- Prepared a 23-slide presentation skeleton with reserved areas for experimental results.
