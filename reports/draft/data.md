@@ -2,104 +2,101 @@
 
 ## 1. Dataset Description
 
-The dataset used in this project is derived from the 2023 National Survey of Children's Health (NSCH). The provided dataset contains 1,978 child records and 811 columns.
+The dataset used in this project is derived from the 2023 National Survey of Children's Health (NSCH). The provided dataset contains 32,934 child records and 155 columns.
 
-The dataset includes demographic characteristics, physical and mental health information, family characteristics, socioeconomic conditions, healthcare access and environmental factors.
+The dataset includes physical and mental health information, family characteristics, healthcare access, and social and environmental risk factors.
+
+The current dataset was provided by the course instructor on December 16, 2026. Unnecessary variables had already been removed by the instructor before the dataset was provided for feature selection.
 
 The target variable is `flourishing_all4`.
 
 ### Target Distribution
 
-The supplied binary target is used as recorded in the raw file; it is not
-recomputed from the excluded flourishing items.
+The supplied binary target is used as recorded in the raw file; it is not recomputed from the original flourishing items.
 
 | Target value | Records |   Share |
 | ------------ | ------: | ------: |
-| 0            |    1064 |  53.79% |
-| 1            |     914 |  46.21% |
-| Total        |    1978 | 100.00% |
+| 0            |   13944 |  42.34% |
+| 1            |   18990 |  57.66% |
+| Total        |   32934 | 100.00% |
 
 ### Dataset Version and Fixed Folds
 
-The verified input is `data/raw/nsch_2023_ml_ready_full.csv`. Its source, byte size,
-shape, and SHA256 are recorded in `data/metadata/dataset_version.md`.
-The CSV contains 1,978 records and 811 columns and is
-3,669,985 bytes long. Its SHA256 is:
+The verified input is `data/raw/nsch_2023_ml_ready_strict.csv`. Its source, byte size, shape, and SHA256 are recorded in `data/metadata/dataset_version.md`.
+
+The CSV contains 32,934 records and 155 columns and is 10,833,168 bytes long. Its SHA256 is:
 
 ```text
-2d8de6763029f053e8625bbd7770e3d8a5f389bd0a58de0b87e836b1cb838448
+36bf8bfc0fc020435106f2d718cb7e5262c26fba12827854fd6228042adc4eab
 ```
 
-The exact Census release underlying the course-provided file has not been
-established; the version record documents this provenance limitation.
+This dataset represents version 2 of the project data. The earlier dataset containing 1,978 records and 811 columns, together with its experimental results, has been archived in `archive/v1_1978x811`.
 
-Evaluation uses the existing stratified 5-fold assignment in
-`data/metadata/folds.csv`, generated with seed 42. Each child occurs
-in exactly one held-out fold. Assignments are joined by `child_id`,
-not by row position, and the frozen file is reused across experiments.
+The exact Census release underlying the course-provided file has not been established; the version record documents this provenance limitation.
+
+Evaluation uses the existing stratified 5-fold assignment in `data/metadata/folds.csv`, generated with seed 42. Each child occurs in exactly one held-out fold. Assignments are joined by `child_id`, not by row position, and the frozen file is reused across experiments.
 
 | Fold | Records | Target 0 | Target 1 |
 | ---- | ------: | -------: | -------: |
-| 0    |     396 |      213 |      183 |
-| 1    |     396 |      213 |      183 |
-| 2    |     396 |      213 |      183 |
-| 3    |     395 |      213 |      182 |
-| 4    |     395 |      212 |      183 |
+| 0    |    6587 |     2789 |     3798 |
+| 1    |    6587 |     2789 |     3798 |
+| 2    |    6587 |     2789 |     3798 |
+| 3    |    6587 |     2789 |     3798 |
+| 4    |    6586 |     2788 |     3798 |
 
 The frozen fold file has the following SHA256:
 
 ```text
-837e9aac67f49ff8186d821abfec37177ed5a745413c40769c4d85854206f5db
+6d646d3f51edeb8632c3d3eb2082adf22b6adeb28f4ed3ce7d9da4e846bb316d
 ```
 
 ## 2. Feature Selection
 
-A total of 33 columns were excluded according to the project's exclusion table. These exclusions include identifiers, survey-related variables, constant variables and variables identified as potential sources of target leakage.
+A total of 23 columns were excluded according to the project's exclusion table. These exclusions include identifiers, survey-related variables, the target variable and duplicate or redundant variables.
 
-After applying the exclusion list, 778 features remained available for modeling.
+After applying the exclusion list, 132 features remained available for modeling.
 
 | Dataset characteristic     | Value |
 | -------------------------- | ----: |
-| Number of records          |  1978 |
-| Original number of columns |   811 |
-| Excluded columns           |    33 |
-| Available features         |   778 |
-| Continuous features        |    48 |
-| Categorical features       |   730 |
+| Number of records          | 32934 |
+| Original number of columns |   155 |
+| Excluded columns           |    23 |
+| Available features         |   132 |
+| Continuous features        |    11 |
+| Categorical features       |   121 |
 
-### Excluded Columns and Leakage Evidence
+### Excluded Columns
 
-The complete excluded set below is taken from
-`data/metadata/exclusion_table.csv`; detailed reasons and sources remain in
-that table and ADR-002. `child_id` is an identifier, and `YEAR` is constant
-at 2023 throughout this file.
+The complete excluded set below follows `data/metadata/exclusion_table.csv`. Detailed reasons and sources are documented in that table and ADR-002.
 
-- **Administrative / survey design (4)**: `FIPSST`, `FWC`, `STRATUM`, `YEAR`.
+- **Administrative / survey design (3)**: `FIPSST`, `FWC`, `STRATUM`.
 - **Identifier (1)**: `child_id`.
 - **Target (1)**: `flourishing_all4`.
-- **Leakage candidate excluded by ADR-002 (1)**: `ASDDrType_23`.
-- **Target-derived variables (26)**: `K6Q70_R`, `K6Q71_R`, `K6Q72_R`, `K6Q73_R`, `K7Q82_R`, `K7Q83_R`, `K7Q84_R`, `K7Q85_R`, `SchlEngage_23`, `cares_23`, `curious0to5_23`, `curious6to17_23`, `finishes_23`, `flourish6mto17_23`, `flrish0to5_23`, `flrish6to17_23`, `flrsh0to5ct`, `flrsh6to17ct`, `homework_23`, `nomFlrish6mto5_23`, `nomFlrish6to17CSHCN_23`, `nomFlrish6to17_23`, `resil0to5_23`, `resil6to17_23`, `smile_23`, `tender_23`.
+- **Duplicate or redundant variables (18)**: `MAKEFRIEND`, `DiffMem_23`, `ADHDSevInd_23`, `ADHD_23`, `SC_CSHCN`, `argue_23`, `MentHCare_23`, `BULLIED_R`, `bully_23`, `PickyEat_23`, `AutismSev_23`, `SCREENTIME`, `LowInterest_23`, `autism_23`, `npmCareCoorR_23`, `CareCoorR_23`, `K7Q02R_R`, `ACEincome_23`.
 
-The raw-data scan in `results/tables/leakage_scan.csv` found the following
-pure groups for `ASDDrType_23`, using a minimum group size of 30:
+Exclusions and feature selection decisions are based on the current dataset version.
 
-| Raw value | Records | Target mean |
-| --------- | ------: | ----------: |
-| 3         |     530 |         0.0 |
-| 4         |     187 |         0.0 |
-| 5         |     139 |         0.0 |
-| 99        |      30 |         0.0 |
-
-Together, these groups contain 886 children, all with target 0. This observed association was used as evidence for the ADR-002 exclusion;
-it is not a causal finding or proof that every possible source of leakage
-has been eliminated. The scan uses raw values, so the row for 99 describes
-an observed raw response code rather than an imputed value.
+The exclusion process reduces redundancy in the feature set and prevents the target variable and administrative identifiers from being used as predictors. However, eliminating these columns does not establish that every possible source of data leakage has been removed.
 
 ## 3. Feature Classification
 
 Features were classified into two groups: continuous and categorical.
 
-Continuous features include numerical measurements, durations, ages and actual counts. Examples include HEIGHT, WEIGHT, BIRTHWT_OZ_S and FPL_I1–FPL_I6.
+Continuous features include numerical counts and quantitative indicators. Examples include `MedRiskct_23`, `CondCnt_23`, `WCRIdomains_23`, `TOTCSHCN` and `ACEct_23`.
+
+The complete set of 11 continuous features is:
+
+- `MedRiskct_23`
+- `CondCnt_23`
+- `WCRIdomains_23`
+- `cntdiff`
+- `TOTCSHCN`
+- `RelRiskct_23`
+- `TOTNONSHCN`
+- `ACEct_23`
+- `CtFamRes_23`
+- `SocRiskct_23`
+- `ACE6ct3`
 
 Categorical features include binary responses, nominal categories, ordinal response scales and grouped numerical responses.
 
@@ -111,68 +108,50 @@ The results are stored in `data/metadata/feature_types.csv`.
 
 The dataset contains missing values and special survey response codes. These codes have different meanings and must be distinguished from valid numerical measurements.
 
-| Code | Meaning                        |
-| ---- | ------------------------------ |
-| 90   | Not in universe                |
-| 95   | Logical skip                   |
-| 96   | Suppressed for confidentiality |
-| 99   | No valid response              |
+| Code | Meaning                        | Full dataset count | Model features count |
+| ---- | ------------------------------ | -----------------: | -------------------: |
+| 90   | Not in universe                |                  0 |                    0 |
+| 95   | Logical skip                   |              40760 |                40760 |
+| 96   | Suppressed for confidentiality |              31242 |                31242 |
+| 99   | No valid response              |              44231 |                40905 |
 
-According to the current project configuration, codes 90, 95 and 96 are represented by -1, while code 99 is converted to NaN when it represents an invalid response.
+According to the current project configuration, codes 90, 95 and 96 are represented by -1, while code 99 is converted to NaN.
 
-FPL_I1–FPL_I6 and BIRTHWT_OZ_S are exempt from the relevant global special-code transformations because these numerical values can represent valid measurements.
+The measurements requiring special-code exemptions in version 1 are not present in version 2. Therefore, no column-specific exemptions are required for the current dataset.
 
 Missing-value handling follows ADR-002 and the shared preprocessing configuration.
 
 ### Missing Value Analysis
 
-Missing values and not-applicable responses were analyzed separately using `data_profile.csv`.
+Missing values and not-applicable responses were analyzed separately using `data/metadata/data_profile.csv`.
 
-| Criterion                      | Full dataset | Model features |
-| ------------------------------ | -----------: | -------------: |
-| Total columns                  |          811 |            778 |
-| Missing rate above 50%         |            0 |              0 |
-| Not-applicable rate above 50%  |          182 |            172 |
-| Combined rate above 50%        |          182 |            172 |
-| Combined rate above 90%        |           10 |             10 |
-| Maximum missing rate           |       30.33% |         30.33% |
-| Columns without missing values |          100 |             94 |
-| Completely missing columns     |            0 |              0 |
+| Criterion                           | Full dataset | Model features |
+| ----------------------------------- | -----------: | -------------: |
+| Total columns                       |          155 |            132 |
+| True missing cells                  |        44231 |          40905 |
+| Cells mapped to -1                  |        72002 |          72002 |
+| Missing rate above 50%              |            0 |              0 |
+| Blank or whitespace-only text cells |            0 |              0 |
 
-The variable nomObesity6to17_23 contains 74 blank
-text cells. After accounting for these cells,
-the number of columns without missing values
-is 100 in the full dataset and 94 after
-feature exclusion.
-Before feature exclusion, 182 columns have a combined missing and not-applicable response rate above 50%. After excluding 33 columns, this number decreases to 172.
+After excluding 23 columns, the number of true missing cells decreases from 44,231 to 40,905.
 
-Not-applicable responses are distinguished from ordinary missing values because some survey questions are applicable only to specific groups of respondents.
+Not-applicable responses are distinguished from ordinary missing values because some survey questions are applicable only to specific groups of respondents. Suppressed responses (code 96) are also mapped to -1 according to the project configuration.
 
-These statistics are based on the current mapped data profile rather than the raw numerical response codes.
+These statistics are based on the current mapped data profile rather than treating the original numerical response codes as ordinary measurements.
 
 ### Fold-Specific Missing-Value Handling
 
-`prepare_features` converts numeric text and blank strings, applies the
-shared special-code rules, and removes the excluded columns. The resulting
-778-feature table contains 13,492 missing cells
-before imputation. In particular, the 74 blank text cells are converted to
-NaN rather than treated as valid responses.
+`prepare_features` converts numeric text and blank strings, applies the shared special-code rules, and removes the excluded columns. The resulting 132-feature table contains 40,905 missing cells before imputation.
 
-For classification and feature selection, imputation is fitted separately
-on the training rows of each fold: medians are used for continuous variables
-and the most frequent valid response is used for categorical variables.
-The `-1` values are preserved and excluded from the calculation of these
-statistics. If a training column has no valid observed answers, the shared
-imputer uses `-1` as its fallback. The fitted training statistics are then
-applied to the held-out rows. Scaling is also fitted on training rows only.
+For classification and feature selection, imputation is fitted separately on the training rows of each fold: medians are used for continuous variables and the most frequent valid response is used for categorical variables.
 
-The Excel export contains prepared data before imputation or scaling, so
-missing cells remain blank. No whole-dataset median or mode is used to
-prepare this delivery file.
+The `-1` values are preserved and excluded from the calculation of these statistics. If a training column has no valid observed answers, the shared imputer uses `-1` as its fallback. The fitted training statistics are then applied to the held-out rows. Scaling is also fitted on training rows only.
+
+The Excel export is designed to contain prepared data before imputation or scaling, so missing cells remain blank. No whole-dataset median or mode is used to prepare this delivery file.
 
 ## 5. Data Dictionary
 
-A data dictionary was prepared to document the 778 available features.
+A data dictionary was prepared to document the 132 available features.
 
 The dictionary contains the following fields:
 
@@ -189,60 +168,37 @@ The dictionary is stored in `data/metadata/data_dictionary.csv`.
 
 ## 6. Data Validation
 
-The feature metadata and data dictionary were checked for structural consistency.
+The dataset was loaded and checked using the shared data layer. The generated data profile and fixed fold assignments were examined to verify the current dataset structure.
 
-The verified raw file contains 0 fully duplicate
-rows. All 1,978 child identifiers are unique and non-missing. Dictionary
-codes and types were also compared with the 778 eligible features;
-these structural checks do not establish that every source description is
-substantively correct.
+| Validation criterion                      | Result      |
+| ----------------------------------------- | ----------- |
+| Raw dataset shape                         | 32934 x 155 |
+| Fully duplicate rows                      | 0           |
+| Available features                        | 132         |
+| Continuous features                       | 11          |
+| Categorical features                      | 121         |
+| Records represented in fixed folds        | 32934       |
+| Number of fixed folds                     | 5           |
+| Columns with over 50% true missing values | 0           |
 
-| Validation criterion     | Result         |
-| ------------------------ | -------------- |
-| Feature coverage         | 778/778        |
-| Duplicate feature names  | 0              |
-| Missing features         | 0              |
-| Unexpected features      | 0              |
-| Feature type mismatches  | 0              |
-| Empty metadata cells     | 0              |
-| Feature validation tests | 3/3 passed     |
-| Full project tests       | 141/141 passed |
-| Ruff checks              | Passed         |
+Structural checks do not establish that every source description is substantively correct.
 
-The test counts in the table above describe the earlier metadata-validation
-stage. Revision-specific execution results are recorded in the work logs
-and GitHub Actions; the table is not a current full-suite test count.
+Revision-specific automated test results are recorded in the project work logs and GitHub Actions.
 
-## 7. Additional Training Data
+## 7. Limitations
 
-Approximately 32,000 additional child records are planned to be used as training data.
-
-The existing feature metadata can be reused if the additional records have compatible variable definitions, response codes and column structures.
-
-The additional training records must remain separate from the independent test dataset.
-
-This section describes a prospective plan. At the reviewed repository
-revision, the verified raw input available for these analyses is the
-1,978-record course file; an additional training dataset has not been
-verified as part of this data review.
-
-## 8. Limitations
-
-Structural validation and automated project tests were completed successfully. The dictionary's response-code summaries and domain assignments have been completed using observed data and thematic classification. This completion does not imply that every definition has been verified against an official source.
+The dictionary's response-code summaries and domain assignments have been completed using observed data and thematic classification. This completion does not imply that every definition has been verified against an official source.
 
 These uncertainties are explicitly indicated in the metadata files.
 
 Successful metadata validation does not guarantee model accuracy or generalization performance.
 
-The sample contains 1,835 children with `SC_CSHCN = 1`
-(92.77% of all records), indicating a strong concentration
-of children flagged by the special-health-care-needs screener. This count
-was checked directly in the course-provided CSV. Consequently, unweighted
-sample findings should not be presented as population estimates or assumed
-to generalize to all children. The survey weight `FWC` is excluded from the
-predictor set under ADR-002; these predictive analyses are not a substitute
-for a survey-weighted population analysis.
+The sample contains 10,205 children with `SC_CSHCN = 1` (30.99% of all records), indicating that a substantial proportion of the sample consists of children flagged by the special-health-care-needs screener. This count was checked directly in the course-provided CSV.
 
-The completed dictionary still distinguishes observed-code summaries and
-thematically assigned domains from source-verified definitions. In
-particular, the exact source definition of `hrsareg` remains unconfirmed.
+Consequently, unweighted sample findings should not be presented as population estimates or assumed to generalize to all children. The survey weight `FWC` is excluded from the predictor set under ADR-002; these predictive analyses are not a substitute for a survey-weighted population analysis.
+
+The current dataset does not contain direct age, gender, race or income variables. The dataset version record reports that all 1,263 children matched exactly with version 1 belonged to the questionnaire forms for ages 6-17. This suggests that the dataset may represent this age range, but the age range cannot be confirmed directly from the current file.
+
+The instructor removed unnecessary variables before providing the current dataset. As documented in the dataset version record, the ordering of variables shows a strong correspondence with their association with the target (Cramer's V rank agreement of 0.996). This suggests that the initial feature filtering may have been informed by the target. The original filtering procedure is unknown, so the possible influence of this earlier selection on evaluation results must be acknowledged.
+
+The U.S. Census Bureau re-released the 2023 NSCH topical files in December 2025 following a correction involving the `K4Q01` variable. The underlying Census release used to create the course-provided dataset is unknown.
