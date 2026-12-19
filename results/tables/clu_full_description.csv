@@ -1,0 +1,31 @@
+algorithm,variable,description,statistic,cluster_0,cluster_1
+kmeans,CSHCN_23,Special health care needs,percent_yes,11.736105620997707,94.76165531691986
+kmeans,K2Q31A,"ADD/ADHD, ever diagnosed",percent_yes,4.542010607329425,53.64473684210526
+kmeans,K2Q33A,"Anxiety, ever diagnosed",percent_yes,7.22493936140602,56.80052666227781
+kmeans,K2Q34A,"Behavior problems, ever diagnosed",percent_yes,2.048335974643423,41.00983606557377
+kmeans,K2Q30A,"Learning disability, ever diagnosed",percent_yes,2.596680695624553,33.98185881425003
+kmeans,K2Q32A,"Depression, ever diagnosed",percent_yes,1.9029079930081043,30.643889618922472
+kmeans,K6Q15,"Special education plan, ever",percent_yes,9.431119920713577,51.37121112714867
+kmeans,CondCnt_23,Current health conditions (of 24),mean,0.5255751442801803,3.4897852278679937
+kmeans,cntdiff,Functional difficulties (of 12),mean,0.1817857990976015,1.3926042486231314
+kmeans,ACEct_23,Adverse childhood experiences (of 10),mean,0.6124151696606787,1.7441676551996836
+ward,CSHCN_23,Special health care needs,percent_yes,96.16892373485389,17.597540443598565
+ward,K2Q31A,"ADD/ADHD, ever diagnosed",percent_yes,68.5132237312366,5.103208891842989
+ward,K2Q33A,"Anxiety, ever diagnosed",percent_yes,57.621350528389755,10.728618239387357
+ward,K2Q34A,"Behavior problems, ever diagnosed",percent_yes,49.67880085653105,3.15468984996882
+ward,K2Q30A,"Learning disability, ever diagnosed",percent_yes,41.13754247898408,3.4519520623483566
+ward,K2Q32A,"Depression, ever diagnosed",percent_yes,34.75696926375983,3.1854631060104466
+ward,K6Q15,"Special education plan, ever",percent_yes,58.92538379150304,10.985905153428277
+ward,CondCnt_23,Current health conditions (of 24),mean,3.9755880256593015,0.6453773515848035
+ward,cntdiff,Functional difficulties (of 12),mean,1.4691402069211559,0.25569889320530675
+ward,ACEct_23,Adverse childhood experiences (of 10),mean,1.7791718946047679,0.6891861926232538
+gmm,CSHCN_23,Special health care needs,percent_yes,65.36712150747239,6.03154640255725
+gmm,K2Q31A,"ADD/ADHD, ever diagnosed",percent_yes,37.93454545454546,0.0
+gmm,K2Q33A,"Anxiety, ever diagnosed",percent_yes,44.51463007333188,0.0
+gmm,K2Q34A,"Behavior problems, ever diagnosed",percent_yes,26.392409647280363,0.0
+gmm,K2Q30A,"Learning disability, ever diagnosed",percent_yes,23.51873366250363,0.0
+gmm,K2Q32A,"Depression, ever diagnosed",percent_yes,20.387293298520454,0.0
+gmm,K6Q15,"Special education plan, ever",percent_yes,41.62263877831656,2.853539334699669
+gmm,CondCnt_23,Current health conditions (of 24),mean,2.4390296729478016,0.32285280092228685
+gmm,cntdiff,Functional difficulties (of 12),mean,0.9136534567544113,0.1352811582039446
+gmm,ACEct_23,Adverse childhood experiences (of 10),mean,1.32675933338185,0.5473645215918713
