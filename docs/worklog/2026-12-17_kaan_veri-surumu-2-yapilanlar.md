@@ -134,4 +134,7 @@ Kaan'ın kontrol ettiği çıktılar:
 
 ## 12. Commit bilgisi
 
-Commit: (commit sonrası eklenecek)
+- Arşiv: `951e110`, "chore: archive all work done on the old data set (1978 x 811)", 17 Aralık 2026 22:07.
+- Yeni veri: `2d947b5`, "feat: switch to data version 2 (32,934 children, 132 valid features)", 17 Aralık 2026 22:07.
+- Eski hâlin etiketi: `v1-eski-veri` (`3a3f7d8`).
+- Beklenen iki test hatası Osman'ın `a691f22` commit'iyle düzeldi; CI yeşil.
