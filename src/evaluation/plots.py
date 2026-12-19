@@ -2,6 +2,8 @@
 
 - ROC: tam kümede ortalama AUC'si en yüksek 5 model (Dummy hariç), tek grafikte.
 - Confusion matrix: en iyi modelin (cls_full.csv ``best``) 5 fold'un test satırlarının toplamı.
+- Öğrenme eğrisi (EXP-BASE-CLS-03, sampling ek analizi): eğitim örneklemi büyüklüğüne göre AUC ve
+  F1; tablo varsa üretilir.
 - Metrik - k: en iyi modelin AUC ve F1'i, her teknik için k = 10, 25, 50, 100; tam küme değeri ve
   ADR-003 karşılaştırma bandı (tam küme - 0,02) ile.
 
@@ -252,4 +254,69 @@ def classification_figures(cfg: dict) -> list[Path]:
         f"cls_confusion_{best}",
     )
     written += save(plot_metric_vs_k(rq1, full, best, n_features), out, "rq1_metric_vs_k")
+    written += learning_curve_figures(cfg)
     return written
+
+
+def plot_learning_curve(table: pd.DataFrame) -> Figure:
+    """AUC and F1 against the number of training children (log scale), one line per model.
+
+    Bars show ± one standard deviation over the 5 folds; a ring marks the smallest sample whose
+    AUC is within the ADR-003 distance of the full training fold (``smallest_sufficient``).
+    """
+    models = list(dict.fromkeys(table["model"]))
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    for ax, metric in zip(axes, ["AUC", "F1"], strict=True):
+        for color, model in zip(SERIES, models, strict=False):
+            part = table[table["model"] == model].sort_values("n_train_mean")
+            ax.errorbar(
+                part["n_train_mean"],
+                part[f"{metric}_mean"],
+                yerr=part[f"{metric}_std"],
+                color=color,
+                marker="o",
+                markersize=6,
+                capsize=3,
+                elinewidth=1,
+                label=model,
+            )
+            if metric == "AUC" and "smallest_sufficient" in part:
+                ring = part[part["smallest_sufficient"]]
+                ax.scatter(
+                    ring["n_train_mean"],
+                    ring["AUC_mean"],
+                    s=160,
+                    facecolors="none",
+                    edgecolors=color,
+                    linewidths=1.5,
+                    zorder=3,
+                )
+        ax.set_xscale("log")
+        ticks = sorted(table["n_train_mean"].round().astype(int).unique())
+        ax.set_xticks(ticks, [f"{tick:,}" for tick in ticks])
+        ax.minorticks_off()
+        ax.set_xlabel("Training children per fold (log scale)")
+        ax.set_ylabel(f"Mean {metric} (5 test folds)")
+        ax.set_title(metric)
+    axes[0].legend(loc="lower right", fontsize=9)
+    fig.suptitle(
+        "Learning curve: stratified training samples, full test folds "
+        "(ring = smallest sample within 0.01 AUC of the full fold)",
+        fontsize=10,
+        color=TEXT_PRIMARY,
+    )
+    fig.tight_layout()
+    return fig
+
+
+def learning_curve_figures(cfg: dict) -> list[Path]:
+    """cls_learning_curve.svg/.png from results/tables/cls_learning_curve.csv, if it exists."""
+    path = Path(cfg["paths"]["results_tables"]) / "cls_learning_curve.csv"
+    if not path.exists():
+        return []
+    apply_style()
+    return save(
+        plot_learning_curve(pd.read_csv(path)),
+        cfg["paths"]["results_figures"],
+        "cls_learning_curve",
+    )

@@ -1,0 +1,20 @@
+# Sampling in the training folds (additional analysis, ADR-003 "Sampling (ek analiz)").
+# Owner: K2 (Osman) | Date: 2026-12-19
+#
+# Sampling touches ONLY the training rows of each fold; the test fold is always complete.
+# Folds and seed come from base.yaml (data/metadata/folds.csv, seed 42). These experiments do not
+# change the best model, the RQ1 verdict, clustering or Extension 1.
+
+# EXP-BASE-CLS-02: random undersampling of the majority class (1 = flourishing) in every training
+# fold, so both classes have the same number of children. 11 models + Dummy, all valid features.
+balanced:
+  method: undersample
+
+# EXP-BASE-CLS-03: learning curve. Stratified subsamples of every training fold (class shares kept),
+# nested (a smaller sample is part of the larger one), plus the full training fold.
+learning_curve:
+  sizes: [1000, 2500, 5000, 10000]
+  models: [LogisticRegression, RandomForest, GradientBoosting]
+  # Reading rule, fixed before the experiment (ADR-003): the smallest sample whose mean AUC is
+  # within this distance of the AUC with the full training fold (same model) counts as enough.
+  sufficient_auc_gap: 0.01

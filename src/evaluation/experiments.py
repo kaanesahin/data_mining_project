@@ -8,12 +8,20 @@ hükmü -> results/tables/cls_rq1.csv, rq1_verdict.csv, rq1_answer.csv. Repoya g
 (results/raw/EXP-RQ1-CLS-01_oof.csv) yalnızca tam kümedeki en iyi modelin tahminlerini tutar; bütün
 modellerinki (veri sürümü 2'de ~270 MB, GitHub sınırı 100 MB) data/processed'a yazılır, git izlemez.
 
+Ek analiz, sampling (ADR-003 "Sampling (ek analiz)"; en iyi model seçimine ve RQ1 hükmüne girmez):
+EXP-BASE-CLS-02: her eğitim fold'unda çoğunluk sınıfı azaltılır (random undersampling), 11 model +
+Dummy -> results/tables/cls_balanced.csv, cls_balanced_vs_full.csv.
+EXP-BASE-CLS-03: öğrenme eğrisi; eğitim fold'undan iç içe, sınıf oranı korunan 1000, 2500, 5000,
+10000 çocuk ve fold'un tamamı, 3 model -> results/tables/cls_learning_curve.csv ve şekli.
+
 Çalıştırma: python -m scripts.run_rq1 --exp EXP-RQ1-SEL-01
             python -m scripts.run_baseline --exp EXP-BASE-CLS-01
             python -m scripts.run_rq1 --exp EXP-RQ1-CLS-01
+            python -m scripts.run_baseline --exp EXP-BASE-CLS-02
+            python -m scripts.run_baseline --exp EXP-BASE-CLS-03
 Önce kod commit edilmiş olmalı; registry, commit edilmemiş değişiklik varsa deneyi başlatmaz.
 
-Sahip: K2 (Osman) | Tarih: 14 Aralık 2026 | Güncelleme: 18 Aralık 2026 (veri sürümü 2)
+Sahip: K2 (Osman) | Tarih: 14 Aralık 2026 | Güncelleme: 18 Aralık 2026 (veri sürümü 2), 19 Aralık 2026 (sampling)
 """
 
 import warnings
@@ -32,8 +40,11 @@ from src.evaluation.cv_runner import (
     summarize,
     write_results,
 )
+from src.evaluation.metrics import METRIC_NAMES
 from src.evaluation.models import build_models
+from src.evaluation.plots import learning_curve_figures
 from src.evaluation.registry import DONE, FAILED, finish_run, start_run
+from src.evaluation.sampling import DEFAULT_SAMPLING_CONFIG, load_sampling_settings, make_sampler
 from src.rq1.consensus import consensus_sets, write_consensus_sets
 from src.rq1.selection import (
     DEFAULT_RQ1_CONFIG,
@@ -283,3 +294,149 @@ def run_rq1_classification(exp_id: str) -> dict[str, pd.DataFrame]:
         cfg["paths"].get("rq1_config", DEFAULT_RQ1_CONFIG),
     ]
     return _official(exp_id, RQ1_CLS_SCOPE, cfg, config_paths, len(X), paths, work)
+
+
+# ----------------------------------------------------------- sampling (additional analysis)
+
+BALANCED_SCOPE = "class balance: random undersampling of every training fold, 11 models + Dummy"
+CURVE_SCOPE = "learning curve: nested stratified training subsamples, 3 models"
+SAMPLING_CONFIG = DEFAULT_SAMPLING_CONFIG
+SAMPLING_METRICS = ["CA", "Precision", "Recall", "Specificity", "NPV", "F1", "GPS", "AUC"]
+FULL_TRAINING_FOLD = "full"
+
+
+def auc_alerts(summary: pd.DataFrame) -> list[str]:
+    """Leakage alert only; the Dummy CA check does not apply to resampled training folds."""
+    high = summary[summary["AUC_mean"] > AUC_ALERT]
+    return [
+        f"{row.model} has AUC {row.AUC_mean:.4f} > {AUC_ALERT}: possible leakage, STOP and tell "
+        "the group."
+        for row in high.itertuples()
+    ]
+
+
+def balanced_vs_full(balanced: pd.DataFrame, full: pd.DataFrame) -> pd.DataFrame:
+    """Per model: mean metric with undersampling minus EXP-BASE-CLS-01 (positive = higher)."""
+    left = balanced.set_index("model")
+    right = full.set_index("model")
+    models = [name for name in left.index if name in right.index]
+    rows = []
+    for name in models:
+        row = {"model": name}
+        for metric in SAMPLING_METRICS:
+            row[f"{metric}_diff"] = (
+                left.loc[name, f"{metric}_mean"] - right.loc[name, f"{metric}_mean"]
+            )
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def run_balanced_classification(exp_id: str) -> dict[str, pd.DataFrame]:
+    """EXP-BASE-CLS-02: 11 models + Dummy, majority class undersampled in every training fold.
+
+    Needs results/tables/cls_full.csv (EXP-BASE-CLS-01) for the comparison table.
+    """
+    cfg = load_config(BASE_CONFIG)
+    settings = load_sampling_settings(cfg)
+    raw, X, y, folds = _data(cfg)
+    tables_dir = Path(cfg["paths"]["results_tables"])
+    summary_path = tables_dir / "cls_balanced.csv"
+    full = pd.read_csv(tables_dir / "cls_full.csv")
+    sampler = make_sampler(settings["balanced"]["method"], cfg["seed"])
+
+    def work() -> dict[str, pd.DataFrame]:
+        metrics, oof = run_cv(
+            X,
+            y,
+            folds,
+            cfg,
+            exp_id,
+            build_models(cfg),
+            ids=raw[cfg["id_column"]],
+            train_sampler=sampler,
+        )
+        write_results(metrics, oof, cfg, exp_id)
+        summary = summarize(metrics)
+        summary.insert(
+            2, "n_train_mean", metrics.groupby("model", sort=False)["n_train"].mean().values
+        )
+        _write(_with_key(summary, {"exp_id": exp_id}), summary_path)
+        diff = balanced_vs_full(summary, full)
+        _write(_with_key(diff, {"exp_id": exp_id}), tables_dir / "cls_balanced_vs_full.csv")
+        for message in auc_alerts(summary):
+            warnings.warn(message, UserWarning, stacklevel=2)
+        return {"summary": summary, "diff": diff, "metrics": metrics, "oof": oof}
+
+    folder = Path(cfg["paths"]["results_raw"])
+    paths = {"metrics": summary_path, "output": folder / f"{exp_id}_oof.csv"}
+    config_paths = [BASE_CONFIG, cfg["paths"]["models_config"], SAMPLING_CONFIG]
+    return _official(exp_id, BALANCED_SCOPE, cfg, config_paths, len(X), paths, work)
+
+
+def learning_curve_table(metrics: pd.DataFrame, gap: float) -> pd.DataFrame:
+    """Mean ± SD per model and training sample, with the reading rule of ADR-003.
+
+    ``auc_gap_to_full`` = AUC with the full training fold - AUC with the sample (same model).
+    ``sufficient``: the gap is at most ``gap``; ``smallest_sufficient`` marks the smallest such
+    sample of every model.
+    """
+    keys = ["model", "sample"]
+    grouped = metrics.groupby(keys, sort=False)
+    table = grouped[METRIC_NAMES].agg(["mean", "std"])
+    table.columns = [f"{metric}_{stat}" for metric, stat in table.columns]
+    table.insert(0, "n_train_mean", grouped["n_train"].mean())
+    table.insert(0, "n_folds", grouped["fold"].nunique())
+    table = table.reset_index()
+    full_auc = table[table["sample"] == FULL_TRAINING_FOLD].set_index("model")["AUC_mean"]
+    table["auc_gap_to_full"] = table["model"].map(full_auc) - table["AUC_mean"]
+    table["sufficient"] = table["auc_gap_to_full"] <= gap + 1e-12
+    table["smallest_sufficient"] = False
+    for _, part in table[table["sufficient"]].groupby("model", sort=False):
+        table.loc[part["n_train_mean"].idxmin(), "smallest_sufficient"] = True
+    return table
+
+
+def run_learning_curve(exp_id: str) -> dict[str, pd.DataFrame]:
+    """EXP-BASE-CLS-03: nested stratified samples of every training fold, 3 models.
+
+    Fold metrics go to results/raw/<exp_id>_fold_metrics.csv; out-of-fold predictions to
+    ``<processed_dir>/<exp_id>_oof.csv`` (not under version control).
+    """
+    cfg = load_config(BASE_CONFIG)
+    settings = load_sampling_settings(cfg)["learning_curve"]
+    raw, X, y, folds = _data(cfg)
+    all_models = build_models(cfg)
+    missing = [name for name in settings["models"] if name not in all_models]
+    if missing:
+        raise ValueError(f"Learning-curve models not in models.yaml: {missing}")
+    models = {name: all_models[name] for name in settings["models"]}
+    raw_dir = Path(cfg["paths"]["results_raw"])
+    processed_dir = Path(cfg["paths"].get("processed_dir", DEFAULT_PROCESSED_DIR))
+    table_path = Path(cfg["paths"]["results_tables"]) / "cls_learning_curve.csv"
+    samples = [*settings["sizes"], FULL_TRAINING_FOLD]
+
+    def work() -> dict[str, pd.DataFrame]:
+        metric_parts, oof_parts = [], []
+        for sample in samples:
+            sampler = None
+            if sample != FULL_TRAINING_FOLD:
+                sampler = make_sampler("stratified", cfg["seed"], size=int(sample))
+            metrics, oof = run_cv(
+                X, y, folds, cfg, exp_id, models, ids=raw[cfg["id_column"]], train_sampler=sampler
+            )
+            metric_parts.append(_with_key(metrics, {"sample": str(sample)}))
+            oof_parts.append(_with_key(oof, {"sample": str(sample)}))
+        metrics = pd.concat(metric_parts, ignore_index=True)
+        oof = pd.concat(oof_parts, ignore_index=True)
+        _write(metrics, raw_dir / f"{exp_id}_fold_metrics.csv")
+        _write(oof, processed_dir / f"{exp_id}_oof.csv")
+        table = learning_curve_table(metrics, settings["sufficient_auc_gap"])
+        _write(_with_key(table, {"exp_id": exp_id}), table_path)
+        learning_curve_figures(cfg)
+        for message in auc_alerts(table):
+            warnings.warn(message, UserWarning, stacklevel=2)
+        return {"summary": table, "metrics": metrics, "oof": oof}
+
+    paths = {"metrics": table_path, "output": raw_dir / f"{exp_id}_fold_metrics.csv"}
+    config_paths = [BASE_CONFIG, cfg["paths"]["models_config"], SAMPLING_CONFIG]
+    return _official(exp_id, CURVE_SCOPE, cfg, config_paths, len(X), paths, work)

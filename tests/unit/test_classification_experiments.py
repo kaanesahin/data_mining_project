@@ -60,6 +60,7 @@ def official(cfg, data, tmp_path, monkeypatch):
     local["paths"]["results_raw"] = str(tmp_path / "raw")
     local["paths"]["results_tables"] = str(tmp_path / "tables")
     local["paths"]["processed_dir"] = str(tmp_path / "processed")
+    local["paths"]["results_figures"] = str(tmp_path / "figures")
     settings = copy.deepcopy(load_rq1_settings(cfg))
     settings["k_values"] = [2, 4]
     settings["rf"]["n_estimators"] = 20
@@ -71,6 +72,15 @@ def official(cfg, data, tmp_path, monkeypatch):
     monkeypatch.setattr(experiments, "load_config", lambda path: local)
     monkeypatch.setattr(experiments, "_data", lambda cfg: (ids.to_frame(), X, y, folds))
     monkeypatch.setattr(experiments, "load_rq1_settings", lambda cfg: settings)
+    sampling = {
+        "balanced": {"method": "undersample"},
+        "learning_curve": {
+            "sizes": [40, 80],
+            "models": ["LogisticRegression"],
+            "sufficient_auc_gap": 0.01,
+        },
+    }
+    monkeypatch.setattr(experiments, "load_sampling_settings", lambda cfg: sampling)
     monkeypatch.setattr(experiments, "build_models", lambda cfg: models)
     monkeypatch.setattr("src.rq1.selection.preprocessor_for", scaler)
     monkeypatch.setattr("src.evaluation.cv_runner.preprocessor_for", scaler)
@@ -80,7 +90,7 @@ def official(cfg, data, tmp_path, monkeypatch):
 
 
 def test_experiments_are_registered():
-    assert "EXP-BASE-CLS-01" in BASELINE
+    assert {"EXP-BASE-CLS-01", "EXP-BASE-CLS-02", "EXP-BASE-CLS-03"} <= set(BASELINE)
     assert set(RQ1) >= {"EXP-RQ1-SEL-01", "EXP-RQ1-CLS-01"}
 
 
@@ -169,3 +179,68 @@ def test_selection_summary_counts():
     sets = pd.DataFrame({"technique": "mi", "k": 2, "source": ["min_folds", "mean_rank"]})
     row = selection_summary(log, sets).iloc[0]
     assert (row["n_rows"], row["n_distinct_features"], row["n_consensus_min_folds"]) == (4, 3, 1)
+
+
+def test_balanced_run_writes_tables_and_differences(official):
+    local, calls = official
+    BASELINE["EXP-BASE-CLS-01"]("EXP-BASE-CLS-01")
+    tables = BASELINE["EXP-BASE-CLS-02"]("EXP-BASE-CLS-02")
+    assert calls == ["started", "done", "started", "done"]
+    folder = Path(local["paths"]["results_tables"])
+    balanced = pd.read_csv(folder / "cls_balanced.csv")
+    assert balanced["model"].tolist() == ["LogisticRegression", "Dummy"]
+    # Undersampled training folds hold the minority class twice; the test folds stay complete.
+    metrics = tables["metrics"]
+    assert (metrics["n_train"] < 160).all() and (metrics["n_test"] == 40).all()
+    assert (metrics["n_train"] % 2 == 0).all()
+    diff = pd.read_csv(folder / "cls_balanced_vs_full.csv")
+    full = pd.read_csv(folder / "cls_full.csv").set_index("model")
+    for metric in experiments.SAMPLING_METRICS:
+        expected = balanced.set_index("model")[f"{metric}_mean"] - full[f"{metric}_mean"]
+        np.testing.assert_allclose(
+            diff.set_index("model")[f"{metric}_diff"], expected.loc[diff["model"]]
+        )
+    raw = Path(local["paths"]["results_raw"])
+    assert len(pd.read_csv(raw / "EXP-BASE-CLS-02_oof.csv")) == 2 * N_ROWS
+
+
+def test_learning_curve_run_writes_table_and_figure(official):
+    local, calls = official
+    BASELINE["EXP-BASE-CLS-03"]("EXP-BASE-CLS-03")
+    assert calls == ["started", "done"]
+    table = pd.read_csv(Path(local["paths"]["results_tables"]) / "cls_learning_curve.csv")
+    assert table["sample"].astype(str).tolist() == ["40", "80", "full"]
+    assert table["n_train_mean"].tolist() == [40, 80, 160]
+    assert table.loc[table["sample"].astype(str) == "full", "auc_gap_to_full"].item() == 0
+    assert table["smallest_sufficient"].sum() == 1
+    smallest = table[table["sufficient"]]["n_train_mean"].min()
+    assert table.loc[table["smallest_sufficient"], "n_train_mean"].item() == smallest
+    figures = Path(local["paths"]["results_figures"])
+    assert (figures / "cls_learning_curve.png").exists()
+    assert (Path(local["paths"]["processed_dir"]) / "EXP-BASE-CLS-03_oof.csv").exists()
+
+
+def test_learning_curve_table_reading_rule():
+    rows = []
+    for sample, n, auc in [
+        ("10", 10, 0.70),
+        ("20", 20, 0.791),
+        ("40", 40, 0.795),
+        ("full", 80, 0.80),
+    ]:
+        rows.append({"model": "M", "sample": sample, "fold": 0, "n_train": n, "AUC": auc})
+    metrics = pd.DataFrame(rows)
+    for name in experiments.METRIC_NAMES:
+        if name not in metrics:
+            metrics[name] = 0.5
+    table = experiments.learning_curve_table(metrics, gap=0.01)
+    assert table["sufficient"].tolist() == [False, True, True, True]
+    assert table.loc[table["smallest_sufficient"], "sample"].item() == "20"
+
+
+def test_auc_alerts_ignore_dummy_accuracy():
+    summary = pd.DataFrame(
+        {"model": ["LR", "Dummy"], "CA_mean": [0.7, 0.42], "AUC_mean": [0.95, 0.5]}
+    )
+    messages = experiments.auc_alerts(summary)
+    assert len(messages) == 1 and "LR" in messages[0]

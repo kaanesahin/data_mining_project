@@ -70,6 +70,7 @@ def run_cv(
     features_by_fold: dict[int, list[str]] | None = None,
     make_preprocessor: Callable | None = None,
     ids: pd.Series | None = None,
+    train_sampler: Callable | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Train and evaluate every model on the fixed folds.
 
@@ -89,13 +90,17 @@ def run_cv(
     exp_id : str
         Experiment id written to every output row.
     models : dict or None
-        ``{name: unfitted model}``; ``build_models(cfg)`` (12 + Dummy) when ``None``.
+        ``{name: unfitted model}``; ``build_models(cfg)`` (11 + Dummy) when ``None``.
     features_by_fold : dict or None
         ``{fold: [features]}`` for RQ1 subsets; all columns of ``X`` when ``None``.
     make_preprocessor : callable or None
         ``f(columns, cfg) -> transformer``; ``preprocessor_for`` when ``None``.
     ids : pandas.Series or None
         Row ids for the OOF table (e.g. ``raw[cfg["id_column"]]``); the index when ``None``.
+    train_sampler : callable or None
+        ``f(y_train, fold) -> row labels`` (``src/evaluation/sampling.py``). The preprocessor and
+        the models are then fitted only on the sampled training rows; the test fold is never
+        sampled. ``None`` uses every training row, exactly as before (EXP-BASE-CLS-01, RQ1).
 
     Returns
     -------
@@ -114,6 +119,11 @@ def run_cv(
     for fold in sorted(folds.unique()):
         train = (folds != fold).to_numpy()
         test = ~train
+        if train_sampler is not None:
+            sampled = pd.Index(train_sampler(y.loc[train], int(fold)))
+            if not sampled.isin(X.index[train]).all():
+                raise ValueError("train_sampler returned rows outside the training fold.")
+            train = X.index.isin(sampled)
         columns = list(X.columns) if features_by_fold is None else list(features_by_fold[fold])
         preprocessor = make_preprocessor(columns, cfg).fit(X.loc[train, columns])
         X_train = preprocessor.transform(X.loc[train, columns])

@@ -3,6 +3,8 @@
 EXP-BASE-CLU-01: 3 kümeleme algoritması, k = 2-8 (K4, Kaan) -> clu_full*.csv
 EXP-BASE-CLS-01: 11 model + Dummy, 5 fold (K2, Osman) -> cls_full.csv; kendi fonksiyonunu
 EXPERIMENTS sözlüğüne ekler.
+EXP-BASE-CLS-02: sampling ek analizi, eğitim fold'unda sınıf dengeleme (K2) -> cls_balanced*.csv
+EXP-BASE-CLS-03: sampling ek analizi, öğrenme eğrisi (K2) -> cls_learning_curve.csv ve şekli
 
 Çalıştırma: python -m scripts.run_baseline --exp EXP-BASE-CLU-01
 Önce kod commit edilmiş olmalı; registry, commit edilmemiş değişiklik varsa deneyi başlatmaz.
@@ -13,11 +15,17 @@ Sahip: K2 (Osman) ve K4 (Kaan) | Tarih: 14 Aralık 2026
 import argparse
 
 from src.clustering.experiments import run_full_set_clustering
-from src.evaluation.experiments import run_full_set_classification
+from src.evaluation.experiments import (
+    run_balanced_classification,
+    run_full_set_classification,
+    run_learning_curve,
+)
 
 EXPERIMENTS = {
     "EXP-BASE-CLU-01": run_full_set_clustering,
     "EXP-BASE-CLS-01": run_full_set_classification,
+    "EXP-BASE-CLS-02": run_balanced_classification,
+    "EXP-BASE-CLS-03": run_learning_curve,
 }
 
 
