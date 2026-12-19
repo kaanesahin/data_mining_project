@@ -8,12 +8,13 @@ import pandas as pd
 import pytest
 from sklearn.cluster import AgglomerativeClustering
 from sklearn.datasets import make_blobs
-from sklearn.metrics import adjusted_rand_score
+from sklearn.metrics import adjusted_rand_score, silhouette_score
 
 from src.clustering.runner import (
     load_clustering_settings,
     run_clustering,
     select_k,
+    silhouette_scores,
     smallest_allowed_cluster,
     ward_labels,
 )
@@ -164,6 +165,17 @@ def test_select_k_skips_solutions_with_tiny_clusters():
 @pytest.mark.parametrize(("n_rows", "expected"), [(32934, 1647), (140, 7), (100, 5)])
 def test_smallest_allowed_cluster(settings, n_rows, expected):
     assert smallest_allowed_cluster(n_rows, settings) == expected
+
+
+def test_shared_distances_give_scikit_learn_silhouettes():
+    """Including a labelling with a child that is alone in its cluster, and one single cluster."""
+    rng = np.random.default_rng(0)
+    Z = rng.normal(size=(300, 4))
+    alone = np.r_[0, np.ones(299, dtype=int)]
+    labelings = [rng.integers(0, k, 300) for k in (2, 5, 8)] + [alone]
+    found = silhouette_scores(Z, [*labelings, np.zeros(300, dtype=int)])
+    assert found[:-1] == pytest.approx([silhouette_score(Z, labels) for labels in labelings])
+    assert np.isnan(found[-1])
 
 
 def test_one_ward_tree_equals_separate_ward_runs():

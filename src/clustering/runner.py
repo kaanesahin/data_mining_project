@@ -20,7 +20,11 @@ import pandas as pd
 from scipy.cluster.hierarchy import fcluster, linkage
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
-from sklearn.metrics import calinski_harabasz_score, davies_bouldin_score, silhouette_score
+from sklearn.metrics import (
+    calinski_harabasz_score,
+    davies_bouldin_score,
+    pairwise_distances_chunked,
+)
 from sklearn.mixture import GaussianMixture
 
 from src.common.io import load_config
@@ -205,6 +209,47 @@ def ward_labels(Z: np.ndarray, k_values: Iterable[int]) -> dict[int, np.ndarray]
     return {k: fcluster(tree, k, criterion="maxclust") - 1 for k in k_values}
 
 
+def silhouette_scores(Z: np.ndarray, labelings: list[np.ndarray]) -> list[float]:
+    """Mean Silhouette of several labellings of the same data.
+
+    Equal to calling scikit-learn's ``silhouette_score`` for every labelling, but the distances
+    between all children, which take almost all of the time, are computed only once.
+
+    Parameters
+    ----------
+    Z : numpy.ndarray
+        The clustered data.
+    labelings : list of numpy.ndarray
+        One label per row in every labelling.
+
+    Returns
+    -------
+    list of float
+        One score per labelling; NaN if it has only one cluster.
+    """
+    codes = [np.unique(labels, return_inverse=True)[1] for labels in labelings]
+    sizes = [np.bincount(code) for code in codes]
+    members = np.hstack([np.eye(len(size))[code] for code, size in zip(codes, sizes, strict=True)])
+    # For every child: the sum of its distances to the members of every cluster of every labelling.
+    chunks = pairwise_distances_chunked(Z, reduce_func=lambda distances, start: distances @ members)
+    sums = np.vstack(list(chunks))
+    scores, first, rows = [], 0, np.arange(len(Z))
+    for code, size in zip(codes, sizes, strict=True):
+        part, first = sums[:, first : first + len(size)], first + len(size)
+        if len(size) < 2:
+            scores.append(np.nan)
+            continue
+        own = part[rows, code] / np.maximum(size[code] - 1, 1)
+        others = part / size
+        others[rows, code] = np.inf
+        nearest = others.min(axis=1)
+        widest = np.maximum(own, nearest)
+        value = np.divide(nearest - own, widest, out=np.zeros(len(Z)), where=widest > 0)
+        # scikit-learn's convention: a child that is alone in its cluster scores 0.
+        scores.append(float(np.where(size[code] == 1, 0.0, value).mean()))
+    return scores
+
+
 def run_clustering(X: pd.DataFrame, cfg: dict, settings: dict | None = None) -> ClusteringResult:
     """Run every configured algorithm for every k and measure the clusters.
 
@@ -246,7 +291,9 @@ def run_clustering(X: pd.DataFrame, cfg: dict, settings: dict | None = None) -> 
         for k in k_values:
             found = ward[k] if ward else cluster_labels(Z, algorithm, k, settings, seed)
             labels[(algorithm, k)] = found
-            rows.append(_measure(Z, found, algorithm, k))
+    silhouettes = silhouette_scores(Z, list(labels.values()))
+    for ((algorithm, k), found), silhouette in zip(labels.items(), silhouettes, strict=True):
+        rows.append(_measure(Z, found, algorithm, k, silhouette))
     metrics = pd.DataFrame(rows, columns=METRIC_COLUMNS)
     return ClusteringResult(
         metrics=metrics,
@@ -311,7 +358,7 @@ def _check_input(X: pd.DataFrame, cfg: dict, settings: dict) -> None:
         raise ValueError(f"Need more than k_max={settings['k_max']} rows, got {len(X)}.")
 
 
-def _measure(Z: np.ndarray, found: np.ndarray, algorithm: str, k: int) -> dict:
+def _measure(Z: np.ndarray, found: np.ndarray, algorithm: str, k: int, silhouette: float) -> dict:
     """Cluster sizes and internal metrics for one labelling (metrics are NaN for one cluster)."""
     sizes = np.bincount(np.unique(found, return_inverse=True)[1])
     row = {
@@ -320,12 +367,11 @@ def _measure(Z: np.ndarray, found: np.ndarray, algorithm: str, k: int) -> dict:
         "n_clusters_found": len(sizes),
         "min_cluster_size": int(sizes.min()),
         "max_cluster_size": int(sizes.max()),
-        "silhouette": np.nan,
+        "silhouette": silhouette,
         "davies_bouldin": np.nan,
         "calinski_harabasz": np.nan,
     }
     if len(sizes) >= 2:
-        row["silhouette"] = float(silhouette_score(Z, found))
         row["davies_bouldin"] = float(davies_bouldin_score(Z, found))
         row["calinski_harabasz"] = float(calinski_harabasz_score(Z, found))
     return row
