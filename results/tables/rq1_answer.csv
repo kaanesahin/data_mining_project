@@ -1,0 +1,4 @@
+exp_id,technique,best_full_model,smallest_comparable_k,h1_supported
+EXP-RQ1-CLS-01,mi,GradientBoosting,25,True
+EXP-RQ1-CLS-01,l1,GradientBoosting,10,True
+EXP-RQ1-CLS-01,rf,GradientBoosting,10,True
