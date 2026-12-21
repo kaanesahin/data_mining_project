@@ -1,5 +1,7 @@
 # Analysis: Clustering
 
+<!-- Table C1-C4 and Figure C1-C4 are temporary labels. Replace them with the final Table and Figure numbers when the sections are merged in Word. -->
+
 This section answers the clustering part of RQ1: do children fall into the same groups when only a few selected variables are used instead of all 132? The target was never used to form clusters. Flourishing rates were calculated only after the clusters had been formed.
 
 ## Approach
@@ -14,7 +16,9 @@ The rules below were fixed in ADR-004 before any clustering result on this data 
 
 ## Clusters in the full feature set (EXP-BASE-CLU-01)
 
-All three algorithms selected two clusters.
+Table C1 shows the solution selected for each algorithm. All three algorithms selected two clusters.
+
+**Table C1.** Clusters selected on the full feature set, with three internal metrics.
 
 | Algorithm | k | Cluster sizes | Silhouette | Davies–Bouldin | Calinski–Harabasz |
 |---|---|---|---|---|---|
@@ -24,17 +28,21 @@ All three algorithms selected two clusters.
 
 ![Mean Silhouette for k = 2 to 8](../../results/figures/clu_k_selection.png)
 
-*Figure: Mean Silhouette for each number of clusters. Hollow points break the 5% rule and could not be chosen.*
+**Figure C1.** Mean Silhouette for each number of clusters. Hollow points break the 5% rule and could not be chosen.
 
-The Silhouette falls quickly after k = 2: for Ward it drops from 0.387 to 0.197 at k = 3. Values below 0.4 also show that the two groups are not sharply separated. They are better read as two ends of a range than as two distinct types of children.
+As Figure C1 shows, the Silhouette falls quickly after k = 2: for Ward it drops from 0.387 to 0.197 at k = 3. Values below 0.4 also show that the two groups are not sharply separated. They are better read as two ends of a range than as two distinct types of children.
 
 ### What the clusters describe
 
-The variables that separate the Ward clusters most are the number of special health care need criteria met, ongoing emotional, behavioral or developmental issues, the number of current health conditions and the number of medical health risks.
+Figure C2 shows the variables that separate the Ward clusters most: the number of special health care need criteria met, ongoing emotional, behavioral or developmental issues, the number of current health conditions and the number of medical health risks.
 
 ![Features that separate the Ward clusters most](../../results/figures/clu_profiles.png)
 
-*Figure: Twelve features with the largest distance from the overall mean, in standard deviations. For the features with a negative value in cluster 0, a low code means that the condition or need is present.*
+**Figure C2.** Twelve features with the largest distance from the overall mean, in standard deviations. For the features with a negative value in cluster 0, a low code means that the condition or need is present.
+
+Table C2 describes the same two clusters in the original units of the survey answers.
+
+**Table C2.** Profile of the Ward clusters (`results/tables/clu_full_description.csv`). Missing answers are left out of each row.
 
 | Measure | Smaller cluster (n = 5,612) | Larger cluster (n = 27,322) |
 |---|---|---|
@@ -49,11 +57,13 @@ The variables that separate the Ward clusters most are the number of special hea
 | Functional difficulties (of 12), mean | 1.47 | 0.26 |
 | Adverse childhood experiences (of 10), mean | 1.78 | 0.69 |
 
-*Table: Profile of the Ward clusters (`results/tables/clu_full_description.csv`). Missing answers are left out of each row.*
-
 We call the smaller group "complex health and developmental needs" and the larger group "few reported health needs". These names are short descriptions, not clinical categories.
 
 ### Flourishing in the clusters
+
+Table C3 gives the share of flourishing children in the two clusters of each algorithm, and Figure C3 shows it for Ward.
+
+**Table C3.** Share of flourishing children in the two clusters of each algorithm.
 
 | Algorithm | Cluster with more health needs | Cluster with fewer health needs | Difference |
 |---|---|---|---|
@@ -63,7 +73,7 @@ We call the smaller group "complex health and developmental needs" and the large
 
 ![Flourishing by Ward cluster](../../results/figures/clu_flourishing.png)
 
-*Figure: Share of flourishing children in the Ward clusters. The dashed line is the share in the whole data set, 57.7%.*
+**Figure C3.** Share of flourishing children in the Ward clusters. The dashed line is the share in the whole data set, 57.7%.
 
 Although the target was not an input, the two groups differ strongly in flourishing. This is an association and does not show that health needs cause lower flourishing. The difference also has limits: about one in six children with complex needs is flourishing, and about one in three children with few needs is not.
 
@@ -73,7 +83,9 @@ Ward and K-Means find similar groups (ARI 0.68). GMM draws the line elsewhere: i
 
 ## Clusters in the reduced sets (EXP-RQ1-CLU-01)
 
-The three selection techniques (mutual information, L1 logistic regression, random forest) and four sizes (10, 25, 50, 100) give 12 reduced sets. Each set contains the variables selected in at least three of the five folds, adjusted to exactly the required size by mean rank. With three algorithms this makes 36 comparisons.
+The three selection techniques (mutual information, L1 logistic regression, random forest) and four sizes (10, 25, 50, 100) give 12 reduced sets. Each set contains the variables selected in at least three of the five folds, adjusted to exactly the required size by mean rank. With three algorithms this makes 36 comparisons. Table C4 and Figure C4 show the ARI of each comparison.
+
+**Table C4.** ARI with the full-set clusters of the same algorithm, by number of selected features. Bold values meet the criterion.
 
 | Algorithm | Technique | 10 | 25 | 50 | 100 | Smallest comparable set |
 |---|---|---|---|---|---|---|
@@ -87,11 +99,9 @@ The three selection techniques (mutual information, L1 logistic regression, rand
 | | L1 | 0.33 | 0.42 | **0.71** | **0.86** | 50 |
 | | RF | 0.19 | 0.39 | 0.44 | **0.54** | 100 |
 
-*Table: ARI with the full-set clusters of the same algorithm, by number of selected features. Bold values meet the criterion.*
-
 ![Agreement with the full-set clusters](../../results/figures/rq1_clustering_ari.png)
 
-*Figure: ARI between reduced-set and full-set clusters. The dashed line is the 0.5 criterion.*
+**Figure C4.** ARI between reduced-set and full-set clusters. The dashed line is the 0.5 criterion.
 
 The flourishing order was preserved in all 36 comparisons, so the ARI alone decided every verdict. When k was selected again on each reduced set, all 36 runs chose two clusters, the same number as in the full set.
 

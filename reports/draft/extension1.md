@@ -1,5 +1,7 @@
 # Extension 1
 
+<!-- Table S1-S4 and Figure S1-S2 are temporary labels. Replace them with the final Table and Figure numbers when the sections are merged in Word. -->
+
 **Are the selected features stable, and which features do all techniques agree on?**
 
 A small feature set is only useful for interpretation if it does not depend on which children happened to be in the training data. Extension 1 (EXP-E1-01) therefore studies the feature lists themselves, not the performance of the models trained on them.
@@ -21,6 +23,10 @@ Nogueira et al. (2018) recommend a chance-corrected stability measure. We report
 
 ## Stability within each technique
 
+Table S1 and Figure S1 show how similar the lists of each technique are across folds.
+
+**Table S1.** Mean Jaccard index between folds, by number of selected features. Values with real labels are in bold.
+
 | Technique | Labels | 10 | 25 | 50 | 100 |
 |---|---|---|---|---|---|
 | MI | Real | **1.00** | **1.00** | **1.00** | **0.97** |
@@ -31,11 +37,9 @@ Nogueira et al. (2018) recommend a chance-corrected stability measure. We report
 | | Shuffled | 1.00 | 0.98 | 0.97 | 0.98 |
 | Random sets | – | 0.04 | 0.11 | 0.24 | 0.61 |
 
-*Table: Mean Jaccard index between folds, by number of selected features.*
-
 ![Stability of each technique between folds](../../results/figures/e1_within.png)
 
-*Figure: Mean Jaccard index between folds for real labels, shuffled labels and random sets.*
+**Figure S1.** Mean Jaccard index between folds for real labels, shuffled labels and random sets.
 
 **MI and L1 are stable because of the target.** MI chose the same 10, 25 and 50 features in every fold, against 0.39 to 0.53 with shuffled labels. L1 is less stable but clearly above its reference up to 50 features. At 100 features the gap almost disappears (0.72 against 0.69).
 
@@ -44,6 +48,10 @@ Nogueira et al. (2018) recommend a chance-corrected stability measure. We report
 The high stability is also partly a result of the data size. Each training set has more than 26,000 children, and any two of them share three quarters of their children.
 
 ## Agreement across techniques
+
+Table S2 and the left panel of Figure S2 compare the features that two techniques chose in the same fold.
+
+**Table S2.** Mean Jaccard index between two techniques in the same fold. Values with real labels are in bold.
 
 | Pair | Labels | 10 | 25 | 50 | 100 |
 |---|---|---|---|---|---|
@@ -55,11 +63,13 @@ The high stability is also partly a result of the data size. Each training set h
 | | Shuffled | 0.08 | 0.14 | 0.26 | 0.60 |
 | Random sets | – | 0.04 | 0.11 | 0.24 | 0.61 |
 
-*Table: Mean Jaccard index between two techniques in the same fold.*
-
 At 10 and 25 features the agreement is above both references for every pair, although the margin is small for MI and L1 at 25 features (0.24 against 0.18). It is still far from complete: two techniques share between about a quarter and a half of their combined choices. At 50 features only L1 and RF remain clearly above the shuffled reference, and at 100 features no pair beats random sets by more than 0.02. One reason is redundancy. MI scores each feature alone, so it keeps several versions of the same question. Its first four features are two parent-report items and their recoded versions (`K8Q31` and `DiffCare_23`, `K8Q32` and `bother_23`). L1 tends to keep one version and uses the remaining places for other topics, such as school grades.
 
 ## Core set
+
+Table S3 and the right panel of Figure S2 compare the size of the core set with both references.
+
+**Table S3.** Number of features in the core set, compared with random sets and shuffled labels. Bold sizes are larger than the largest core set found with shuffled labels.
 
 | k | Features in the core set | Random sets (expected) | Shuffled labels (mean) | Shuffled labels (largest) |
 |---|---|---|---|---|
@@ -70,9 +80,11 @@ At 10 and 25 features the agreement is above both references for every pair, alt
 
 ![Agreement across techniques and size of the core set](../../results/figures/e1_across.png)
 
-*Figure: Overlap between techniques (left) and size of the core set (right).*
+**Figure S2.** Overlap between techniques (left) and size of the core set (right).
 
-The core sets for 50 and 100 features are no larger than those found with shuffled labels, so we interpret only the sets for 10 and 25 features.
+The core sets for 50 and 100 features are no larger than those found with shuffled labels, so we interpret only the sets for 10 and 25 features. Table S4 lists the eight features of the core set at 25 features; the first three also form the core set at 10 features.
+
+**Table S4.** Core features. All three techniques selected each of these eight features in all five folds.
 
 | Feature | Meaning | In the core set at |
 |---|---|---|
@@ -84,8 +96,6 @@ The core sets for 50 and 100 features are no larger than those found with shuffl
 | `ShareIdeas_23` | How well the child shares ideas or talks about things that matter with the parent | 25 |
 | `MedRiskct_23` | Number of medical health risks (of 4) | 25 |
 | `SC_K2Q22` | Child needs treatment for an emotional, developmental or behavioral problem | 25 |
-
-*Table: Core features. All three techniques selected each of these eight features in all five folds.*
 
 The eight features cover four topics: the strain the parent feels in caring for the child, emotional and behavioral health, relationships, and school results. The direction is as expected. For example, 72.6% of children are flourishing when the parent never felt that the child was hard to care for, but only 8.1% when the parent usually or always felt this.
 

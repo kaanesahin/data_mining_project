@@ -113,9 +113,9 @@ Deney kodu, şekiller, testler, iki rapor bölümü ve bu rapor Claude Code ile 
 
 Kaan'ın kontrol ettiği çıktılar:
 
-- [ ] Üç deneyin ekran çıktısı
-- [ ] `results/figures` içindeki altı şekil
-- [ ] `results_clustering.md` ve `extension1.md`
+- [x] Üç deneyin ekran çıktısı
+- [x] `results/figures` içindeki altı şekil
+- [x] `results_clustering.md` ve `extension1.md`
 
 ## 12. Commit bilgisi
 
@@ -124,4 +124,4 @@ Kaan'ın kontrol ettiği çıktılar:
 - `1613d48` EXP-E1-01 sonuçları
 - `2859c5f` EXP-RQ1-CLU-01 sonuçları
 - `f434481` şekiller
-- Rapor bölümleri, küme özeti ve bu rapor: commit sonrası eklenecek.
+- `dad5447` rapor bölümleri, küme özeti ve bu rapor

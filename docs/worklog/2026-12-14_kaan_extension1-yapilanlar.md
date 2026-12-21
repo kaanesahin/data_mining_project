@@ -160,4 +160,4 @@ Kaan'ın kontrol ettiği çıktılar:
 
 ## 12. Commit bilgisi
 
-Commit: (commit sonrası eklenecek)
+Commit: `bbcec20` (Extension 1 kodu, testler ve bu rapor)
