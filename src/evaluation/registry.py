@@ -10,10 +10,15 @@ Kullanım:
     ... deney ...
     finish_run("EXP-BASE-CLS-01", cfg)            # ya da status="failed"
 
-Sahip: K2 (Osman) | Issue: #18 | Tarih: 13 Aralık 2026
+Yeniden üretim (scripts/run_all.py): NSCH_REPRO_REGISTRY ortam değişkeni bir dosya yolu
+gösteriyorsa kayıt experiments/registry.csv yerine oraya yazılır (aynı EXP-ID'ler yeniden
+kullanılabilir) ve dirty ağaç reddedilmez; commit ve dirty durumu yine kayda geçer.
+
+Sahip: K2 (Osman) | Issue: #18 | Tarih: 13 Aralık 2026 | Güncelleme: 21 Aralık 2026 (yeniden üretim)
 """
 
 import hashlib
+import os
 import platform
 import subprocess
 from datetime import datetime
@@ -23,6 +28,9 @@ import pandas as pd
 import sklearn
 
 from src.common.io import file_sha256
+
+# Set by scripts/run_all.py: the registry of a reproduction run (outside version control).
+REPRO_REGISTRY_ENV = "NSCH_REPRO_REGISTRY"
 
 REGISTRY_COLUMNS = [
     "exp_id",
@@ -79,16 +87,22 @@ def environment() -> str:
     return f"python {platform.python_version()}; sklearn {sklearn.__version__}; pandas {pd.__version__}"
 
 
+def registry_path(cfg: dict) -> Path:
+    """The registry file: ``paths.registry``, or the reproduction registry when
+    ``REPRO_REGISTRY_ENV`` is set (``scripts/run_all.py``)."""
+    return Path(os.environ.get(REPRO_REGISTRY_ENV) or cfg["paths"]["registry"])
+
+
 def read_registry(cfg: dict) -> pd.DataFrame:
     """Read the registry (empty table with the columns if the file has no rows yet)."""
-    path = Path(cfg["paths"]["registry"])
+    path = registry_path(cfg)
     if not path.exists():
         return pd.DataFrame(columns=REGISTRY_COLUMNS)
     return pd.read_csv(path, dtype=str, keep_default_na=False)
 
 
 def _write_registry(table: pd.DataFrame, cfg: dict) -> None:
-    path = Path(cfg["paths"]["registry"])
+    path = registry_path(cfg)
     path.parent.mkdir(parents=True, exist_ok=True)
     table[REGISTRY_COLUMNS].to_csv(path, index=False, lineterminator="\n")
 
@@ -139,6 +153,9 @@ def start_run(
         If ``exp_id`` is already in the registry.
     """
     commit, dirty = git_state(repo_root)
+    # A reproduction run (run_all.py) rewrites tracked result files, so the tree becomes dirty
+    # after its first experiment; it writes to its own registry and records the dirty flag.
+    allow_dirty = allow_dirty or bool(os.environ.get(REPRO_REGISTRY_ENV))
     if dirty and not allow_dirty:
         raise DirtyWorkingTreeError(
             f"{exp_id}: uncommitted changes in tracked files; commit them before an official run."

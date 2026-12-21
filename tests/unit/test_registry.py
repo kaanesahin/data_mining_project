@@ -8,10 +8,12 @@ import pytest
 
 from src.evaluation.registry import (
     REGISTRY_COLUMNS,
+    REPRO_REGISTRY_ENV,
     DirtyWorkingTreeError,
     finish_run,
     git_state,
     read_registry,
+    registry_path,
     start_run,
 )
 
@@ -103,3 +105,21 @@ def test_duplicate_id_and_bad_finish_rejected(repo):
     with pytest.raises(ValueError, match="not running"):
         finish_run("EXP-T-01", _cfg(repo))
     assert pd.read_csv(repo / "registry.csv")["status"].tolist() == ["failed"]
+
+
+def test_reproduction_registry_reuses_ids_and_allows_dirty(repo, monkeypatch):
+    """run_all.py: the same EXP-ID again, in a separate registry, on a dirty tree."""
+    _start(repo)
+    finish_run("EXP-T-01", _cfg(repo))
+    _git(repo, "commit", "-q", "-am", "official run")
+    repro = repo / "processed" / "repro_registry.csv"
+    monkeypatch.setenv(REPRO_REGISTRY_ENV, str(repro))
+    (repo / "models.yaml").write_text("models: [changed]\n", encoding="utf-8")
+    row = _start(repo)
+    finish_run("EXP-T-01", _cfg(repo))
+    assert row["dirty"] == "True"
+    assert read_registry(_cfg(repo)).iloc[0]["status"] == "done"
+    assert registry_path(_cfg(repo)) == repro
+    monkeypatch.delenv(REPRO_REGISTRY_ENV)
+    official = read_registry(_cfg(repo))
+    assert len(official) == 1 and official.iloc[0]["dirty"] == "False"
