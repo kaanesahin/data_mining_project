@@ -14,6 +14,10 @@ The target variable is `flourishing_all4`.
 
 The supplied binary target is used as recorded in the raw file; it is not recomputed from the original flourishing items.
 
+Table D1 presents target class distribution.
+
+**Table D1.** Target class distribution
+
 | Target value | Records |   Share |
 | ------------ | ------: | ------: |
 | 0            |   13944 |  42.34% |
@@ -36,6 +40,10 @@ The exact Census release underlying the course-provided file has not been establ
 
 Evaluation uses the existing stratified 5-fold assignment in `data/metadata/folds.csv`, generated with seed 42. Each child occurs in exactly one held-out fold. Assignments are joined by `child_id`, not by row position, and the frozen file is reused across experiments.
 
+Table D2 presents fixed stratified fold distribution.
+
+**Table D2.** Fixed stratified fold distribution
+
 | Fold | Records | Target 0 | Target 1 |
 | ---- | ------: | -------: | -------: |
 | 0    |    6587 |     2789 |     3798 |
@@ -55,6 +63,10 @@ The frozen fold file has the following SHA256:
 A total of 23 columns were excluded according to the project's exclusion table. These exclusions include identifiers, survey-related variables, the target variable and duplicate or redundant variables.
 
 After applying the exclusion list, 132 features remained available for modeling.
+
+Table D3 presents dataset characteristics and feature counts.
+
+**Table D3.** Dataset characteristics and feature counts
 
 | Dataset characteristic     | Value |
 | -------------------------- | ----: |
@@ -76,7 +88,13 @@ The complete excluded set below follows `data/metadata/exclusion_table.csv`. Det
 
 Exclusions and feature selection decisions are based on the current dataset version.
 
+The original flourishing items `K6Q71_R` and `K7Q82_R` through `K7Q85_R` are not present in the current dataset.
+
 The exclusion process reduces redundancy in the feature set and prevents the target variable and administrative identifiers from being used as predictors. However, eliminating these columns does not establish that every possible source of data leakage has been removed.
+
+### Leakage Screening
+
+A leakage scan was performed to identify feature values observed in at least 30 children for which the target mean was exactly 0 or 1. No groups or columns were flagged. The results are recorded in `results/tables/leakage_scan.csv`. This finding does not rule out every possible form of data leakage.
 
 ## 3. Feature Classification
 
@@ -91,12 +109,12 @@ The complete set of 11 continuous features is:
 - `WCRIdomains_23`
 - `cntdiff`
 - `TOTCSHCN`
-- `RelRiskct_23`
+- `RelHlthRiskct_23`
 - `TOTNONSHCN`
 - `ACEct_23`
 - `CtFamRes_23`
 - `SocRiskct_23`
-- `ACE6ct3`
+- `ACE6ctHH_23`
 
 Categorical features include binary responses, nominal categories, ordinal response scales and grouped numerical responses.
 
@@ -107,6 +125,10 @@ The results are stored in `data/metadata/feature_types.csv`.
 ## 4. Missing Values and Special Response Codes
 
 The dataset contains missing values and special survey response codes. These codes have different meanings and must be distinguished from valid numerical measurements.
+
+Table D4 presents special response codes and their frequencies.
+
+**Table D4.** Special response codes and their frequencies
 
 | Code | Meaning                        | Full dataset count | Model features count |
 | ---- | ------------------------------ | -----------------: | -------------------: |
@@ -124,6 +146,10 @@ Missing-value handling follows ADR-002 and the shared preprocessing configuratio
 ### Missing Value Analysis
 
 Missing values and not-applicable responses were analyzed separately using `data/metadata/data_profile.csv`.
+
+Table D5 presents missing-value and not-applicable response counts.
+
+**Table D5.** Missing-value and not-applicable response counts
 
 | Criterion                           | Full dataset | Model features |
 | ----------------------------------- | -----------: | -------------: |
@@ -166,9 +192,30 @@ The main references are the U.S. Census Bureau 2023 NSCH Topical Variable List, 
 
 The dictionary is stored in `data/metadata/data_dictionary.csv`.
 
+Table D6 presents selected examples from the data dictionary.
+
+**Table D6.** Selected data fields in the dataset
+
+| Attribute Name | Description | Data Type |
+| --- | --- | --- |
+| K8Q31 | How Often Have You Felt - Child Hard to Care For (T1 T2 T3) | Categorical |
+| DiffCare_23 | Parent felt child is much harder to care for than most children during the past month | Categorical |
+| bother_23 | Parent felt that their child does things that bother them during the past month | Categorical |
+| MedRiskct_23 | Count of medical health risks - 4 components, age 0-17 years | Continuous |
+| MEDB10ScrQ5_23 | Indicator 2.10: Children with mental, emotional, developmental or behavioral problems, age 3-17 years | Categorical |
+| CondCnt_23 | Number of current health conditions reported from a list of 24 | Continuous |
+| RelHlthRiskct_23 | Number of relational health risks- among children who have at least 2 valid responses from 4 items | Continuous |
+| ACE6ctHH_23 | Number of household-based adverse childhood experiences based on 6 household items | Continuous |
+
+The complete dictionary documents all 132 available features.
+
 ## 6. Data Validation
 
 The dataset was loaded and checked using the shared data layer. The generated data profile and fixed fold assignments were examined to verify the current dataset structure.
+
+Table D7 presents dataset validation results.
+
+**Table D7.** Dataset validation results
 
 | Validation criterion                      | Result      |
 | ----------------------------------------- | ----------- |

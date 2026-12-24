@@ -259,3 +259,76 @@ def test_csv_preserves_distinct_adjacent_probabilities(audit_data, tmp_path):
     oof.to_csv(tmp_path / "EXP-T_oof.csv", index=False)
     reported.to_csv(tmp_path / "EXP-T_fold_metrics.csv", index=False)
     assert verify_experiment("EXP-T", cfg, output_dir=tmp_path / "audit")
+
+
+def test_rq1_only_stored_model_is_audited(audit_data, tmp_path):
+    oof, reported, _, _, cfg = audit_data
+    exp_id = "EXP-RQ1-CLS-01"
+    oof = oof.loc[oof["model"] == "A"].assign(
+        exp_id=exp_id, model="GradientBoosting", technique="mi", k=10
+    )
+    reported = reported.assign(
+        exp_id=exp_id,
+        model=reported["model"].replace("A", "GradientBoosting"),
+        technique="mi",
+        k=10,
+    )
+    oof.to_csv(tmp_path / f"{exp_id}_oof.csv", index=False)
+    reported.to_csv(tmp_path / f"{exp_id}_fold_metrics.csv", index=False)
+    destination = tmp_path / "audit"
+    assert verify_experiment(exp_id, cfg, output_dir=destination)
+    result = pd.read_csv(destination / f"{exp_id}_metric_check.csv")
+    assert set(result["model"]) == {"GradientBoosting"}
+    assert len(result) == 28
+
+
+def test_balanced_training_counts(audit_data, tmp_path):
+    *_, cfg = audit_data
+    exp_id = "EXP-BASE-CLS-02"
+    ids, labels, fold_ids = list(range(10, 18)), [0, 0, 0, 1] * 2, [0] * 4 + [1] * 4
+    pd.DataFrame({"child_id": ids, "target": labels}).to_csv(tmp_path / "raw.csv", index=False)
+    pd.DataFrame({"child_id": ids, "fold": fold_ids}).to_csv(tmp_path / "folds.csv", index=False)
+    cfg["raw_shape"]["rows"] = 8
+    oof = pd.concat(
+        [
+            pd.DataFrame(
+                {
+                    "exp_id": exp_id,
+                    "model": model,
+                    "fold": fold_ids,
+                    "id": ids,
+                    "y_true": labels,
+                    "y_prob": labels,
+                }
+            )
+            for model in ["A", "B"]
+        ],
+        ignore_index=True,
+    )
+    reported = pd.DataFrame(
+        [
+            {
+                "exp_id": exp_id,
+                "model": model,
+                "fold": fold,
+                "n_train": 2,
+                "n_test": 4,
+                "TP": 1,
+                "FP": 0,
+                "TN": 3,
+                "FN": 0,
+                **dict.fromkeys(
+                    ["CA", "Precision", "Recall", "F1", "GPS", "AUC", "Specificity", "NPV"], 1.0
+                ),
+            }
+            for model in ["A", "B"]
+            for fold in [0, 1]
+        ]
+    )
+    oof.to_csv(tmp_path / f"{exp_id}_oof.csv", index=False)
+    metrics_path = tmp_path / f"{exp_id}_fold_metrics.csv"
+    reported.to_csv(metrics_path, index=False)
+    assert verify_experiment(exp_id, cfg, output_dir=tmp_path / "audit")
+    reported["n_train"] = 4
+    reported.to_csv(metrics_path, index=False)
+    assert not verify_experiment(exp_id, cfg, output_dir=tmp_path / "audit")

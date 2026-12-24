@@ -67,9 +67,20 @@ Her fold için:
 
 Tam değişken kümesi ve küçük değişken kümeleri aynı fold'lar kullanılarak değerlendirilir.
 
-Tüm deneylerde 11 sınıflandırma algoritması ve Dummy referans modeli kullanılır. Model parametreleri sabittir ve sınıflandırma eşiği 0,5'tir.
+Ana sınıflandırma ve dengeli örnekleme deneylerinde 11 sınıflandırma algoritması ve Dummy referans modeli kullanılır. Model parametreleri sabittir ve sınıflandırma eşiği 0,5'tir.
 
 Hedef değişken, test verisi ve hedefe dayalı bilgiler model eğitimine uygunsuz biçimde aktarılmaz.
+
+## Sampling (ek analiz)
+
+Örnekleme işlemleri sadece her fold'un eğitim verisine uygulanır. Test fold'u değiştirilmez. Ön işleme ve model eğitimi örneklenen eğitim verisi üzerinde yapılır.
+
+- EXP-BASE-CLS-02: Çoğunluk sınıfından rastgele örnek çıkarılarak iki sınıf dengelenir. 132 geçerli değişken, 11 sınıflandırma algoritması ve Dummy referans modeli kullanılır.
+- EXP-BASE-CLS-03: Logistic Regression, Random Forest ve Gradient Boosting için 1000, 2500, 5000, 10000 ve tam eğitim kümesiyle öğrenme eğrileri oluşturulur. Küçük örnekler büyük örneklerin alt kümesidir ve sınıf oranları korunur.
+
+Tam eğitim kümesine göre ortalama AUC farkı en fazla 0,01 olan en küçük örnek büyüklüğü yeterli kabul edilir.
+
+Örnekleme ayarları `configs/shared/sampling.yaml` dosyasında tanımlanmıştır. Bu ek deneyler RQ1 kararını veya en iyi referans modeli değiştirmez.
 
 ## Karşılaştırma kriteri
 
@@ -126,6 +137,8 @@ Küçük değişken kümelerinin hedefe dayalı seçim teknikleriyle oluşturulm
 - F1
 - GPS-UPM
 - ROC AUC
+- Specificity
+- Negative Predictive Value (NPV)
 
 Metrikler beş fold'un ortalaması ve standart sapmasıyla raporlanır. En iyi model için confusion matrix ve ilk beş model için ROC eğrileri sunulur.
 

@@ -126,7 +126,7 @@ def validate_inputs(oof, reported, raw, folds, cfg, expected_models) -> list[str
         raise ValueError("OOF fold numbers do not match the frozen assignments.")
     for _, part in oof.groupby(variants, sort=False):
         if set(part["model"]) != set(expected_models):
-            raise ValueError("An OOF variant does not contain all configured models and Dummy.")
+            raise ValueError("An OOF variant does not contain the expected models.")
     if not oof.groupby([*variants, "model"]).size().eq(len(raw)).all():
         raise ValueError("Every model and variant must cover every raw child exactly once.")
     oof_groups = set(oof[keys].itertuples(index=False, name=None))
@@ -136,14 +136,18 @@ def validate_inputs(oof, reported, raw, folds, cfg, expected_models) -> list[str
     return keys
 
 
-def compare_metrics(oof: pd.DataFrame, reported: pd.DataFrame, keys, n_samples: int):
+def compare_metrics(
+    oof: pd.DataFrame, reported: pd.DataFrame, keys, n_samples: int, train_sizes=None
+):
     """Her model/fold için yeniden hesaplanan ve raporlanan değerleri karşılaştırır."""
     metric_names = REQUIRED_METRICS + [m for m in OPTIONAL_METRICS if m in reported.columns]
     lookup = reported.set_index(keys)
     records = []
     for group, part in oof.groupby(keys, sort=False):
         calculated = independent_metrics(part["y_true"], part["y_prob"])
-        calculated["n_train"] = n_samples - len(part)
+        calculated["n_train"] = (
+            n_samples - len(part) if train_sizes is None else train_sizes[group[-1]]
+        )
         reference = lookup.loc[group]
         for metric in metric_names:
             expected = float(calculated[metric])
@@ -189,11 +193,22 @@ def verify_experiment(exp_id, cfg, oof_path=None, metrics_path=None, output_dir=
     settings = load_config(cfg["paths"]["models_config"])
     expected_models = [item["name"] for item in settings["models"]]
     expected_models.append(settings["reference"]["name"])
+    if exp_id == "EXP-RQ1-CLS-01":
+        expected_models = ["GradientBoosting"]
+        reported = reported.loc[reported["model"].eq("GradientBoosting")].copy()
     keys = validate_inputs(oof, reported, raw, folds, cfg, expected_models)
     for value in oof["exp_id"].unique():
         if not (value == exp_id or str(value).startswith((f"{exp_id}_", f"{exp_id}-"))):
             raise ValueError(f"Input contains a different experiment ID: {value!r}.")
-    comparison = compare_metrics(oof, reported, keys, len(raw))
+    train_sizes = None
+    if exp_id == "EXP-BASE-CLS-02":
+        truth = raw.set_index(cfg["id_column"])[cfg["target"]]
+        labels = folds[cfg["id_column"]].map(truth)
+        train_sizes = {}
+        for fold in folds["fold"].unique():
+            counts = labels[folds["fold"] != fold].value_counts().reindex([0, 1], fill_value=0)
+            train_sizes[fold] = 2 * int(counts.min())
+    comparison = compare_metrics(oof, reported, keys, len(raw), train_sizes)
     passed = bool(comparison["passed"].all())
     destination = Path(output_dir) if output_dir is not None else Path("docs/validation")
     destination.mkdir(parents=True, exist_ok=True)
@@ -223,6 +238,16 @@ def verify_experiment(exp_id, cfg, oof_path=None, metrics_path=None, output_dir=
         "Equation 17, https://doi.org/10.1007/s10489-021-03041-7).",
         "Neither src/evaluation/metrics.py nor sklearn metric functions are called.",
         "Child IDs, targets, fixed folds, model coverage, and group uniqueness are checked.",
+        *(
+            ["RQ1 audit covers only GradientBoosting (the model with stored OOF)."]
+            if exp_id == "EXP-RQ1-CLS-01"
+            else []
+        ),
+        *(
+            ["Balanced training size is twice the minority count in each training fold."]
+            if exp_id == "EXP-BASE-CLS-02"
+            else []
+        ),
         "This audit checks recorded predictions and metrics; it does not establish that",
         "training was leakage-free or that every planned RQ1 variant was delivered.",
         "",
