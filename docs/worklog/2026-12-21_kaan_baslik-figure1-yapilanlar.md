@@ -121,4 +121,5 @@ Kaan'ın kontrol ettiği çıktılar:
 
 ## 12. Commit bilgisi
 
-- Commit sonrası eklenecek.
+- `4aed8e5`: kümeleme ve Extension 1 bölümlerindeki tablo ve şekil başlıkları, küçük düzeltmeler.
+- `db972b3`: Figure 1 şeması, testleri ve bu rapor.

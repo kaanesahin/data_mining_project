@@ -10,10 +10,12 @@ Model eğitmez, sonuç dosyası okumaz, deney kaydına yazmaz.
 Çıktı: results/figures/workflow.svg ve workflow.png (öteki şekillerle aynı stil).
 Çalıştırma: python -m scripts.make_workflow_figure
 
-Sahip: K1, K4 (Kaan) | Tarih: 21 Aralık 2026
+Yazılar matplotlib'in kendi yazı tipiyle (DejaVu Sans) yazılır ve satırlar bu yazı tipiyle
+ölçülerek bölünür; böylece her satır, hangi bilgisayarda çizilirse çizilsin kutusuna sığar.
+
+Sahip: K1, K4 (Kaan) | Tarih: 21 Aralık 2026, yazı ölçümü 24 Aralık 2026
 """
 
-import textwrap
 from dataclasses import dataclass
 from itertools import pairwise
 from pathlib import Path
@@ -23,7 +25,9 @@ import pandas as pd
 from matplotlib.axes import Axes
 from matplotlib.colors import to_rgba
 from matplotlib.figure import Figure
+from matplotlib.font_manager import FontProperties
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.textpath import TextToPath
 
 from src.clustering.plots import ALGORITHM_LABELS
 from src.clustering.runner import load_clustering_settings
@@ -70,9 +74,9 @@ MARGIN, GAP, ROW_GAP = 2.0, 3.0, 2.2
 PAD = 0.9
 HEADER_SIZE, TITLE_SIZE, DETAIL_SIZE = 10.0, 9.0, 8.0
 DETAIL_SPACING = 1.25
-# Average character width of the figure font (DejaVu Sans) as a share of the font size; used only
-# to wrap the detail text, a test checks that every text stays inside its box.
-CHAR_WIDTH = 0.52
+# Matplotlib's own font, so the figure and its line breaks are the same on every computer.
+FONT = "DejaVu Sans"
+_TEXT_TO_PATH = TextToPath()
 
 
 @dataclass(frozen=True)
@@ -332,10 +336,47 @@ def workflow_steps(facts: dict) -> dict[str, list[tuple[str, list[str], str]]]:
     }
 
 
+def _text_width(text: str, size: float, weight: str = "normal") -> float:
+    """Width of one line of text in figure units, measured with the figure font."""
+    prop = FontProperties(family=FONT, size=size, weight=weight)
+    width, _, _ = _TEXT_TO_PATH.get_text_width_height_descent(text, prop, ismath=False)
+    return width / UNIT_PT
+
+
 def _wrap(paragraphs: list[str], width: float) -> tuple[str, ...]:
-    """Wrap the detail paragraphs to the inner width of a box."""
-    chars = int((width - 2 * PAD) * UNIT_PT / (CHAR_WIDTH * DETAIL_SIZE))
-    return tuple(line for text in paragraphs for line in textwrap.wrap(text, chars))
+    """Wrap the detail paragraphs to the inner width of a box, measuring every line.
+
+    Words are split at ordinary spaces only, so a no-break space keeps a count and its name on
+    one line.
+
+    Raises
+    ------
+    ValueError
+        If a single word is wider than the box.
+    """
+    inner = width - 2 * PAD
+    lines: list[str] = []
+    for text in paragraphs:
+        line = ""
+        for word in (w for w in text.split(" ") if w):
+            candidate = f"{line} {word}" if line else word
+            if line and _text_width(candidate, DETAIL_SIZE) > inner:
+                lines.append(line)
+                line = word
+            else:
+                line = candidate
+        if line:
+            lines.append(line)
+    too_wide = [line for line in lines if _text_width(line, DETAIL_SIZE) > inner]
+    if too_wide:
+        raise ValueError(f"Text is wider than its box: {too_wide[0]!r}")
+    return tuple(lines)
+
+
+def _check_title(title: str, width: float) -> None:
+    """Refuse a box title that does not fit on one line of the box."""
+    if _text_width(title, TITLE_SIZE, "bold") > width - 2 * PAD:
+        raise ValueError(f"Title is wider than its box: {title!r}")
 
 
 def _box_height(n_lines: int) -> float:
@@ -363,6 +404,12 @@ def workflow_layout(facts: dict) -> Layout:
     sel_title, sel_detail, _ = steps["selection"][0]
     sel_lines = _wrap(sel_detail, inner)
     col_lines = {name: [_wrap(d, col_w) for _, d, _ in steps[name]] for name in ANALYSES}
+    for title, _, _ in steps["prep"]:
+        _check_title(title, prep_w)
+    _check_title(sel_title, inner)
+    for name in ANALYSES:
+        for title, _, _ in steps[name]:
+            _check_title(title, col_w)
     n_rows = len(steps["classification"])
     if any(len(steps[name]) != n_rows for name in ANALYSES):
         raise ValueError("Every analysis column must have the same number of steps.")
@@ -441,6 +488,7 @@ def _draw_box(ax: Axes, box: Box) -> None:
         ha="center",
         va="center",
         fontsize=TITLE_SIZE,
+        fontfamily=FONT,
         fontweight="bold",
         color=TEXT_PRIMARY,
     )
@@ -451,6 +499,7 @@ def _draw_box(ax: Axes, box: Box) -> None:
         ha="center",
         va="top",
         fontsize=DETAIL_SIZE,
+        fontfamily=FONT,
         color=TEXT_SECONDARY,
         linespacing=DETAIL_SPACING,
     )
@@ -510,6 +559,7 @@ def plot_workflow(facts: dict) -> Figure:
         "Data preparation",
         va="center",
         fontsize=HEADER_SIZE,
+        fontfamily=FONT,
         fontweight="bold",
         color=TEXT_PRIMARY,
     )
@@ -538,6 +588,7 @@ def plot_workflow(facts: dict) -> Figure:
             carried[name],
             va="center",
             fontsize=DETAIL_SIZE,
+            fontfamily=FONT,
             style="italic",
             color=TEXT_SECONDARY,
         )
@@ -548,6 +599,7 @@ def plot_workflow(facts: dict) -> Figure:
             ha="center",
             va="center",
             fontsize=HEADER_SIZE,
+            fontfamily=FONT,
             fontweight="bold",
             color=TEXT_PRIMARY,
         )

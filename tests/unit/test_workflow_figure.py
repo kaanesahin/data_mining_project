@@ -111,6 +111,33 @@ def test_every_text_stays_inside_its_box(facts):
     assert inside == 2 * len(boxes)  # a title and a detail text in every box
 
 
+def test_figure_font_does_not_depend_on_the_settings(facts):
+    # Another computer may have another default font; the figure always uses its own.
+    with plt.rc_context({"font.family": "serif"}):
+        fig = wf.plot_workflow(facts)
+    assert {text.get_fontname() for text in fig.axes[0].texts} == {wf.FONT}
+
+
+def test_every_detail_line_is_measured_to_fit_its_box(facts):
+    layout = wf.workflow_layout(facts)
+    boxes = [*layout.prep, layout.selection, *(b for col in layout.columns.values() for b in col)]
+    for box in boxes:
+        for line in box.lines:
+            assert wf._text_width(line, wf.DETAIL_SIZE) <= box.w - 2 * wf.PAD, line
+
+
+def test_no_break_space_keeps_a_count_with_its_name():
+    lines = wf._wrap([f"one two three four 132{wf.NBSP}features"], 12)
+    assert any(f"132{wf.NBSP}features" in line for line in lines)
+
+
+def test_text_wider_than_its_box_is_refused():
+    with pytest.raises(ValueError, match="wider than its box"):
+        wf._wrap(["x" * 80], 10)
+    with pytest.raises(ValueError, match="wider than its box"):
+        wf._check_title("A very long title that cannot fit", 10)
+
+
 def test_box_height_follows_the_text(facts):
     short = wf.workflow_layout(facts).selection.h
     longer = {**facts, "techniques": facts["techniques"] * 6}
