@@ -2,7 +2,7 @@
 
 Child flourishing is an important aspect of children's overall well-being and development. It is associated with children's emotional, social, physical, and family environments. Understanding the characteristics associated with flourishing may help identify relevant patterns in children's health and living conditions and support better planning of educational and family-support programs.
 
-This project investigates child flourishing using a dataset derived from the 2023 National Survey of Children's Health (NSCH). The provided dataset contains 32,934 child records and 155 columns, covering demographic characteristics, physical and mental health, socioeconomic conditions, family characteristics, healthcare access, and environmental factors.
+This project investigates child flourishing using a dataset derived from the 2023 National Survey of Children's Health (NSCH). The provided dataset contains 32,934 child records and 155 columns, covering physical and mental health, family characteristics, healthcare access, social conditions, and environmental factors. Direct demographic and income variables, such as age, sex, race, and household income, are not included in the current dataset.
 
 The binary target variable, `flourishing_all4`, indicates whether a child meets four survey-based criteria related to learning interest, task persistence, emotional regulation, and caring about school performance. The original target variable is preserved without modification or recomputation.
 
@@ -62,6 +62,7 @@ The main contributions of this project include:
 - Investigation of clustering structures using different feature representations.
 - Evaluation of feature selection stability across folds and techniques.
 - Identification of common predictors selected by different feature selection methods.
+- Evaluation of class balancing and training sample size through sampling experiments and learning curve analysis.
 - Establishment of a reproducible experimental framework using fixed stratified five-fold cross-validation for classification.
 
 The overall objective is to investigate whether dimensionality reduction can support more interpretable and computationally efficient data mining while maintaining useful predictive performance and clustering information.

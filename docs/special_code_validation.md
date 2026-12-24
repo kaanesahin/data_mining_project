@@ -100,9 +100,11 @@ Dataset version 2:
 
 The dataset statistics are consistent with the current team decision documented in ADR-002.
 
-- Ruff: All checks passed.
-- Full project tests: 264 passed, 2 failed.
-- Both failures are related to outdated assertions in `tests/unit/test_selection.py`, which expect 730 categorical features instead of the current 121.
+- Previous validation (December 18, 2026): 264 tests passed and 2 failed.
+- The previous failures were caused by outdated assertions in `tests/unit/test_selection.py`, which expected 730 categorical features instead of the current 121. These assertions have since been corrected.
+- Current validation (December 25, 2026):
+  - Ruff: All checks passed.
+  - Full project tests: 326 passed, 0 failed.
 
 ## Generalization
 
@@ -114,4 +116,4 @@ Structural validation and successful preprocessing tests do not guarantee comple
 
 Unverified variable-specific response codes remain explicitly marked in the data dictionary. ADR-002 and the shared project configuration remain the authoritative references for preprocessing decisions.
 
-Last updated: December 18, 2026.
+Last updated: December 25, 2026.
