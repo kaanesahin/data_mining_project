@@ -146,4 +146,4 @@ Kaan'ın kontrol edeceği çıktılar:
 
 ## 12. Commit bilgisi
 
-- Commit sonrası eklenecek.
+- `e766e7b`: Figure 1 yazı tipi ve ölçerek satır bölme, testler, bu rapor. CI yeşil.
