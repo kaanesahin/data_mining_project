@@ -134,7 +134,7 @@ Table D4 presents special response codes and their frequencies.
 | ---- | ------------------------------ | -----------------: | -------------------: |
 | 90   | Not in universe                |                  0 |                    0 |
 | 95   | Logical skip                   |              40760 |                40760 |
-| 96   | Suppressed for confidentiality |              31242 |                31242 |
+| 96   | Not applicable (only in ASDDrType_23: the child never had autism) |              31242 |                31242 |
 | 99   | No valid response              |              44231 |                40905 |
 
 According to the current project configuration, codes 90, 95 and 96 are represented by -1, while code 99 is converted to NaN.
@@ -161,7 +161,7 @@ Table D5 presents missing-value and not-applicable response counts.
 
 After excluding 23 columns, the number of true missing cells decreases from 44,231 to 40,905.
 
-Not-applicable responses are distinguished from ordinary missing values because some survey questions are applicable only to specific groups of respondents. Suppressed responses (code 96) are also mapped to -1 according to the project configuration.
+Not-applicable responses are distinguished from ordinary missing values because some survey questions are applicable only to specific groups of respondents. Code 96 indicates a not-applicable response in ASDDrType_23 and is mapped to -1 according to the project configuration.
 
 These statistics are based on the current mapped data profile rather than treating the original numerical response codes as ordinary measurements.
 
