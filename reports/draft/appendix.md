@@ -42,7 +42,7 @@ The RQ1 verdict uses only the best full-set model, gradient boosting. The other 
 | AdaBoost | 0.796 | 0.833 | 0.840 | 0.845 | 0.839 | 0.846 | 0.847 | 0.846 | 0.836 | 0.844 | 0.845 | 0.846 | 0.846 |
 | **Gradient boosting** | 0.799 | 0.836 | 0.845 | 0.851 | 0.842 | 0.852 | 0.854 | 0.854 | 0.839 | 0.849 | 0.852 | 0.854 | 0.854 |
 | Histogram gradient boosting | 0.798 | 0.835 | 0.843 | 0.850 | 0.841 | 0.850 | 0.852 | 0.852 | 0.837 | 0.847 | 0.850 | 0.852 | 0.852 |
-| MLP | 0.798 | 0.833 | 0.841 | 0.843 | 0.838 | 0.850 | 0.850 | 0.847 | 0.837 | 0.846 | 0.846 | 0.847 | 0.845 |
+| MLP | 0.798 | 0.833 | 0.841 | 0.843 | 0.838 | 0.850 | 0.850 | 0.847 | 0.837 | 0.846 | 0.847 | 0.847 | 0.845 |
 
 The pattern of the verdict holds for most classifiers. With 10 features from L1 or random forest, nine of the eleven classifiers stay within 0.02 AUC of their own full-set value; the exceptions are random forest and extra trees, which need 25. With 10 features from mutual information, only Gaussian naive Bayes stays within 0.02, and only because its full-set AUC is low. This is a description, not part of the verdict, and it uses AUC only.
 

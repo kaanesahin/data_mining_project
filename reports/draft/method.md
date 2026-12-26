@@ -6,7 +6,7 @@ Figure 1 shows the workflow of the project. The data are prepared once and split
 
 ![Workflow of the project](../../results/figures/workflow.png)
 
-**Figure 1.** Workflow of the project. Feature selection uses only the training rows of each fold; the target is used in clustering only after the clusters have been formed.
+**Figure 1.** Workflow of the project. Feature selection uses only the training rows of each fold. The clustering algorithms never take the target as input; the reduced sets were chosen with it, and flourishing rates are computed after the clusters have been formed.
 
 ## Data preparation
 
@@ -61,13 +61,13 @@ Because the selection is repeated in every fold, each fold has its own list of k
 
 ## Clustering for RQ1
 
-Clustering does not use the target. The features are imputed and scaled on all children, and principal component analysis keeps the components that explain 80% of the variance. K-Means (MacQueen, 1967; 10 random starts), agglomerative clustering with Ward linkage and a Gaussian mixture model with full covariance matrices (Fraley & Raftery, 2002) are run for k = 2 to 8. For each algorithm, the number of clusters with the highest mean Silhouette (Rousseeuw, 1987) is chosen among the solutions whose smallest cluster holds at least 5% of the children. The Davies–Bouldin and Calinski–Harabasz indices are reported next to it. Flourishing rates are computed only after the clusters have been formed.
+The clustering algorithms never take the target as input. The features are imputed and scaled on all children, and principal component analysis keeps the components that explain 80% of the variance. K-Means (MacQueen, 1967; 10 initialisations with k-means++), agglomerative clustering with Ward linkage and a Gaussian mixture model with full covariance matrices (Fraley & Raftery, 2002) are run for k = 2 to 8. For each algorithm, the number of clusters with the highest mean Silhouette (Rousseeuw, 1987) is chosen among the solutions whose smallest cluster holds at least 5% of the children. The Davies–Bouldin and Calinski–Harabasz indices are reported next to it. Flourishing rates are computed only after the clusters have been formed.
 
-A consensus set gives *comparable* clusters (ADR-004) when, with the same algorithm and the same k, its Adjusted Rand Index (ARI) with the full-set clusters is at least 0.5 and the order of the clusters by flourishing rate is preserved. The Analysis: Clustering section gives the details.
+A consensus set gives *comparable* clusters (ADR-004) when, with the same algorithm and the same k, its Adjusted Rand Index (ARI) with the full-set clusters is at least 0.5 and the order of the clusters by flourishing rate is preserved. The consensus sets come from the feature selection above, which used the target in the training folds. The target therefore enters the reduced-set clustering indirectly, through the choice of features, but never as an input of the algorithms. The Analysis: Clustering section gives the details.
 
 ## Extension 1: stability of the selection
 
-Extension 1 compares the selected lists themselves with the Jaccard index (shared features divided by the features in either list). It is computed between the five folds of one technique and between two techniques in the same fold. The core set holds the features that are in the consensus sets of all three techniques. Two references show how much overlap is expected without a real signal. The first is 1,000 pairs of random sets of the same size. The second repeats the whole selection five times with the target shuffled inside each fold. Nogueira et al. (2018) describe stability measures with a correction for chance; we report the simpler Jaccard index next to both references instead.
+Extension 1 compares the selected lists themselves with the Jaccard index (shared features divided by the features in either list). It is computed between the five folds of one technique and between two techniques in the same fold. The core set holds the features that are in the consensus sets of all three techniques. Two references show how much overlap is expected without a real signal. The first is the overlap expected between random sets of the same size; its mean is computed exactly, and 1,000 random pairs give its 95th percentile. The second repeats the whole selection five times with the target shuffled inside each fold. Nogueira et al. (2018) describe stability measures with a correction for chance; we report the simpler Jaccard index next to both references instead.
 
 ## Additional analysis: sampling
 
@@ -78,4 +78,4 @@ Two further classification experiments study sampling. Neither changes the best 
 
 ## Reproducibility
 
-All experiments use seed 42 and the same folds. Each run of an official experiment is recorded in `experiments/registry.csv` with the commit of the code, the SHA256 checksums of the data, the folds and the configuration files, and the software versions (Python 3.11.9, scikit-learn 1.9.1, pandas 3.1.2). A run is refused if the code has uncommitted changes. Unit and validation tests run automatically on every push. The classification metrics are also recomputed from the saved out-of-fold predictions with independent code (`scripts/verify_metrics.py`; reports in `docs/validation/`).<!-- Halil: keep this sentence only after the verification reports for data version 2 are in docs/validation. --> The commands that reproduce every result are listed in the repository README.
+All experiments use seed 42 and the same folds. Each run of an official experiment is recorded in `experiments/registry.csv` with the commit of the code, the SHA256 checksums of the data, the folds and the configuration files, and the software versions (Python 3.11.9, scikit-learn 1.9.1, pandas 3.1.2). A run is refused if the code has uncommitted changes. Unit and validation tests run automatically on every push. The classification metrics are also recomputed from the saved out-of-fold predictions with independent code (`scripts/verify_metrics.py`; reports in `docs/validation/`). The commands that reproduce every result are listed in the repository README.
