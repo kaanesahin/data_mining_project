@@ -113,4 +113,4 @@ Kaan'ın kontrol edeceği çıktılar:
 ## 12. Commit bilgisi
 
 - `b2c14fb`: AI kullanım beyanı ve 24 Aralık raporunun commit satırı.
-- Bu rapor ve AI kaydı satırı: commit sonrası eklenecek.
+- `a6170ec`: bu rapor ve AI kaydı satırı.
