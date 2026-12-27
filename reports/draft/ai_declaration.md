@@ -2,10 +2,10 @@
 
 <!-- Owner: Kaan (K1, K4), 26 December 2026. Summary of docs/ai_usage_log.md; place at the end of the report. -->
 
-Every use of an AI tool in this project is recorded, one row per task, in `docs/ai_usage_log.md` (44 entries from 9 to 26 December 2026). The six items below summarise that log.
+Every use of an AI tool in this project is recorded, one row per task, in `docs/ai_usage_log.md` (47 entries from 9 to 26 December 2026). The six items below summarise that log.
 
 **1. AI tools used.**
-Claude Code (Anthropic; 16 entries: Kaan Efe Şahin 15, Osman Bahadır Maden 1), Claude on claude.ai (Anthropic; 8 entries, Osman Bahadır Maden) and ChatGPT (OpenAI; 20 entries: Halil Pehlivan 11, Sude Akat 9). Gamma (gamma.app) was used to lay out the presentation slides from text written for the team; it was set to keep the text unchanged and not to add AI images.
+Claude Code (Anthropic; 17 entries: Kaan Efe Şahin 16, Osman Bahadır Maden 1), Claude on claude.ai (Anthropic; 8 entries, Osman Bahadır Maden) and ChatGPT (OpenAI; 22 entries: Halil Pehlivan 13, Sude Akat 9). Gamma (gamma.app) was used to lay out the presentation slides from text written for the team; it was set to keep the text unchanged and not to add AI images.
 
 **2. Purpose of use.**
 - Code: the data layer, special-code mapping, folds, preprocessing, clustering, Extension 1 and the figures (Kaan); the metrics, models, feature selection, cross-validation runner, experiment registry, sampling experiments and reproduction script (Osman); the data profile, leakage scan, Excel export and independent metric verification (Halil); the feature-type and data-dictionary scripts (Sude).
