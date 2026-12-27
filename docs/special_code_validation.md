@@ -15,7 +15,7 @@
 |---|---|---|---|---|
 | 90 | Not in universe | -1 | 0 | 0 |
 | 95 | Logical skip | -1 | 8 | 40,760 |
-| 96 | Suppressed for confidentiality | -1 | 1 | 31,242 |
+| 96 | Not applicable (only in ASDDrType_23: the child never had autism) | -1 | 1 | 31,242 |
 | 99 | No valid response | NaN | 112 | 40,905 |
 
 Code 96 is retained as -1 according to the current team decision documented in ADR-002.
